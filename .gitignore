@@ -3,3 +3,9 @@ tmp/
 dist/
 output/qa/
 .tools/
+.env*
+!.env.example
+.firebase/
+*service-account*.json
+*credentials*.json
+functions/node_modules/

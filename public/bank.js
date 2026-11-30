@@ -3,8 +3,8 @@
  const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('#platform-nav');document.documentElement.classList.add('js');
  toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open)});
  nav?.addEventListener('keydown',event=>{if(event.key==='Escape'){toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open');toggle.focus()}});
- const load=key=>{try{const value=JSON.parse(localStorage.getItem(key)||'{}');if(value&&typeof value==='object'&&!Array.isArray(value))return value}catch{}return {}};
- const store=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
+ const load=key=>{try{const value=JSON.parse((globalThis.GeometryStorage||localStorage).getItem(key)||'{}');if(value&&typeof value==='object'&&!Array.isArray(value))return value}catch{}return {}};
+ const store=(key,value)=>{try{(globalThis.GeometryStorage||localStorage).setItem(key,JSON.stringify(value));return true}catch{return false}};
  // 자기 점검(기존)과 자동 채점 기록은 서로 다른 저장소에 둔다. 서버로 보내지 않는다.
  const SELF='geometry-bank-progress-v1',GRADE='geometry-bank-grade-v1';
  const saved=load(SELF),grades=load(GRADE);

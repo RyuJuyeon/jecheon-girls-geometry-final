@@ -1,0 +1,7 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  // Access only through the authenticated API. Admin SDK is server-only.
+  match /{document=**} { allow read, write: if false; }
+ }
+}

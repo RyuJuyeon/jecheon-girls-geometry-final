@@ -1,0 +1,1 @@
+{"name":"geometry-learning-api","private":true,"type":"module","main":"index.mjs","engines":{"node":"22"},"scripts":{"test":"node --test ../tests/account-api.test.mjs"},"dependencies":{"firebase-admin":"14.5.1","firebase-functions":"7.4.0"}}

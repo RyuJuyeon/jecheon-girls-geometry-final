@@ -3,7 +3,7 @@ import {byId,TOPIC_TYPES,ITEM_TYPES} from './drill/generators.js';
 const app=document.querySelector('#exam-ready-app');
 const data=JSON.parse(document.querySelector('#exam-ready-data').textContent);
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const load=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))return v}catch{}return {}};
+const load=k=>{try{const v=JSON.parse((globalThis.GeometryStorage||localStorage).getItem(k)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))return v}catch{}return {}};
 const UNIT={space:'공간도형과 공간좌표',vectors:'벡터'};
 const typesOf=item=>item.topic?(TOPIC_TYPES[item.unit+'|'+item.topic]||[]):(ITEM_TYPES[item.id]||[]);
 function render(){

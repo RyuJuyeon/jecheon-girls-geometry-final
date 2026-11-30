@@ -1,0 +1,4 @@
+{
+  "functions": [{"source":"functions","codebase":"learning","runtime":"nodejs22","ignore":["node_modules","*.log"]}],
+  "firestore": {"rules":"firestore.rules"}
+}

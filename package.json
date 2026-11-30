@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "pdf": "node scripts/pdf.mjs",
-    "test": "node scripts/verify.mjs",
+    "test": "node --test tests/account-api.test.mjs && node scripts/verify.mjs",
     "serve": "node scripts/serve.mjs",
     "deploy": "node scripts/deploy.mjs"
   },

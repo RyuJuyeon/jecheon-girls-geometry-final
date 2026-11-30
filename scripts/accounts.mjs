@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+import {head} from './render.mjs';
+import {questions} from '../content/course.mjs';
+import {bankQuestions} from '../content/bank.mjs';
+import {labs} from '../content/labs.mjs';
+export async function buildAccounts(){
+ await fs.writeFile('dist/learning-catalog.json',JSON.stringify([...questions.map(q=>({id:q.id,title:q.title,href:`index.html#q-${q.id}`})),...bankQuestions.map(q=>({id:q.id,title:q.title,href:`practice-${q.id}.html`})),...labs.map(q=>({id:'lab-'+q.id,title:q.title,href:`lab-${q.id}.html`}))]));
+ await fs.writeFile('dist/learning.html',head('나의 학습 · 교사 관리 | 공간을 읽는 기하','<link rel="stylesheet" href="platform.css">')+`<body><header class="account-header"><a href="index.html">∠ 공간을 읽는 기하 2.0</a><a href="bank.html">문제은행</a><a href="mistakes.html">오답노트</a></header><main class="account-main"><p class="eyebrow">MY LEARNING</p><h1>나의 학습</h1><p>개인 패드에서 이어 풀고, 담당 교사와 학습 기록을 확인하세요.</p><p class="notice">로그인 전 기록은 이 브라우저에 저장됩니다. 온라인 연결 후 로그인하면 학습 기록과 손풀이가 본인과 담당 교사에게 공개됩니다. 이름·학번·연락처는 입력하지 마세요. 손풀이에도 개인정보를 적지 마세요.</p><p id="account-message" role="status"></p><section id="account-content"></section><noscript>학습 기록을 확인하려면 JavaScript가 필요합니다.</noscript></main><script src="account-page.js" defer></script></body></html>`);
+ // All generated pages are at the repository root; relative URLs preserve Pages subpaths.
+ for(const name of await fs.readdir('dist'))if(name.endsWith('.html')){const file='dist/'+name;let html=await fs.readFile(file,'utf8');html=html.replaceAll('이 브라우저에만 저장되며 서버로 보내지 않고 다른 기기로 동기화되지 않습니다.','비로그인 시 이 기기에 저장되고, 로그인 시 본인과 담당 교사에게 비공개로 동기화됩니다.').replaceAll('이 브라우저에만 저장되며 서버로 보내지 않습니다.','비로그인 시 기기에 저장됩니다. 로그인 시 서버로 동기화하며 본인과 담당 교사만 확인할 수 있습니다.').replaceAll('기록은 서버로 보내지 않습니다.','비로그인 기록은 기기에 저장되며, 로그인한 학생의 기록은 본인과 담당 교사만 확인할 수 있도록 서버에 저장됩니다.').replaceAll('이 브라우저에만 저장됩니다.','비로그인 시 이 브라우저에 저장됩니다. 로그인 시 온라인 저장 상태는 화면 위에서 확인하세요.').replaceAll('이름이나 풀이를 서버로 전송하지 않습니다.','이름·학번을 입력하지 마세요. 로그인 시 손풀이도 비공개로 동기화됩니다.').replaceAll('로그인 없이 이용합니다. 이름·학번·성적을 수집하거나 서버로 전송하지 않습니다.','로그인 없이 기기 저장으로 이용할 수 있습니다. 온라인 연결 후 로그인하면 학습 기록과 손풀이가 본인 및 담당 교사에게 공유됩니다.').replaceAll('개인정보 수집 없음','이름·학번 입력 불필요');html=html.replace('</head>','<link rel="stylesheet" href="account.css"><script src="account-config.js"></script><script src="account-store.js"></script></head>');await fs.writeFile(file,html)}
+}

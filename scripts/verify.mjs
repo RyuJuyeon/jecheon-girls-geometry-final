@@ -1,3 +1,4 @@
+import {verifyAccountsUI} from './verify-accounts.mjs';
 import {verifyBankMath,verifyBankUI} from './verify-bank.mjs';
 import {verifyLabsMath,verifyLabsUI} from './verify-labs.mjs';
 import {verifyMistakeRules,verifyMistakesUI} from './verify-mistakes.mjs';
@@ -61,6 +62,7 @@ await tab.setViewportSize({width:1440,height:1000});await tab.locator('#tab-1-01
 await tab.locator('#height').fill('3');await tab.locator('#height').dispatchEvent('input');assert.match(await tab.locator('#space-reading').textContent(),/√34/);await tab.locator('#angle').fill('90');await tab.locator('#angle').dispatchEvent('input');assert.match(await tab.locator('#vector-reading').textContent(),/수직/);await tab.locator('#angle').fill('180');await tab.locator('#angle').dispatchEvent('input');assert.match(await tab.locator('#vector-reading').textContent(),/-6/);
 tab.once('dialog',dialog=>dialog.accept());await tab.locator('#reset').click();assert.ok(!(await tab.locator('[data-save="q-1-01"]').isChecked()));await tab.reload();assert.ok(!(await tab.locator('[data-save="q-1-01"]').isChecked()));ok('힌트 2단계 · 해설 · 저장/재접속 · 초기화 · 공간/내적 시각화');
 const links=await tab.locator('a[href]').evaluateAll(els=>els.map(e=>e.getAttribute('href')));for(const href of [...new Set(links)])if(href.startsWith('#')){assert.equal(await tab.locator(href).count(),1,href)}else if(!href.startsWith('http')){const response=await tab.request.get('http://127.0.0.1:4175/dist/'+href);assert.equal(response.status(),200,href);if(href.endsWith('.pdf'))assert.match(response.headers()['content-type'],/pdf/)}ok('모든 내부 이동과 PDF 다운로드 링크 응답 확인');
+await verifyAccountsUI(b);ok('계정 미연결 안내 · 개인 저장 분리 · 동기화 · 오프라인 보존 · 충돌 방지');
 await checkNotebooks(tab,b);ok('손풀이 20개 · 필기/지우개/취소/복원/PNG · 키보드 탭 · 펜/터치 분리 · 저장 실패 안내');
 await verifyExamUI(b);ok('나의 시험 준비: 잠금/예상 점수 범위 표시 · 오답 유형 맞춤 복습 · 변형 문제 채점·연속 정답·완료 · 같은 번호 같은 문제 · 좁은 화면');
 await verifyMistakesUI(b);ok('오답노트 화면: 채점 후 자동 수집·이유 저장 · 다른 날 졸업 · 실험/복습 문항 · 필터·URL · 두 번 눌러 빼기 · A4 인쇄 머리글(이름 미저장) · 좁은 화면');

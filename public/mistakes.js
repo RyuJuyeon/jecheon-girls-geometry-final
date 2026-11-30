@@ -7,8 +7,8 @@
   const day=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   let clock=()=>new Date(); // 테스트에서 날짜를 바꿀 수 있도록 분리
   const today=()=>day(clock());
-  function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))return v}catch{}return {}}
-  function save(m){try{localStorage.setItem(KEY,JSON.stringify(m));return true}catch{return false}}
+  function load(){try{const v=JSON.parse((globalThis.GeometryStorage||localStorage).getItem(KEY)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))return v}catch{}return {}}
+  function save(m){try{(globalThis.GeometryStorage||localStorage).setItem(KEY,JSON.stringify(m));return true}catch{return false}}
   const clean=s=>String(s??'').slice(0,300);
   const attr=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   function entry(m,id,source){return m[id]||(m[id]={id,source,added:today(),reason:'',note:'',wrongCount:0,rightCount:0,status:'open'})}

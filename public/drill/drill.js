@@ -2,7 +2,7 @@ import {TYPES,byId,generate,TOPIC_TYPES} from './generators.js';
 const A=window.GeometryAnswer,K=window.katex;
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const math=s=>String(s).split(/(\$[^$]+\$)/g).map(x=>x.startsWith('$')&&x.length>2?(K?K.renderToString(x.slice(1,-1),{throwOnError:false}):esc(x.slice(1,-1))):esc(x)).join('');
-const KEY='geometry-drill-v1';const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))return v}catch{}return {}};const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}};
+const KEY='geometry-drill-v1';const load=()=>{try{const v=JSON.parse((globalThis.GeometryStorage||localStorage).getItem(KEY)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))return v}catch{}return {}};const save=v=>{try{(globalThis.GeometryStorage||localStorage).setItem(KEY,JSON.stringify(v))}catch{}};
 const bank=JSON.parse(document.querySelector('#drill-bank').textContent);
 const params=new URLSearchParams(location.search);
 let type=byId[params.get('type')]?params.get('type'):TYPES[0].id,seed=Number(params.get('seed'))||Math.floor(Math.random()*1e9)+1;

@@ -35,3 +35,5 @@ await buildBank();
 await buildLabs();
 await buildMistakes();
 await buildDrill();
+
+await (await import('./accounts.mjs')).buildAccounts();

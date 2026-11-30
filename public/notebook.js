@@ -13,8 +13,8 @@
   });
   // Keep the rejection handled even before a notebook has initialized.
   database.catch(()=>{});
-  async function read(id){const db=await database;return new Promise((resolve,reject)=>{const request=db.transaction('notes').objectStore('notes').get(id);request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})}
-  async function write(id,data){const db=await database;return new Promise((resolve,reject)=>{const tx=db.transaction('notes','readwrite');tx.objectStore('notes').put(data,id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}
+  async function read(id){await window.GeometryAccount?.pullNote(id);const db=await database;return new Promise((resolve,reject)=>{const request=db.transaction('notes').objectStore('notes').get(window.GeometryAccount?.noteKey(id)||id);request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})}
+  async function write(id,data){const db=await database;return new Promise((resolve,reject)=>{const tx=db.transaction('notes','readwrite');tx.objectStore('notes').put(data,window.GeometryAccount?.noteKey(id)||id);tx.oncomplete=()=>{window.GeometryAccount?.markNote(id);resolve()};tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}
   function valid(data){return data&&data.version===1&&typeof data.text==='string'&&data.text.length<=12000&&Array.isArray(data.strokes)&&data.strokes.length<=LIMIT_STROKES&&data.strokes.reduce((n,s)=>n+(s.points?.length||0),0)<=LIMIT_POINTS&&data.strokes.every(s=>['pen','eraser'].includes(s.tool)&&[2,4,7].includes(s.width)&&Array.isArray(s.points)&&s.points.length&&s.points.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=0&&v<=1)))}
   document.querySelectorAll('.workspace').forEach(root=>{
     const id=root.dataset.question, tabs=root.querySelector('.work-tabs'), buttons=[...tabs.children], panels=[...root.querySelectorAll('.work-panel')];
