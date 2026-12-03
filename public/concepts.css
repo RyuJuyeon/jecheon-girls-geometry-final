@@ -1,0 +1,32 @@
+.concept-page{padding-top:40px;padding-bottom:60px;max-width:980px}
+.concept-page h1{font-size:clamp(32px,5vw,48px);line-height:1.25;margin:6px 0 14px}
+.concept-page h1 em{font-style:normal;color:#315fbd}
+.concept-tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+.concept-toc{border:1px solid var(--line);border-radius:14px;padding:16px 22px;background:#f7f9fd;margin-bottom:28px}
+.concept-toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px}
+.concept-toc li{margin:4px 0;break-inside:avoid}
+.concept-toc a{font-weight:600}
+.concept-card{border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin:0 0 20px;background:#fff;scroll-margin-top:100px}
+.concept-num{font-size:13px;font-weight:800;letter-spacing:1px;color:#315fbd;margin:0}
+.concept-card h2{font-size:26px;margin:4px 0 12px}
+.concept-points{padding-left:20px;margin:0 0 14px}
+.concept-points li{margin:6px 0}
+.concept-label{font-size:13px;font-weight:800;letter-spacing:.5px;margin:0 0 6px}
+.concept-formulas{background:#f0f5fc;border-radius:12px;padding:14px 18px;margin:12px 0}
+.concept-formulas .concept-label{color:#214eab}
+.concept-formulas ul{list-style:none;padding:0;margin:0}
+.concept-formulas li{margin:8px 0;overflow-x:auto;overflow-y:hidden}
+.concept-after{margin:10px 0}
+.concept-pitfalls{border-left:4px solid #d9822b;background:#fff8f0;border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0}
+.concept-pitfalls .concept-label{color:#a3561a}
+.concept-pitfalls ul{padding-left:18px;margin:0}
+.concept-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.concept-link{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:#fff}
+.concept-link:hover,.concept-link:focus-visible{border-color:#7fa1e3}
+.concept-link.lab{background:#eef7f5}.concept-link.bank{background:#eef3fd}.concept-link.drill{background:#f6f0fd}
+.concept-note{margin-top:24px}
+@media(max-width:700px){.concept-toc ol{columns:1}.concept-card{padding:20px 18px}.concept-card h2{font-size:22px}}
+@media print{.platform-header,.skip,.concept-tools,.concept-links,footer{display:none!important}.concept-page{padding:0;max-width:none}.concept-card{break-inside:avoid;border-color:#bbb;padding:14px 16px;margin-bottom:10px}.concept-toc{display:none}body{font-size:12pt}}
+.concept-links{align-items:center;row-gap:8px}
+.concept-links a.concept-link{margin:0;line-height:1.5}
+@media(max-width:700px){.concept-formulas .katex{font-size:.98em}.concept-formulas li{padding-bottom:4px}}

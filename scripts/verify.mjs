@@ -73,6 +73,18 @@ await verifyExamUI(b);ok('나의 시험 준비: 잠금/예상 점수 범위 표�
 await verifyMistakesUI(b);ok('오답노트 화면: 채점 후 자동 수집·이유 저장 · 다른 날 졸업 · 실험/복습 문항 · 필터·URL · 두 번 눌러 빼기 · A4 인쇄 머리글(이름 미저장) · 좁은 화면');
 await verifyLabsUI(tab);ok('실험 10개 페이지 · 3D/2D 화면 · 조작 결과(단면·정사영·최단경로·접하는 구·벡터 합·배·직선과 평면·유사도) · 실험 채점 · 좁은 화면 · 내부 링크');
 await verifyBankUI(tab,b);ok('문제은행 필터/상태/검색/URL 복원 · 157개 학습 페이지/탭/채점 칸 · 자동 채점·근삿값·각도·선택형·복원 · 개별 저장');
+{ // 핵심 개념 정리 페이지: 단원 카드 연결, 섹션 수, 연결 링크(실험·문제은행) 유효, 검색 결과 수 일치, 화면 넘침 없음
+ const {conceptUnits}=await import('../content/concepts.mjs');const {conceptCount}=await import('./concepts.mjs');
+ await tab.goto('http://127.0.0.1:4175/dist/');for(const u of conceptUnits)assert.equal(await tab.locator(`#concepts a[href="concept-${u.id}.html"]`).count(),1);
+ for(const u of conceptUnits){await tab.goto(`http://127.0.0.1:4175/dist/concept-${u.id}.html`);assert.equal(await tab.locator('.concept-card').count(),u.sections.length);assert.equal(await tab.locator('.katex-error').count(),0);
+  const hrefs=await tab.locator('.concept-links a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));for(const h of new Set(hrefs)){const file=h.split('?')[0];await fs.access('dist/'+file)}
+  for(const t of new Set(u.sections.flatMap(x=>x.topics)))assert.ok(conceptCount(u.id,t)>0,u.id+' '+t);
+  for(const width of [1280,390,320]){await tab.setViewportSize({width,height:900});assert.equal(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,u.id+' '+width)}
+  await tab.setViewportSize({width:1280,height:900})}
+ const t0=conceptUnits[0].sections.find(x=>x.topics.length).topics[0];await tab.goto(`http://127.0.0.1:4175/dist/bank.html?unit=${conceptUnits[0].id}&search=${encodeURIComponent(t0)}`);await tab.waitForTimeout(300);
+ assert.equal(await tab.locator('.bank-card:visible').count()>=conceptCount(conceptUnits[0].id,t0),true);
+}
+ok('핵심 개념 정리 2쪽: 단원 카드 연결 · 섹션 수 · 실험/문제은행 링크 유효 · 검색 문항 수 · 1280/390/320px 넘침 없음');
 // 실제 PDF 페이지를 PDF.js로 렌더링하고 텍스트도 추출한다. 검수 파일은 배포 폴더 밖에 둔다.
 await fs.writeFile('tmp/qa/viewer.html',`<!doctype html><html><head><style>body{margin:0;background:#dbe1d8;font-family:sans-serif}.sheet{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}canvas{width:100%;height:auto;display:block;background:white}.label{padding:6px;font-size:12px}</style></head><body><div class="sheet"></div><script type="module">import * as pdfjs from '/node_modules/pdfjs-dist/build/pdf.mjs';pdfjs.GlobalWorkerOptions.workerSrc='/node_modules/pdfjs-dist/build/pdf.worker.mjs';window.renderPDF=async function(file){document.querySelector('.sheet').innerHTML='';const pdf=await pdfjs.getDocument({url:'/dist/pdf/'+file}).promise;let texts=[];for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i);texts.push((await p.getTextContent()).items.map(x=>x.str).join(' '));const box=document.createElement('div');box.innerHTML='<div class="label">'+file+' · '+i+'</div>';const canvas=document.createElement('canvas');const v=p.getViewport({scale:1.2});canvas.width=v.width;canvas.height=v.height;box.append(canvas);document.querySelector('.sheet').append(box);await p.render({canvasContext:canvas.getContext('2d'),viewport:v}).promise;}return texts;};</script></body></html>`);
 await tab.goto('http://127.0.0.1:4175/tmp/qa/viewer.html');await tab.waitForFunction(()=>typeof window.renderPDF==='function');await tab.setViewportSize({width:1240,height:1000});
