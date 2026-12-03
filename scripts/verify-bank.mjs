@@ -68,10 +68,63 @@ export function verifyBankMath(){
  'b-v42':(()=>{const a=Math.sqrt(6*3/2),B=[0,0,0],C=[a,0,0],D=[a/2,a*Math.sqrt(3)/2,0],O=scale(add(add(B,C),D),1/3),A=[O[0],O[1],Math.sqrt(a*a-dot(O,O))];near(dot(sub(O,A),sub(B,A)),6);return [a,Math.sqrt(3)*a*a]})(),
  'b-v43':(()=>{const A=[0,1],B=[4,3],M=scale(add(A,B),.5),r=Math.sqrt(4+dot(sub(B,A),sub(B,A))/4),AB=sub(B,A),dist=Math.abs(dot(M,AB)-2)/norm(AB);for(const t of [0,1,2]){const P=add(M,[r*Math.cos(t),r*Math.sin(t)]);near(dot(sub(A,P),sub(B,P)),4)}return [...M,r,2*Math.sqrt(r*r-dist*dist)]})(),
  'b-v44':(()=>{const A=[1,2,3],B=[5,-2,1],C=scale(add(A,B),.5),r=norm(sub(B,A))/2,oc=norm(C);assert.ok(oc>r);return [r,(oc+r)*(oc-r)]})(),
+ // 5차 확장 52문항: 정의·좌표·판별식·수치 탐색으로 다시 계산한다(정답 데이터와 별도).
+ 'b-c21':[4*3,36/12],
+ 'b-c22':(()=>{const x=3,p=2;near(Math.hypot(x-p,Math.sqrt(8*x)),x+p);return [Math.hypot(x-p,Math.sqrt(8*x)),Math.sqrt(8*x)]})(),
+ 'b-c23':(()=>{const m2=12/(8-6),A=m2,B=-(6*m2+12),C=9*m2,D=Math.sqrt(B*B-4*A*C),x1=(-B+D)/(2*A),x2=(-B-D)/(2*A),m=Math.sqrt(m2);near(x1+x2,8);return [Math.hypot(x1-x2,m*(x1-x2))]})(),
+ 'b-c24':(()=>{const F=[0,4],a=Math.sqrt(25-16);let best=Infinity;for(let x=-10;x<=10;x+=.001){const y=x*x/16;best=Math.min(best,Math.hypot(x-a,y)+(y+4))}assert.ok(Math.abs(best-5)<1e-3);return [F[1],a]})(),
+ 'b-c25':(()=>{const k=8*3/2;near(2*Math.max(k/3,k/4),8);return [k,2*Math.min(k/3,k/4)]})(),
+ 'b-c26':(()=>{const a=5,b=4,c=Math.sqrt(a*a-b*b),m=.7,pts=[];const A=1/25+m*m/16,B=-2*m*m*c/16,C=m*m*c*c/16-1,D=Math.sqrt(B*B-4*A*C);for(const s of [1,-1]){const x=(-B+s*D)/(2*A);pts.push([x,m*(x-c)])}const F2=[-c,0],per=Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1])+Math.hypot(pts[0][0]-F2[0],pts[0][1])+Math.hypot(pts[1][0]-F2[0],pts[1][1]);return [c,per]})(),
+ 'b-c27':(()=>{const b=(16/2+2)/2,a=b-2;near(b*b-a*a,16);return [a,b]})(),
+ 'b-c28':(()=>{const a=6,c=Math.sqrt(36-12),t=2*a/4;assert.ok(3*t<=a+c&&t>=a-c);return [2*a,2*t]})(),
+ 'b-c29':(()=>{const a=3,c=5,b2=c*c-a*a,k=Math.sqrt(9*(1+16/b2));near(Math.abs(Math.hypot(4,k-5)-Math.hypot(4,k+5)),6);return [a*a,b2,k]})(),
+ 'b-c30':(()=>{const a2=25-9;return [a2,2*a2]})(),
+ 'b-c31':(()=>{const x2=(1+5/16)/(1/4+5/16*1/25*16/16),y2=0;const X=Math.sqrt(100/9*(1)),_=0;let P=null;for(let x=0;x<=5;x+=1e-5){const ye=16*(1-x*x/25),yh=5*(x*x/4-1);if(yh>=0&&Math.abs(ye-yh)<1e-3){P=[x,Math.sqrt(ye)];break}}const d1=Math.hypot(P[0]-3,P[1]),d2=Math.hypot(P[0]+3,P[1]);return [Math.round(d1*100)/100,Math.round(d2*100)/100,Math.round((d2*d2-d1*d1)*100)/100]})(),
+ 'b-c32':[1+2,-2,1-2,(1+2)-(-2)+(1-2)],
+ 'b-c33':(()=>{const h=36/18,k=-50/50,R=164+9*h*h+25*k*k,a2=R/9,b2=R/25,c=Math.sqrt(a2-b2);return [h+c,h-c,.5*2*c*Math.abs(k)]})(),
+ 'b-c34':(()=>{const m=2,n=16/(4*m);const A=m*m,B=2*m*n-16,C=n*n;near(B*B-4*A*C,0);return [n,m+n]})(),
+ 'b-c35':(()=>{const n=Math.sqrt(9+4);const A=1/9+1/4,B=2*n/4,C=n*n/4-1;near(B*B-4*A*C,0);return [n,2*n/Math.SQRT2]})(),
+ 'b-c36':(()=>{let k=null;for(let t=1;t<=40;t+=.5){const A=1/9+1/t,B=-10/t,C=25/t-1;if(Math.abs(B*B-4*A*C)<1e-9)k=t}return [k]})(),
+ 'b-c37':(()=>{let k=null;for(let t=.5;t<=6;t+=.5){const m=(t*t-9)/(8*t);if(Math.abs(m)<1e-12){near((t-4*m)**2,16*m*m+9);k=t}}near(16+k*k,25);return [k]})(),
+ 'b-c38':(()=>{let best=Infinity;for(let th=0;th<2*Math.PI;th+=1e-5){const x=Math.sqrt(12)*Math.cos(th),y=2*Math.sin(th);best=Math.min(best,Math.abs(x-y+8)/Math.SQRT2)}return [Math.sqrt(12+4),Math.round(best*1e6)/1e6===Math.round(2*Math.SQRT2*1e6)/1e6?2*Math.SQRT2:best]})(),
+ 'b-c39':(()=>{const n=Math.sqrt(9*4-5),A=1/9-4/5,B=-4*n/5,C=-n*n/5-1;near(B*B-4*A*C,0);const r=n/Math.sqrt(5);return [n,Math.PI*r*r]})(),
+ 'b-c40':(()=>{near(16/4-9/3,1);const m=(4/4)/(3/3);return [m,3-m*4]})(),
+ 'b-s42':(()=>{const P=[0,-2,5],Q=[-P[0],-P[1],P[2]];return [Q[1],Q[2],Q[0]+Q[1]+Q[2]]})(),
+ 'b-s43':(()=>{const A=[3,-4,2],B=[-1,2,6],t=-A[1]/(B[1]-A[1]),P=add(A,scale(sub(B,A),t));return [t/(1-t),P[0]]})(),
+ 'b-s44':(()=>{const G=[4,4,4],M=[2,0,0],v=sub(G,M);return [norm(v),Math.hypot(v[0],v[1])/norm(v)]})(),
+ 'b-s45':(()=>{const B=[0,0,0],C=[6,0,0],D=[3,3*Math.sqrt(3),0],G=scale(add(add(B,C),D),1/3),A=[G[0],G[1],Math.sqrt(36-dot(G,G))],M=scale(add(A,D),.5),N=scale(add(B,C),.5),v=sub(M,N);return [norm(v),Math.hypot(v[0],v[1])]})(),
+ 'b-s46':(()=>{let a=null;for(let x=2.5;x<=30;x+=.5){const v=sub([x,7,5],[2,1,-3]);if(Math.abs(Math.asin(Math.abs(v[0])/norm(v))-Math.PI/4)<1e-9)a=x}return [a,norm(sub([a,7,5],[2,1,-3]))]})(),
+ 'b-s47':(()=>{let mn=Infinity,mx=0;for(let t=0;t<2*Math.PI;t+=1e-4){const P=[1+3*Math.cos(t),2+3*Math.sin(t),0],d=norm(sub(P,[5,5,6]));mn=Math.min(mn,d);mx=Math.max(mx,d)}near(Math.round(mn*1e6)/1e6,Math.round(2*Math.sqrt(10)*1e6)/1e6);return [2*Math.sqrt(10),Math.round(mx*1e6)/1e6]})(),
+ 'b-s48':(()=>{let a=null;for(let x=2.5;x<=20;x+=.5)if(Math.abs(norm(sub([2,1,3],[x,-1,-3]))-7)<1e-9)a=x;return [a]})(),
+ 'b-s49':(()=>{const C=[-1,2,-2],r=Math.sqrt(1+4+4-5),d=norm(C);return [r,(d+r)**2,(d-r)**2]})(),
+ 'b-s50':(()=>{const k=27-(25+4+4-10+8);return [k,Math.sqrt(1+4-k)]})(),
+ 'b-s51':(()=>{const B=[4,-2,6],pts=[[6,0,0],[0,6,0],[0,0,-6],[2,4,4]].map(A=>scale(add(A,B),.5)),c=scale(B,.5);for(const p of pts)near(norm(sub(p,c)),3);return [...c,3]})(),
+ 'b-s52':(()=>{const a=3,b=1+9+a*a-a*a;near(Math.sqrt(1+9+a*a-b),3);return [a,b]})(),
+ 'b-s53':(()=>{const A=[0,0,0],B=[5*Math.SQRT2,0,0],C=[0,5*Math.SQRT2,0],P=[0,0,12],M=scale(add(B,C),.5);near(norm(sub(B,C)),10);return [norm(M),norm(sub(P,M))]})(),
+ 'b-s54':(()=>{const h=2*12/4,H=h*Math.sin(Math.PI/6);return [H,18*H/3]})(),
+ 'b-s55':(()=>{const th=Math.PI/3,u=[0,Math.cos(th),Math.sin(th)],B=add([6*Math.cos(Math.PI/6),0,0],scale(u,6*Math.sin(Math.PI/6)));near(norm(B),6);return [Math.hypot(B[0],B[1])]})(),
+ 'b-v45':(()=>{const x=[2/3,1/3],y=[1/3,-1/3];return [x[0]+2*y[0],x[1]+2*y[1]]})(),
+ 'b-v46':[norm(sub([0,4,0],[2,0,4]))],
+ 'b-v47':[(9-1)/4],
+ 'b-v48':(()=>{const n=sub([2,1,0],[1,0,2]),k=dot(n,[2,1,0]);return [k,(k-3+2)]})(),
+ 'b-v49':[Math.cos(Math.PI/4),2*Math.cos(Math.PI/4)],
+ 'b-v50':(()=>{const det=1-1/4;return [(1-1/2)/det,(1-1/2)/det]})(),
+ 'b-v51':(()=>{const A=[0,0],B=[1,0],C=[.5,Math.sqrt(3)/2],a=sub(B,A),b=sub(C,B),c=sub(A,C);return [norm(add(add(scale(a,4),b),scale(c,2)))]})(),
+ 'b-v52':[(1-2)/3],
+ 'b-v53':(()=>{const ab=(4+9-7)/2;return [ab,Math.sqrt(4+4*ab+36)]})(),
+ 'b-v54':(()=>{const P=k=>[Math.cos(k*Math.PI/3),Math.sin(k*Math.PI/3)],u=dot(sub(P(1),P(0)),sub(P(2),P(0)));return [Math.sqrt(24/u)]})(),
+ 'b-v55':[((16-4-9)/2)/6],
+ 'b-v56':(()=>{const k=-(6-4);assert.notEqual(3*1+k*0+2*2,1);return [k]})(),
+ 'b-v57':(()=>{const C=[2,2,1],r=norm(sub([3,4,-1],[1,0,3]))/2,d=Math.abs(dot([2,1,2],C)-20)/3;return [d,d+r,d-r]})(),
+ 'b-v58':(()=>{const th=Math.asin(Math.sqrt(2)/2);return [2*th,.5*(4-1)*2*th]})(),
+ 'b-v59':[16-12],
+ 'b-v60':(()=>{const a=[2,1,-1],b=[1,1,0],c=scale(b,dot(a,b)/dot(b,b)),d=sub(a,c);near(dot(d,b),0);return [c[0],norm(sub(c,d))]})(),
+ 'b-v61':(()=>{const P=[3,5,1],n=[1,2,-1],t=(4-dot(n,P))/dot(n,n),Q=add(P,scale(n,2*t));return [Math.abs(dot(n,P)-4)/norm(n),...Q]})(),
+ 'b-v62':(()=>{const C=scale(add(scale([3,0,-3],2),[0,6,3]),1/3),r=norm(C)/2;return [r,4*Math.PI*r*r]})(),
  };
- assert.equal(bankQuestions.length,105);assert.equal(new Set(bankQuestions.map(q=>q.id)).size,105);
- for(const q of bankQuestions){assert.ok(computed[q.id]);assert.equal(q.expected.length,computed[q.id].length);q.expected.forEach((v,i)=>near(v,computed[q.id][i]));assert.equal(q.hints.length,2);for(const key of ['prompt','answer','solution','misconception','topic'])assert.ok(q[key]);assert.ok(['original-v1','original-v2','original-v3','original-v4'].includes(q.provenance))}
- const per={conics:[7,8,5],space:[14,17,10],vectors:[15,18,11]};for(const unit of ['conics','space','vectors']){const qs=bankQuestions.filter(q=>q.unit===unit);assert.equal(qs.length,per[unit].reduce((a,b)=>a+b));assert.deepEqual(['기본','적용','도전'].map(stage=>qs.filter(q=>q.stage===stage).length),per[unit])}
+ assert.equal(bankQuestions.length,157);assert.equal(new Set(bankQuestions.map(q=>q.id)).size,157);
+ for(const q of bankQuestions){assert.ok(computed[q.id]);assert.equal(q.expected.length,computed[q.id].length);q.expected.forEach((v,i)=>near(v,computed[q.id][i]));assert.equal(q.hints.length,2);for(const key of ['prompt','answer','solution','misconception','topic'])assert.ok(q[key]);assert.ok(['original-v1','original-v2','original-v3','original-v4','original-v5'].includes(q.provenance))}
+ const per={conics:[13,18,9],space:[16,27,12],vectors:[19,27,16]};for(const unit of ['conics','space','vectors']){const qs=bankQuestions.filter(q=>q.unit===unit);assert.equal(qs.length,per[unit].reduce((a,b)=>a+b));assert.deepEqual(['기본','적용','도전'].map(stage=>qs.filter(q=>q.stage===stage).length),per[unit])}
  // Independent geometric substitution checks beyond answer metadata.
  near(3**2/18+2**2/8,1);near(2*3+3*2,12);
  for(const x of [-2,0,1,5])near(x*x/8-(x/2-1)**2-1,-((x-4)**2)/8);
@@ -118,7 +171,7 @@ export function verifyBankMath(){
 export async function verifyBankUI(tab,b){
  await tab.goto('http://127.0.0.1:4175/dist/bank.html');assert.equal(await tab.locator('.bank-card').count(),bankQuestions.length);
  for(const width of [1440,768,390,320]){await tab.setViewportSize({width,height:1000});assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}
- await tab.locator('[name=unit]').selectOption('conics');assert.equal(await tab.locator('.bank-card:visible').count(),20);await tab.locator('[name=level]').selectOption('도전');assert.equal(await tab.locator('.bank-card:visible').count(),5);await tab.locator('[name=search]').fill('외부');assert.equal(await tab.locator('.bank-card:visible').count(),1);await tab.reload();assert.equal(await tab.locator('.bank-card:visible').count(),1);
+ const nC=bankQuestions.filter(q=>q.unit==='conics').length,nCH=bankQuestions.filter(q=>q.unit==='conics'&&q.stage==='도전').length;await tab.locator('[name=unit]').selectOption('conics');assert.equal(await tab.locator('.bank-card:visible').count(),nC);await tab.locator('[name=level]').selectOption('도전');assert.equal(await tab.locator('.bank-card:visible').count(),nCH);await tab.locator('[name=search]').fill('외부');assert.equal(await tab.locator('.bank-card:visible').count(),1);await tab.reload();assert.equal(await tab.locator('.bank-card:visible').count(),1);
  await tab.locator('[name=search]').fill('없는유형');assert.ok(await tab.locator('#bank-empty').isVisible());await tab.locator('button[type=reset]').click();await tab.waitForFunction(n=>document.querySelectorAll('.bank-card:not([hidden])').length===n,bankQuestions.length);
  const urls=await tab.locator('.bank-card h3 a').evaluateAll(els=>els.map(e=>e.href));
  for(const url of urls){await tab.goto(url);assert.equal(await tab.locator('.question').count(),1);assert.ok(await tab.locator('form.autocheck').isVisible());assert.ok(await tab.locator('.check-field').count()>=1);assert.match(await tab.locator('.check-mistake-note').textContent(),/오답노트에 자동으로 저장/);assert.equal(await tab.locator('.katex-error').count(),0);await tab.locator('textarea:not([disabled])').waitFor();await tab.locator('[data-panel=hint]').click();assert.ok(await tab.locator('[data-view=hint]').isVisible());await tab.locator('[data-panel=solution]').click();assert.ok(await tab.locator('[data-view=solution]').isVisible());assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
