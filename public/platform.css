@@ -5,3 +5,54 @@
 .concept{min-width:0}.concept .katex,.question .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding-block:3px}.concept-grid,.question-grid{min-width:0}
 .status.exam{background:#e8f4ee;color:#1f6b46}.is-next{opacity:.92;border-style:dashed}.unit-card .status{align-self:flex-start;margin:6px 0 2px}.unit-links{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:6px}.unit-links a{font-weight:700}
 .teacher-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---- 2026-12 홈페이지 정리: 카테고리 순서, 가독성, 기하 놀이터, 배경 음악 ---- */
+body{font-size:16.5px;line-height:1.8;overflow-wrap:break-word}h1,h2,h3,.band-title{word-break:keep-all}
+.lead,.band-head p,.portal-section>p,.unit-card p,.feature-card p,.play-card p{max-width:68ch}
+.platform-header{align-items:center}
+.platform-header nav{width:auto;flex:1;justify-content:center;gap:4px;font-size:15px}
+.platform-header nav a{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.nav-num{font-size:11px;color:#7d8aa0;font-weight:700;letter-spacing:.5px}
+.music-toggle{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.music-toggle[aria-pressed=true]{background:#eaf0ff;border-color:#9db6ec;color:#214eab}
+.hero-stats{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:26px 0 0}
+.hero-stats li{background:#f0f5fc;border-radius:10px;padding:8px 14px;font-size:14px;color:var(--muted);display:flex;align-items:baseline;gap:6px}
+.hero-stats b{font-size:22px;color:var(--ink);line-height:1}
+.section-map{padding-top:10px;padding-bottom:10px}
+.map-title{font-size:14px;color:var(--muted);margin:0 0 10px;font-weight:700}
+.section-map ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.section-map a{display:flex;flex-direction:column;gap:2px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.section-map a:hover,.section-map a:focus-visible{border-color:#7fa1e3;transform:translateY(-2px)}
+.section-map a span:last-child{font-size:13px;color:var(--muted);line-height:1.5}
+.band-num{font-weight:800;color:#315fbd;font-size:13px;letter-spacing:1px}
+.band-head{display:flex;gap:22px;align-items:flex-start;margin-top:56px;padding-top:34px;padding-bottom:6px;border-top:2px solid #142440}
+.band-head>.band-num{font-size:44px;line-height:1;color:#c9d6ee;letter-spacing:-1px;min-width:64px}
+.band-title{font-size:34px;margin:2px 0 6px}
+.band-head p{margin:0;color:var(--muted)}
+.band-head .eyebrow{color:#315fbd;font-weight:700}
+#review,#concepts{scroll-margin-top:260px}
+.band-head+section,.band-head+.portal-section{padding-top:24px}
+.practice-section .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.play-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.play-card{border:1px solid var(--line);border-radius:14px;padding:26px;background:#fff;min-width:0}
+.story-card{background:linear-gradient(160deg,#f2f6ff,#fff 60%)}.music-card{grid-column:1/-1}
+.play-kicker{font-size:13px;font-weight:800;letter-spacing:1px;color:#315fbd;margin:0 0 8px}
+.story h3,.puzzle h3,.music-card h3{font-size:21px;line-height:1.5;margin:10px 0 8px}
+.story p{font-size:17px}
+.story a,.puzzle a{font-weight:700;font-size:15px}
+.story-actions{display:flex;align-items:center;gap:12px;margin-top:18px}
+.story-count{font-size:13px;color:var(--muted)}
+.puzzle details{border-top:1px solid var(--line);padding:8px 0}
+.puzzle summary{cursor:pointer;font-weight:700;color:#214eab}
+.music-card{background:#142440;color:#e6eeff;border-color:#142440}
+.music-card h3{color:#fff}.music-card .play-kicker{color:#9fc0ff}.music-card .work-help{color:#b8c6e3}
+.music-controls{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:6px 0}
+.music-card .button[aria-pressed=true]{background:#9fc0ff;color:#142440}
+.music-volume{display:flex;align-items:center;gap:8px;font-size:14px}
+@media(max-width:1000px){.section-map ol{grid-template-columns:repeat(3,minmax(0,1fr))}.play-grid{grid-template-columns:1fr}}
+@media(max-width:800px){.platform-header nav{flex:none;width:100%}.music-toggle{order:2;margin-left:auto}.js .menu-toggle{order:3;margin-left:8px}.section-map ol{grid-template-columns:1fr 1fr}.band-head{gap:14px;margin-top:36px}.band-head>.band-num{font-size:30px;min-width:40px}.band-title{font-size:27px}.practice-section .feature-grid{grid-template-columns:1fr}#review,#concepts{scroll-margin-top:20px}}
+@media(max-width:420px){.section-map ol{grid-template-columns:1fr}.hero-stats li{padding:6px 10px}}
+@media print{.section-map,.band-head,.play-section,.music-toggle{display:none!important}}
+html{scroll-padding-top:96px}
+@media(max-width:800px){html{scroll-padding-top:20px}.platform-header nav{order:4}}
+@media(max-width:800px){.music-toggle{padding:7px 12px}.music-toggle .music-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}

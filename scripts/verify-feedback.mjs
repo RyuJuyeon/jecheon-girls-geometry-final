@@ -12,7 +12,7 @@ export function verifyFeedback(){
  assert.equal(counts.reviewCore+counts.reviewChallenge,counts.review);assert.equal(lessons.reduce((s,l)=>s+lessonCounts(l.id).core,0),counts.reviewCore);
  for(const f of downloadList())assert.ok(fs.existsSync('output/pdf/'+f.file),f.file);
  const html=fs.readFileSync('dist/index.html','utf8');
- assert.ok(html.includes(`기말 집중 복습 ${counts.lessons}차시 ${counts.review}문항 · 문제은행 ${counts.bank}문항 · 실험 ${counts.labs}개 · 변형 문제 ${counts.drillTypes}유형 · PDF ${counts.pdfs}종`));
+ for(const [n,label] of [[counts.bank,'문제은행'],[counts.labs,'3D·2D 실험'],[counts.review,'집중 복습'],[counts.drillTypes,'변형 유형'],[counts.pdfs,'PDF']])assert.ok(html.includes(`<li><b>${n}</b>${label}</li>`),label);
  assert.ok(html.includes(`필수 ${counts.reviewCore}문항`)&&html.includes(`선택 도전 ${counts.reviewChallenge}문항`));
  for(const f of fs.readdirSync('dist').filter(f=>f.endsWith('.html'))){const t=fs.readFileSync('dist/'+f,'utf8');assert.ok(!t.includes('단원별 개념 학습 준비 중'),f);assert.ok(!t.includes('창작 20문항'),f);assert.ok(!/예상 (기말고사 )?점수/.test(t),f)}
  // 2) 기록 백업: 정리·합치기·잘못된 파일 거부
