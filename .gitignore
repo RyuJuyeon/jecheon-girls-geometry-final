@@ -9,3 +9,5 @@ output/qa/
 *service-account*.json
 *credentials*.json
 functions/node_modules/
+
+*-debug.log

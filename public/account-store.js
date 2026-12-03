@@ -18,11 +18,12 @@
  async function applyData(key,data){if(key!=='state'){await notePut(key.slice(5),data);return}for(const k of keys)raw().setItem(prefix()+k,JSON.stringify(data[k]||{}))}
  function persistSession(){sessionStorage.setItem('geometry-session-v1',JSON.stringify(session))}
  async function token(){if(!session)throw Error('로그인이 필요합니다.');if(session.expiresAt>Date.now()+60000)return session.idToken;const response=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(config.apiKey),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:session.refreshToken})});const data=await response.json();if(!response.ok)throw Error('로그인 시간이 만료되었습니다. 로그아웃 후 다시 로그인하세요.');session.idToken=data.id_token;session.refreshToken=data.refresh_token;session.expiresAt=Date.now()+Number(data.expires_in)*1000;persistSession();return session.idToken}
- async function api(path,method='GET',body){const response=await fetch(config.apiBase.replace(/\/$/,'')+path,{method,headers:{Authorization:'Bearer '+await token(),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store',signal:AbortSignal.timeout(15000)});const data=await response.json();if(!response.ok){const e=Error(data.error||'동기화 요청 실패');e.status=response.status;throw e}return data}
+
+ const api=GeometryFirestore.create(config,()=>session,token);
  const path=key=>'/students/'+session.uid+'/records/'+key;
  async function pull(key){if(!session||session.role!=='student'||meta()[key]?.dirty)return false;const remote=await api(path(key));if(!remote.data||meta()[key]?.dirty)return false;const before=await localData(key);const stable=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);const changed=stable(before)!==stable(remote.data);if(changed)await applyData(key,remote.data);const m=meta();m[key]={revision:remote.revision,generation:m[key]?.generation||0,dirty:false};putMeta(m);return changed}
  let timer,busy=false;
- function schedule(){clearTimeout(timer);timer=setTimeout(()=>sync().catch(()=>{}),1200)}
+ function schedule(){clearTimeout(timer);timer=setTimeout(()=>sync().catch(()=>{}),10000)}
  async function sync(){if(!session||session.role!=='student'||busy)return;busy=true;try{for(const [key,entry] of Object.entries(meta())){if(!entry.dirty||entry.conflict)continue;try{const value=await localData(key);if(value===undefined)continue;const result=await api(path(key),'PUT',{revision:entry.revision||0,data:value});const m=meta();m[key]={...m[key],revision:result.revision,dirty:m[key]?.generation!==entry.generation,conflict:false};putMeta(m)}catch(e){if(e.status===409){const m=meta();m[key]={...m[key],conflict:true};putMeta(m)}else throw e}}
  const pending=Object.values(meta()).filter(x=>x.dirty);if(pending.some(x=>!x.conflict))schedule();status(pending.some(x=>x.conflict)?'다른 기기 기록과 충돌했습니다. 나의 학습에서 선택하세요.':pending.length?'기기 저장 완료 · 일부 기록 동기화 대기':'서버 저장 완료 · 본인과 담당 교사만 열람');
  }catch(e){status('기기 저장 유지 · 온라인 동기화 실패: '+e.message)}finally{busy=false}}
@@ -33,7 +34,7 @@
  window.addEventListener('online',()=>sync());
  window.addEventListener('beforeunload',event=>{if(session&&Object.values(meta()).some(x=>x.dirty)){event.preventDefault();event.returnValue=''}});
  document.addEventListener('DOMContentLoaded',()=>{
-  const banner=document.createElement('aside');banner.className='account-banner';const a=document.createElement('a');a.href='learning.html';a.textContent=session?`${session.loginId} · ${session.role==='teacher'?'교사 관리':'나의 학습'}`:'나의 학습 / 로그인';const s=document.createElement('span');s.dataset.syncStatus='';s.setAttribute('role','status');s.textContent=session?'기기별 기록 연결 중…':config.enabled?'로그인하면 본인·담당 교사에게만 학습 기록이 저장됩니다.':'현재 기기 저장 · 온라인 계정 연결 준비 중';banner.append(a,s);document.body.prepend(banner);
+  const banner=document.createElement('aside');banner.className='account-banner';const a=document.createElement('a');a.href='learning.html';a.textContent=session?`${session.loginId} · ${session.role==='teacher'?'교사 관리':'나의 학습'}`:'학생·교사 로그인';const s=document.createElement('span');s.dataset.syncStatus='';s.setAttribute('role','status');s.textContent=session?'기기별 기록 연결 중…':config.enabled?'로그인하면 본인·담당 교사에게만 학습 기록이 저장됩니다.':'현재 기기 저장 · 온라인 계정 연결 준비 중';banner.append(a,s);document.body.prepend(banner);
   if(session?.role==='student')sync().then(()=>location.pathname.endsWith('/learning.html')?pull('state'):false).then(changed=>{if(changed)location.reload()}).catch(e=>status('기기 기록 유지 · 서버 연결 확인 필요'));
  });
 })();

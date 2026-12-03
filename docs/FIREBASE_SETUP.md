@@ -1,93 +1,78 @@
-# 학생별 저장 연결 안내
+# 무료 학생별 저장 연결 안내
 
-> **2026-12-01 운영 방침 변경: 무료 운영만 진행합니다.** Spark 요금제를 유지하고 결제 계정 연결·Blaze 업그레이드·Cloud Functions 배포를 진행하지 않습니다. 아래의 Functions 배포 절차는 기존 구현 설명으로만 보존하며, 현재 실행할 절차가 아닙니다. 무료 저장 방식으로 수정하고 권한 검증을 완료하기 전까지 `account-config.js`의 `enabled: false`를 유지합니다.
+## 1. 현재 상태 — 2026-12-03
 
-## 실제 설정 진행 상황 (2026-12-01)
+- Firebase 프로젝트: jecheon-geometry-learning. Spark 무료 요금제를 유지합니다.
+- 웹 앱 등록 및 이메일/비밀번호 로그인 활성화를 콘솔에서 확인했습니다.
+- 서울 asia-northeast3의 기본 Standard Firestore를 프로덕션 모드로 생성했습니다. 결제·유료 백업은 연결하지 않았습니다.
+- 현재 배포된 규칙은 전체 읽기/쓰기 거부입니다. 검증한 역할별 규칙은 콘솔에 입력했지만 아직 게시하지 않았습니다.
+- 사이트의 온라인 로그인은 아직 비활성입니다. 저장소·규칙 배포와 실제 계정 검증을 마친 뒤 켭니다.
+- GitHub Pages와 기존 PDF 배포를 유지합니다. 결제 계정 연결, Blaze 업그레이드, Cloud Functions 배포는 하지 않습니다.
 
-- Firebase 프로젝트 `jecheon-geometry-learning` 생성 확인.
-- 웹 앱 `공간을 읽는 기하 2.0` 등록 완료. 기존 GitHub Pages 유지, Firebase Hosting 추가하지 않음.
-- 콘솔에서 Spark 무료 요금제 확인. 결제 계정 연결이나 유료 요금제 변경을 수행하지 않음.
-- Authentication 초기화 및 이메일/비밀번호 설정 화면 준비. 로그인 사용 설정 스위치는 아직 비활성 상태이며 저장하지 않음.
-- Firestore 생성, 서버 배포, 실제 교사·학생 계정 발급, 사이트 온라인 연결은 미완료.
-- Firebase 콘솔 변경 자체는 Git 커밋 대상 파일이 아니므로 이 문서에 진행 상황을 기록함. 로그인 비밀번호·토큰·서비스 계정 키는 커밋하지 않음.
+## 2. 구현된 무료 구조
 
-## 무료 운영으로 전환할 때 남은 개발
+브라우저가 Firebase Auth로 로그인하고 Firestore REST API에 사용자 ID 토큰을 전달합니다. Firestore 보안 규칙이 학생 본인 및 담당 교사 읽기 권한을 검사합니다. 학생만 자신의 기록을 쓰며, 교사는 학생 기록을 수정할 수 없습니다. 역할과 교사 배정 정보는 관리 도구로만 변경합니다.
 
-현재 구현은 Cloud Functions API를 사용하므로 Spark에서 그대로 배포할 수 없습니다. Firebase Authentication과 Firestore의 무료 할당량 안에서 운영하도록 클라이언트 저장 계층과 Firestore 보안 규칙을 다시 설계해야 합니다. 학생 본인 및 담당 교사 읽기 권한, 교사의 학생 기록 수정 금지, 관리자만 가능한 계정 발급을 실제 규칙 테스트로 검증해야 합니다. 현재의 전체 거부 규칙을 검증 없이 완화하지 않습니다.
+계정별 기기 저장과 서버 기록을 분리합니다. 오프라인·무료 할당량 초과 시 기기 기록을 유지합니다. 수정 후 10초간 입력이 없을 때 동기화하며, 화면 이동 후에도 대기 기록을 다시 전송합니다. 서버 버전 및 updateTime 조건으로 충돌 시 덮어쓰기를 막습니다. 이 방식도 무료 한도가 있으므로 무제한 저장·항상 이용 가능함을 보장하지 않습니다.
 
-무료 방식의 계정 발급·비밀번호 재발급은 관리자 작업으로 분리하는 방안을 검토합니다. 아직 구현하지 않았으므로 기존 교사 화면의 계정 관리 기능이 무료 서버에서 작동한다고 표시하지 않습니다. 무료 할당량을 넘으면 서비스 이용이 제한될 수 있으므로 무제한 저장을 보장하지 않습니다.
+Firestore에는 중첩 좌표 배열을 JSON 문자열로 저장합니다. 규칙은 소유권·필드·용량·문서 ID·버전을 검사하며 JSON 안의 수학 내용이나 채점 결과의 진위를 보증하지 않습니다. 읽기 클라이언트가 데이터 형식을 검사하고 풀이 텍스트를 HTML로 실행하지 않습니다. 학생 기록은 학습 참고 자료입니다.
 
-요금 근거: [Firebase 공식 요금제 안내](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans). Spark는 결제 정보 없이 사용할 수 있고, 현재 API에서 사용하는 Cloud Functions는 Blaze가 필요합니다.
+## 3. 관리자 연결 절차
 
----
+1. 콘솔에서 기본 Firestore 데이터베이스를 Standard / 프로덕션 모드 / 서울 asia-northeast3로 생성합니다. 테스트 모드로 공개하지 않습니다.
+2. 관리자 계정으로 Firebase CLI에 로그인합니다. 비밀키·토큰을 공개 저장소나 채팅에 보내지 않습니다.
+3. 저장소 루트에서 다음을 실행합니다. firebase.json에는 Functions 배포 대상을 제거했습니다.
 
-## 기존 Functions 구현 참고 — 아래 배포 절차 실행 보류
+```powershell
+npm ci
+npx firebase login
+npx firebase deploy --project jecheon-geometry-learning --only firestore:rules,firestore:indexes
+```
 
-현재 `feature/student-accounts`에는 연결용 코드가 있으며, 온라인 저장은 아직 비활성화되어 있습니다. 기존 GitHub Pages 주소와 PDF 배포 방식은 유지합니다. Firebase 프로젝트 생성만으로 온라인 저장이 켜지지는 않습니다.
-
-## 1. 프로젝트 준비 — 관리자
-
-1. https://console.firebase.google.com/ 에서 **프로젝트 만들기**를 선택합니다. 학교에서 관리할 Google 계정을 사용하세요. Google Analytics는 이 기능에 필요하지 않습니다.
-2. 프로젝트 ID를 기록합니다. 이 ID는 공유해도 됩니다. 비밀번호·서비스 계정 JSON·로그인 토큰은 공유하지 마세요.
-3. Authentication → 로그인 방법에서 **이메일/비밀번호**를 활성화합니다. 실제 학생 이메일은 수집하지 않습니다. 시스템이 무작위 학습 ID에 대응하는 내부 식별용 이메일을 만듭니다.
-4. Firestore Database의 기본 데이터베이스를 **프로덕션 모드**로 만들고 위치는 서울 `asia-northeast3`를 선택합니다. 테스트 모드의 전체 공개 규칙을 사용하지 마세요.
-5. 프로젝트 설정 → 앱 추가 → 웹 앱을 등록합니다. 공개 설정의 `apiKey`, `projectId`를 기록합니다. Firebase Hosting은 사용하지 않아도 됩니다.
-6. 이 구현의 Cloud Functions 배포에는 **Blaze 요금제와 결제 계정 연결**이 필요합니다. 무료 사용량 초과 시 비용이 발생할 수 있습니다. 결제 담당자가 확인하고 예산 알림을 설정한 뒤 진행하세요. 예산 알림은 비용 상한이 아닙니다.
-
-공식 문서: https://firebase.google.com/docs/functions/get-started · https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
-
-## 2. 서버 배포 — 개발 담당자
-
-Node 22 환경에서 저장소 루트 기준으로 실행합니다. `PROJECT_ID`는 실제 ID로 바꿉니다.
+4. 관리자 전용 PC에서 Google Cloud ADC를 설정하고 계정을 발급합니다. 서비스 계정 JSON 다운로드 대신 관리자 로그인 방식으로 처리하세요.
 
 ```powershell
 npm ci --prefix functions
-npx firebase-tools login
-npx firebase-tools deploy --project PROJECT_ID --only firestore:rules,functions:learningApi
-```
-
-초기 API 활성화와 Cloud Functions 실행 권한은 Firebase CLI 안내에 따라 설정합니다. 웹 브라우저가 호출할 수 있는 HTTP 함수여야 하며, 실제 학생 접근은 매 요청의 Firebase ID 토큰과 서버 프로필로 검사합니다. 배포 후 출력되는 `learningApi` URL을 기록하세요. 허용 사이트는 기본값 `https://ryujuyeon.github.io`입니다. 다른 출처를 사용할 경우 `functions/.env.PROJECT_ID`의 `ALLOWED_ORIGINS`에 쉼표로 구분해 설정하고 다시 배포합니다. 경로(`/jecheon-...`)는 Origin에 포함하지 않습니다.
-
-교사 계정은 관리자 환경에서만 만듭니다. Google Cloud CLI를 설치한 관리자가 Application Default Credentials를 설정한 뒤 실행합니다.
-
-```powershell
 gcloud auth application-default login
-gcloud auth application-default set-quota-project PROJECT_ID
-node functions/provision-teacher.mjs PROJECT_ID
+gcloud auth application-default set-quota-project jecheon-geometry-learning
+node functions/provision-teacher.mjs jecheon-geometry-learning
+node functions/manage-student.mjs jecheon-geometry-learning create TEACHER_UID
 ```
 
-출력된 교사 학습 ID와 임시 비밀번호는 개인적으로 보관하고 첫 로그인 후 변경하세요. 출력 화면·비밀번호를 저장소나 채팅에 올리지 마세요. 교사 계정 생성에는 Firebase Auth 및 Firestore 관리 권한이 필요합니다. 학생 계정은 교사 화면의 **학생 학습 ID 발급**으로 생성합니다.
+교사의 UID는 Firestore 프로필 문서 ID 또는 Firebase Authentication 사용자 UID입니다. 계정 발급 결과는 학생 본인에게만 전달합니다. 콘솔에서 계정만 만들면 프로필·담당 교사 배정이 없으므로 로그인 후 기록에 접근할 수 없습니다.
 
-## 3. 사이트 연결과 실제 검증
+학생 중지·재개·비밀번호 재발급은 manage-student.mjs의 disable / enable / reset-password 명령을 사용합니다. 재발급은 계정을 중지한 채 새 비밀번호를 출력합니다. 기존 ID 토큰의 유효기간이 끝나도록 최소 1시간 후 사용을 재개합니다. 관리자 권한이 있는 로컬 환경에서만 실행하세요. 공개 홈페이지에는 계정 생성·권한 변경 버튼이 없습니다.
 
-`public/account-config.js`에 웹 앱의 공개 `apiKey`, `projectId`, 배포된 함수 URL인 `apiBase`를 넣고 `enabled: true`로 변경합니다. 이 파일에 관리자 키를 넣으면 안 됩니다.
+## 4. 실제 연결 검증 후 활성화
+
+시험용 교사 2명·학생 2명으로 로그인, 본인 저장·재접속, 다른 학생/다른 담당 교사 거부, 교사 쓰기 거부, 계정 중지, 동시 수정 충돌을 확인합니다. 다른 개인 패드에서도 기록을 불러오는지 확인합니다. 검증 후 public/account-config.js의 enabled를 true로 바꾸고 빌드·PDF·전체 테스트·PR 검토·배포 순서로 진행합니다.
+
+로컬 검증 명령:
 
 ```powershell
 npm run build
 npm run pdf
 npm test
+npm run test:rules
 ```
 
-실제 서버 연결은 아직 검증하지 않았습니다. main 병합 전에 시험용 교사 2명·학생 2명으로 다음 항목을 확인하세요.
+규칙 테스트에는 Java 21과 Firebase CLI가 필요합니다. demo-geometry-rules 로컬 에뮬레이터를 사용하며 실제 학생 데이터를 변경하지 않습니다.
 
-- 학생 A가 풀이하고 로그아웃한 뒤 다른 브라우저에서 다시 로그인해 기록과 손풀이를 불러올 수 있음.
-- 학생 B는 학생 A의 기록 URL을 요청해도 403, 다른 담당 교사도 403.
-- 담당 교사는 학생 기록을 읽을 수 있지만 PUT 수정은 403.
-- 학생 계정을 중지하면 기존 로그인 토큰으로도 API가 거부됨.
-- 인터넷 연결 중단 시 기기 기록을 보존하고 연결 복구 시 동기화함.
-- 동시 수정 시 충돌 안내가 표시되고 선택 전에 어느 기록도 덮어쓰지 않음.
-- Firestore 직접 클라이언트 읽기·쓰기는 전부 거부됨.
+## 5. 화면 이용 순서
 
-검증 후 PR 검토·main 병합·기존 GitHub Actions 배포 순서로 반영합니다. 현재 개발 브랜치는 main에 병합하지 않았습니다.
+학생: 로그인 → 개념 학습 → 기하 실험실 → 문제 풀기 → 오답 복습 → 학습 현황.
 
-## 학생 이용과 관리
+교사: 교사 로그인 → 점검표 불러오기 → 학생별 완료·채점·맞힌 기록·최근 저장 확인 → 개별 손풀이 열람 → 인쇄/PDF.
 
-- 학생은 개인 패드에서 같은 사이트에 접속하고 교사가 발급한 학습 ID로 로그인합니다. 비밀번호는 저장하지 않으며 로그인 세션은 탭의 sessionStorage에 보관합니다. 탭 종료 후 다시 로그인할 수 있습니다.
-- 학습 ID별 기기 저장을 분리합니다. 로그인 전 기록은 자동으로 계정에 합치지 않습니다. 새 계정에서 본인 확인 후 가져오기를 선택할 수 있습니다.
-- 체크·채점·오답·변형 연습·실험 탐구 기록과 문제별 손풀이를 누적 저장합니다. 필기 자동 판독이나 서술 풀이 채점은 추가하지 않았습니다.
-- 한 번 이상 맞힌 문제 수는 표시하지만, 기존 데이터에는 매 시도 정오답 이력이 없으므로 전체 시도 정답률로 표시하지 않습니다. 브라우저 채점은 학습용이며 공인 시험 성적이 아닙니다.
-- 다른 기기로 옮겼을 때 먼저 **나의 학습**을 열어 동기화하세요. 기록 충돌 시 양쪽 JSON을 다운로드한 뒤 사용할 기록을 고르세요. JSON 자동 복원 기능은 아직 없습니다.
-- 교사는 학생 ID 발급·비밀번호 재발급·사용 중지와 기록 열람을 할 수 있습니다. 교사당 학생 최대 200명을 지원합니다. 담당 교사 변경 및 전체 일괄 관리 기능은 아직 없습니다.
-- 무작위 ID라도 개인에게 연결되는 학습 기록이므로 익명 정보라고 단정할 수 없습니다. 운영자가 보유 기간과 삭제 기준을 정하고 학생에게 안내하세요. 실명 대응표는 앱 밖에서 관리합니다. 교사 및 Firebase 프로젝트 관리자에게 접근 권한이 있습니다.
-- 계정 중지는 삭제가 아닙니다. 삭제가 필요하면 관리자가 Firestore `profiles/{uid}/records` 하위 문서 전체와 프로필, Authentication 사용자, 해당 패드의 사이트 데이터를 함께 삭제해야 합니다. 프로필 문서 삭제만으로 하위 기록은 삭제되지 않습니다. 자동 삭제/보관기간 정책은 미구현입니다.
-- 원문 교과서·문제은행 파일, 실제 학교 시험, 학생 명단, 비밀번호는 공개 Git 저장소에 올리지 않습니다.
+교사 점검 체크는 이번 화면에서만 유지됩니다. 새로 고치면 초기화되며, 보관하려면 인쇄해야 합니다. 최근 저장 시각은 학생의 현재 접속 상태가 아닙니다. 실명·학번은 수집하지 않으며 교사는 무작위 ID 대응표를 별도로 안전하게 관리합니다.
+
+## 6. 운영 제한
+
+- 미로그인 기록은 기기에만 보존합니다. 로그인 전 기록 가져오기는 기록이 없는 계정에서 본인 확인 후 명시적으로 실행합니다.
+- 누적 상태와 마지막 입력을 저장하며 모든 시도의 정오답 이력을 보존하는 방식은 아닙니다. 따라서 맞힌 기록 수를 전체 시도 정답률로 표시하지 않습니다.
+- 교사당 학생 200명까지 관리합니다. 인쇄는 현재 조회·검색된 점검표를 사용합니다.
+- 계정 중지는 삭제가 아닙니다. 삭제 시 관리자가 profiles/{uid}/records 하위 문서 전체, 프로필, Authentication 사용자 및 패드의 사이트 데이터를 처리해야 합니다. 프로필만 삭제해도 하위 문서는 남습니다.
+- 자동 보관기간/삭제, 교사 배정 변경 UI, 필기 인식 채점, 점검 체크의 서버 저장은 아직 없습니다.
+- 프로젝트 관리자도 데이터를 관리할 수 있습니다. 무작위 ID로 연결된 학습 기록을 완전 익명이라고 부르지 않습니다.
+
+공식 근거: [요금제](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans), [Firestore REST 인증](https://firebase.google.com/docs/firestore/use-rest-api), [규칙 에뮬레이터 테스트](https://firebase.google.com/docs/firestore/security/test-rules-emulator).

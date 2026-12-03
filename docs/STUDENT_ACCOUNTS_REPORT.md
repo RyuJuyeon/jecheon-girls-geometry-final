@@ -1,4 +1,17 @@
-# 학생별 누적 저장 개발 결과 — 2026-11-30
+# 학생별 누적 저장 개발 결과
+
+## 2026-12-03 추가 구현 및 검증
+
+- 무료 Spark용 Firestore REST 저장 계층과 접근 규칙 구현. Functions 배포 설정 제거. 관리자 전용 학생 발급·중지·비밀번호 재발급 스크립트 추가.
+- 메인 학생/교사 로그인 진입점과 6단계 카테고리: 로그인 → 개념 → 실험 → 문제 → 오답 → 학습 현황. 공통 메뉴·메인 카드 순서 일치, 개별 페이지에 전체 순서/다음 단계 링크 추가.
+- 교사 점검표: 담당 학생별 완료 체크·채점 문제·맞힌 기록·최근 저장, ID 검색, 개별 손풀이 열람, 인쇄/PDF. 교사 확인 체크는 현재 화면에서만 유지한다고 표시.
+- `npm run build`, `npm run pdf`(7종·40쪽), `npm test` 전체 통과. 최신 검증 결과는 로컬 output/qa/verification.json.
+- Firestore 로컬 에뮬레이터 권한 테스트 5개 통과: 본인/담당 교사 읽기, 교사 쓰기 거부, 역할 승격·재배정 거부, 담당 학생 목록 쿼리 제한, 기록 크기/버전 검증. 실제 Firebase 계정 통합 검증은 아직 남음.
+- `npm audit --omit=dev`: 공개 사이트 실행 의존성 취약점 0건. Firebase CLI 등 개발 도구 설치 시 보고된 개발 의존성 경고는 실행 의존성 점검과 별개이며 제거됐다고 주장하지 않음.
+- Firebase 이메일/비밀번호 로그인 활성화 확인. 무료 Standard Firestore 서울 리전 생성 완료. 역할별 규칙은 게시 대기, 실제 학생/교사 계정 발급 및 사이트 온라인 활성화·main 병합은 미실시.
+- 변경 파일: public/account-firestore.js, public/account-teacher.js, functions/manage-student.mjs, firestore.rules/indexes.json, firebase.json, 계정 UI·저장 모듈, content/platform.mjs, scripts/platform.mjs/accounts.mjs/verify-accounts.mjs, 플랫폼·계정 CSS, 테스트/CI/패키지 잠금/연결 문서.
+
+## 이전 구현 기록 — 2026-11-30
 
 > 2026-12-01 후속 결정: 사용자 요청에 따라 **무료 운영만 허용**합니다. Firebase 프로젝트 및 웹 앱 등록은 완료했으나, 기존 Functions 서버는 배포하지 않습니다. Spark에서 작동하는 저장·권한 구조로 수정하는 작업은 아직 남아 있습니다. 아래는 2026-11-30 구현 및 검증 당시의 기록이며 최신 연결 상태는 `FIREBASE_SETUP.md`를 참고하세요.
 

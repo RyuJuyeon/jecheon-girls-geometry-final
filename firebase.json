@@ -1,4 +1,4 @@
 {
-  "functions": [{"source":"functions","codebase":"learning","runtime":"nodejs22","ignore":["node_modules","*.log"]}],
-  "firestore": {"rules":"firestore.rules"}
+  "firestore": {"rules":"firestore.rules","indexes":"firestore.indexes.json"},
+  "emulators": {"firestore":{"port":8089},"ui":{"enabled":false},"singleProjectMode":true}
 }

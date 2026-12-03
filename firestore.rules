@@ -1,7 +1,31 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
-  // Access only through the authenticated API. Admin SDK is server-only.
+  function me() { return get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data; }
+  function active() { return request.auth != null && me().disabled == false; }
+  function teacherOf(student) { return active() && me().role == 'teacher' && student.role == 'student' && student.teacherId == request.auth.uid; }
+  function owner(uid) { return active() && me().role == 'student' && request.auth.uid == uid; }
+  match /profiles/{uid} {
+   allow get: if active() && (request.auth.uid == uid || teacherOf(resource.data));
+   allow list: if teacherOf(resource.data) && request.query.limit <= 200;
+   // Profiles/assignments may only be provisioned using administrator tooling.
+   allow write: if false;
+   match /records/{key} {
+    function canRead() { return owner(uid) || teacherOf(get(/databases/$(database)/documents/profiles/$(uid)).data); }
+    function valid() {
+     return (key == 'state' || key.matches('note-([12]-[0-9]{2}|b-[csv][0-9]{2}|lab-[a-z0-9-]+)'))
+       && request.resource.data.keys().hasAll(['payload','revision','updatedAt'])
+       && request.resource.data.keys().hasOnly(['payload','revision','updatedAt'])
+       && request.resource.data.payload is string && request.resource.data.payload.size() <= 700000
+       && request.resource.data.revision is int && request.resource.data.revision > 0
+       && request.resource.data.updatedAt is int;
+    }
+    allow read: if canRead();
+    allow create: if owner(uid) && valid() && request.resource.data.revision == 1;
+    allow update: if owner(uid) && valid() && request.resource.data.revision == resource.data.revision + 1;
+    allow delete: if false;
+   }
+  }
   match /{document=**} { allow read, write: if false; }
  }
 }
