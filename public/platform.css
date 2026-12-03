@@ -56,3 +56,4 @@ body{font-size:16.5px;line-height:1.8;overflow-wrap:break-word}h1,h2,h3,.band-ti
 html{scroll-padding-top:96px}
 @media(max-width:800px){html{scroll-padding-top:20px}.platform-header nav{order:4}}
 @media(max-width:800px){.music-toggle{padding:7px 12px}.music-toggle .music-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.music-volume select{border-radius:6px;border:1px solid #3d5687;background:#1d3159;color:#fff;padding:4px 8px;font:inherit;font-size:14px}.music-now{font-size:14px;color:#9fc0ff;min-height:1.5em;margin:4px 0}
