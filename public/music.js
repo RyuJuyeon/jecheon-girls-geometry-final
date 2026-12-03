@@ -1,6 +1,7 @@
 'use strict';
-// 잔잔하고 밝은 배경 음악: 음원 파일 없이 Web Audio로 연주하는 오르골풍 클래식.
-// 곡: 미뉴에트 G장조(C. 페촐트, 1725년경 · 바흐의 「안나 막달레나 노트」), 「아, 어머니께 말씀드릴게요」 주제(모차르트 변주곡 K.265, 1781년경).
+// 문제 풀 때 듣는 잔잔한 배경 음악: 음원 파일 없이 Web Audio로 연주하는 클래식.
+// 곡: 바흐 「평균율 클라비어곡집 1권」 프렐류드 C장조 BWV 846(1722년) 앞부분 19마디(기본, 집중용),
+//     미뉴에트 G장조(C. 페촐트, 1725년경 · 바흐의 「안나 막달레나 노트」, 휴식용).
 // 모두 저작권 보호 기간이 끝난 곡을 이 사이트에서 직접 편곡·연주한 것이다.
 // 처음에는 꺼져 있고, 사용자가 누를 때만 소리가 난다. 네트워크 요청과 저장은 하지 않는다.
 (function(){
@@ -19,19 +20,16 @@
   D5:1 G4:.5 A4:.5 B4:.5 C5:.5 D5:1 G4:1 G4:1 E5:1 C5:.5 D5:.5 E5:.5 F#5:.5 G5:1 G4:1 G4:1
   C5:1 D5:.5 C5:.5 B4:.5 A4:.5 B4:1 C5:.5 B4:.5 A4:.5 G4:.5 A4:1 B4:.5 A4:.5 G4:.5 F#4:.5 G4:3`);
  const minuetChords=['G','G','C','G','C','G','D','D','G','G','C','G','C','G','D','G'];
- // 모차르트 주제(작은 별 선율) 12마디(4/4박자). 화음은 반 마디마다: 알베르티 반주
- const twinkleMel=seq(`C5:1 C5:1 G5:1 G5:1 A5:1 A5:1 G5:2 F5:1 F5:1 E5:1 E5:1 D5:1 D5:1 C5:2
-  G5:1 G5:1 F5:1 F5:1 E5:1 E5:1 D5:2 G5:1 G5:1 F5:1 F5:1 E5:1 E5:1 D5:2
-  C5:1 C5:1 G5:1 G5:1 A5:1 A5:1 G5:2 F5:1 F5:1 E5:1 E5:1 D5:1 D5:1 C5:2`);
- const twinkleChords=['C','C','F','C','F','C','G','C','C','G','C','G','C','G','C','G','C','C','F','C','F','C','G','C'];
+ // 프렐류드 C장조: 마디마다 다섯 음(낮은 음부터). 한 마디는 16분음표 16개로 [1 2 3 4 5 3 4 5]를 두 번 연주한다.
+ const preludeBars=`C4 E4 G4 C5 E5|C4 D4 A4 D5 F5|B3 D4 G4 D5 F5|C4 E4 G4 C5 E5|C4 E4 A4 E5 A5|C4 D4 F#4 A4 D5|B3 D4 G4 D5 G5|B3 C4 E4 G4 C5|A3 C4 E4 G4 C5|D3 A3 D4 F#4 C5|G3 B3 D4 G4 B4|G3 Bb3 E4 G4 C#5|F3 A3 D4 A4 D5|F3 Ab3 D4 F4 B4|E3 G3 C4 G4 C5|E3 F3 A3 C4 F4|D3 F3 A3 C4 F4|G2 D3 G3 B3 F4|C3 E3 G3 C4 E4`.split('|').map(b=>b.trim().split(/\s+/).map(N));
  const CH={C:['C3','G3','E4'],F:['F3','C4','A4'],G:['G3','D4','B4'],D:['D3','A3','F#4']};
  const tracks={
-  minuet:{title:'미뉴에트 G장조 (페촐트)',beat:.58,mel:minuetMel,chords:minuetChords,style:'waltz'},
-  mozart:{title:'작은 별 주제 (모차르트)',beat:.6,mel:twinkleMel,chords:twinkleChords,style:'alberti'}
+  prelude:{title:'프렐류드 C장조 (바흐)',gain:1.9,beat:.92,bars:preludeBars,style:'prelude'},
+  minuet:{title:'미뉴에트 G장조 (페촐트)',beat:.58,mel:minuetMel,chords:minuetChords,style:'waltz'}
  };
- let ctx=null,master=null,bus=null,playing=false,timer=0,queue=[],loopStart=0,loopN=0,current=trackSelect?.value||'minuet';
+ let ctx=null,master=null,bus=null,playing=false,timer=0,queue=[],loopStart=0,loopN=0,current=trackSelect?.value||'prelude';
  const hz=m=>440*Math.pow(2,(m-69)/12);
- const level=()=>((volumeInput?Number(volumeInput.value):45)/100)*0.5;
+ const level=()=>((volumeInput?Number(volumeInput.value):45)/100)*0.5*(tracks[current]?.gain||1);
  function build(){
   ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
   bus=ctx.createGain();bus.connect(master);
@@ -41,19 +39,23 @@
  // 오르골 소리(멜로디)와 부드러운 반주
  function bell(m,t,vel,len){for(const [mult,amp] of [[1,1],[2,.22],[4,.05]]){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=hz(m)*mult;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel*amp*.42,t+.006);g.gain.exponentialRampToValueAtTime(.0004,t+len/Math.sqrt(mult));o.connect(g);g.connect(bus);o.start(t);o.stop(t+len+.05)}}
  function soft(m,t,vel,len){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=hz(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel*.2,t+.02);g.gain.exponentialRampToValueAtTime(.0004,t+len);o.connect(g);g.connect(bus);o.start(t);o.stop(t+len+.05)}
+ function piano(m,t,vel,len){for(const [type,mult,amp] of [['triangle',1,1],['sine',2,.18]]){const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=2600;o.type=type;o.frequency.value=hz(m)*mult;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel*amp*.34,t+.01);g.gain.exponentialRampToValueAtTime(.0004,t+len);o.connect(f);f.connect(g);g.connect(bus);o.start(t);o.stop(t+len+.05)}}
  // 한 바퀴(곡 전체)의 연주 일정. 두 번째 바퀴는 멜로디를 한 옥타브 올려 오르골 느낌을 살린다.
  function events(tr,start,n){
   const ev=[],B=tr.beat,up=n%2===1?12:0;let t=0;
+  if(tr.style==='prelude'){const S=B/4;tr.bars.forEach((nt,i)=>{const s0=start+i*16*S;
+    for(const h of [0,8]){ev.push([s0+h*S,'soft',nt[0],.9,8*S*1.1]);ev.push([s0+(h+1)*S,'soft',nt[1],.55,7*S]);
+     [2,3,4,2,3,4].forEach((k,j)=>ev.push([s0+(h+2+j)*S,'piano',nt[k],j%3===0?.5:.42,1.4]))}});
+   return {ev:ev.sort((a,b)=>a[0]-b[0]),length:tr.bars.length*16*S}}
   for(const [m,d] of tr.mel){if(m!==null)ev.push([start+t*B,'bell',m+up,.7,Math.max(.9,d*B*1.6)]);t+=d}
   const total=t;
   if(tr.style==='waltz')tr.chords.forEach((c,i)=>{const [b,x,y]=CH[c].map(N),s=start+i*3*B;ev.push([s,'soft',b,1,B*2.6]);for(const k of [1,2]){ev.push([s+k*B,'soft',x+12,.45,B*.9]);ev.push([s+k*B,'soft',y,.4,B*.9])}});
-  else tr.chords.forEach((c,i)=>{const [b,x,y]=CH[c].map(N),s=start+i*2*B;[b+12,x+12,y,x+12].forEach((m,k)=>ev.push([s+k*B/2,'soft',m,k?.42:.6,B*.8]))});
   return {ev:ev.sort((a,b)=>a[0]-b[0]),length:total*B};
  }
  function schedule(){
   const now=ctx.currentTime,tr=tracks[current];
   while(!queue.length||queue[queue.length-1][0]<now+1.5){const {ev,length}=events(tr,loopStart,loopN);queue.push(...ev);loopStart+=length+tr.beat;loopN++;if(queue.length>2000)break}
-  while(queue.length&&queue[0][0]<now+1.2){const [t,kind,m,vel,len]=queue.shift();if(t>=now-.05)(kind==='bell'?bell:soft)(m,Math.max(t,now),vel,len)}
+  while(queue.length&&queue[0][0]<now+1.2){const [t,kind,m,vel,len]=queue.shift();if(t>=now-.05)({bell,soft,piano}[kind])(m,Math.max(t,now),vel,len)}
   timer=setTimeout(schedule,250);
  }
  function render(){buttons.forEach(b=>{b.setAttribute('aria-pressed',String(playing));const label=b.querySelector('.music-label')||b;label.textContent=playing?'잔잔한 음악 끄기':'잔잔한 음악 켜기'});if(nowEl)nowEl.textContent=playing?`지금 연주 중: ${tracks[current].title}`:''}
@@ -69,7 +71,7 @@
   playing=false;clearTimeout(timer);queue=[];setTimeout(()=>{if(!playing)ctx.suspend().catch(()=>{})},1000);render();
  }
  buttons.forEach(b=>b.addEventListener('click',()=>playing?stop():start()));
- trackSelect?.addEventListener('change',()=>{current=trackSelect.value in tracks?trackSelect.value:'minuet';if(playing){restart();render()}});
+ trackSelect?.addEventListener('change',()=>{current=trackSelect.value in tracks?trackSelect.value:'prelude';if(playing){restart();const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(level(),t,.2);render()}});
  volumeInput?.addEventListener('input',()=>{if(ctx&&playing){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(level(),t,.1)}});
  window.geometryMusic={get playing(){return playing},get track(){return current},start,stop,tracks:Object.keys(tracks)};
  render();
