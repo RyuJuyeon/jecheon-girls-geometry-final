@@ -52,7 +52,7 @@ export async function verifyFeedbackUI(b){
  const code=await tab.evaluate(()=>window.examReady.code);assert.equal(await tab.locator('.er-code-text').inputValue(),code);assert.match(await tab.locator('.er-code-what').textContent(),/담기지 않는 것: 이름, 학번/);
  const ctx2=await b.newContext({viewport:{width:390,height:900}});const t2=await ctx2.newPage();t2.on('pageerror',e=>errors.push(e.message));await t2.goto(base+'mistakes.html');assert.ok(await t2.locator('#m-empty').isVisible());assert.ok(await t2.locator('#m-backup [data-backup=file]').count());
  await t2.locator('#m-backup [data-backup=file]').setInputFiles(path);await t2.locator('[data-backup=merge]').click();assert.match(await t2.locator('#m-backup .backup-status').textContent(),/불러왔어요/);assert.equal(await t2.locator('.m-card').count(),1);
- await t2.locator('#m-backup [data-backup=file]').setInputFiles({name:'x.json',mimeType:'application/json',buffer:Buffer.from('{"app":"nope"}')});assert.match(await t2.locator('#m-backup .backup-status').textContent(),/학습 기록 파일이 아니에요/);
+ await t2.locator('#m-backup [data-backup=file]').setInputFiles({name:'x.json',mimeType:'application/json',buffer:Buffer.from('{"app":"nope"}')});await t2.locator('#m-backup .backup-status').filter({hasText:'학습 기록 파일이 아니에요'}).waitFor({timeout:5000});
  await t2.goto(base+'index.html#review');await t2.waitForFunction(()=>window.examReady);assert.equal(await t2.evaluate(()=>window.examReady.units.space.attempted),1);assert.ok(await t2.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  const code2=await t2.evaluate(()=>window.examReady.code);await ctx2.close();
  // 교사용 반 결과 모아 보기

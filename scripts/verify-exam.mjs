@@ -52,7 +52,7 @@ export function verifyExam(){
  for(const l of labs.filter(l=>l.unit!=='conics'))assert.ok(ITEM_TYPES['lab-'+l.id]?.every(id=>byId[id]),l.id);
  // 준비도·예상 점수
  const items=[...bankQuestions.filter(q=>q.unit!=='conics').map(q=>({id:q.id,unit:q.unit,stage:q.stage})),...labs.filter(l=>l.unit!=='conics').map(l=>({id:'lab-'+l.id,unit:l.unit,stage:'실험'}))];
- assert.equal(items.length,64);
+ assert.equal(items.length,95);
  let r=compute({items});assert.equal(r.prediction,null);assert.equal(r.need.total,15);assert.equal(r.units.space.mastery,0);
  const all=(fn)=>Object.fromEntries(items.map((i,k)=>[i.id,fn(i,k)]));
  r=compute({items,grades:all(()=>({tries:1,solved:true}))});assert.ok(r.prediction.low>=90&&r.prediction.high===100,JSON.stringify(r.prediction));assert.equal(r.level,'탄탄해요');near(r.units.space.mastery,1);
@@ -73,7 +73,7 @@ const base='http://127.0.0.1:4175/dist/';
 export async function verifyExamUI(b){
  const ctx=await b.newContext({viewport:{width:1280,height:900}});const tab=await ctx.newPage();const errors=[];tab.on('pageerror',e=>errors.push(e.message));
  await tab.goto(base+'index.html#review');await tab.waitForFunction(()=>window.examReady);assert.match(await tab.locator('.er-score').textContent(),/15문항 더 풀면/);assert.equal(await tab.locator('.er-gauge').count(),2);assert.ok(await tab.locator('#review-path').count());
- await tab.evaluate(()=>{const ids=JSON.parse(document.querySelector('#exam-ready-data').textContent).items.map(i=>i.id);const g={};ids.slice(0,10).forEach(id=>g[id]={tries:1,solved:true});ids.slice(24,34).forEach((id,k)=>g[id]={tries:1,solved:k%2===0});localStorage.setItem('geometry-bank-grade-v1',JSON.stringify(g));localStorage.setItem('geometry-mistakes-v1',JSON.stringify({'b-v03':{id:'b-v03',status:'open',reason:'calc',lastWrong:'2026-11-26',wrongCount:1},'2-06':{id:'2-06',status:'open',reason:'',lastWrong:'2026-11-26',wrongCount:1}}))});
+ await tab.evaluate(()=>{const items=JSON.parse(document.querySelector('#exam-ready-data').textContent).items,sp=items.filter(i=>i.unit==='space').map(i=>i.id),ve=items.filter(i=>i.unit==='vectors').map(i=>i.id);const g={};sp.slice(0,10).forEach(id=>g[id]={tries:1,solved:true});ve.slice(0,10).forEach((id,k)=>g[id]={tries:1,solved:k%2===0});localStorage.setItem('geometry-bank-grade-v1',JSON.stringify(g));localStorage.setItem('geometry-mistakes-v1',JSON.stringify({'b-v03':{id:'b-v03',status:'open',reason:'calc',lastWrong:'2026-11-26',wrongCount:1},'2-06':{id:'2-06',status:'open',reason:'',lastWrong:'2026-11-26',wrongCount:1}}))});
  await tab.reload();await tab.waitForFunction(()=>window.examReady?.prediction);const p=await tab.evaluate(()=>window.examReady.prediction);assert.match(await tab.locator('.er-score').textContent(),new RegExp(`준비도 ${p.low}~${p.high}%`));assert.ok(!/예상 (기말고사 )?점수/.test(await tab.locator('#review').textContent()));assert.equal(await tab.locator('.er-steps li.now').count(),1);
  assert.equal(await tab.locator('.er-type').count(),2);const links=await tab.locator('.er-type .er-primary').evaluateAll(a=>a.map(x=>x.getAttribute('href')));assert.deepEqual(links.sort(),['drill.html?type=line-plane','drill.html?type=vec-perp']);
  for(const w of [390,320]){await tab.setViewportSize({width:w,height:800});assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))}

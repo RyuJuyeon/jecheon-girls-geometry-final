@@ -34,7 +34,7 @@ npm run serve
 - `public/readiness.js`, `public/exam-ready.js`, `public/drill/`: 나의 시험 준비(게이지·예상 점수 범위·맞춤 복습)와 변형 문제 연습. 자세한 내용은 docs/EXAM-READY.md.
 - `public/mistakes.js`, `public/mistakes-page.js`, `scripts/mistakes.mjs`: 오답노트(자동 수집·이유·졸업·인쇄). 자세한 내용은 docs/MISTAKES.md.
 - `content/labs.mjs`, `public/labs/`: 기하 실험실 10개(공간·벡터, Three.js·SVG). 자세한 내용은 docs/LABS.md.
-- `content/bank.mjs`: 문제은행 74문항과 자동 채점 칸. `public/answer.js`: 채점용 수식 해석기.
+- `content/bank.mjs`: 문제은행 105문항과 자동 채점 칸. `public/answer.js`: 채점용 수식 해석기.
 - `content/course.mjs`: 개념, 20문항, 단계별 힌트, 정답, 풀이, 오개념, 채점 기준, 검산값. 웹과 PDF의 공통 원본입니다.
 - `content/standards.json`: MCP에서 조회한 성취기준 원문·출처 위치의 스냅샷입니다.
 - `public/`: 화면 스타일과 브라우저 동작입니다. 수식은 빌드 시 KaTeX로 변환합니다.
@@ -87,4 +87,4 @@ MCP의 지도 관련 항목은 일반적인 관찰 증거·평가 관점이며, 
 
 ## 단원별 문제은행
 
-`bank.html`에서 창작 74문항(이차곡선 20 · 공간도형과 공간좌표 27 · 벡터 27)을 단원·난이도·유형으로 고를 수 있습니다. 문항별 손풀이·힌트·정답·해설을 제공하며 자동 채점은 하지 않습니다. 기존 기말 복습 20문항과 PDF 7종은 유지합니다. 새 문항은 웹 전용이며 기존 PDF에 포함되지 않습니다. [자료 반영 범위·문항 구성·검증 안내](docs/QUESTION-BANK.md)를 확인하세요.
+`bank.html`에서 창작 105문항(이차곡선 20 · 공간도형과 공간좌표 41 · 벡터 44)을 단원·난이도·유형으로 고를 수 있습니다. 문항별 손풀이·힌트·정답·해설을 제공하며 자동 채점은 하지 않습니다. 기존 기말 복습 20문항과 PDF 7종은 유지합니다. 새 문항은 웹 전용이며 기존 PDF에 포함되지 않습니다. [자료 반영 범위·문항 구성·검증 안내](docs/QUESTION-BANK.md)를 확인하세요.
