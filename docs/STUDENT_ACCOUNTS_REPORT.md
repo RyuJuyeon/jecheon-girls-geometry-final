@@ -8,7 +8,7 @@
 - `npm run build`, `npm run pdf`(7종·40쪽), `npm test` 전체 통과. 최신 검증 결과는 로컬 output/qa/verification.json.
 - Firestore 로컬 에뮬레이터 권한 테스트 5개 통과: 본인/담당 교사 읽기, 교사 쓰기 거부, 역할 승격·재배정 거부, 담당 학생 목록 쿼리 제한, 기록 크기/버전 검증. 실제 Firebase 계정 통합 검증은 아직 남음.
 - `npm audit --omit=dev`: 공개 사이트 실행 의존성 취약점 0건. Firebase CLI 등 개발 도구 설치 시 보고된 개발 의존성 경고는 실행 의존성 점검과 별개이며 제거됐다고 주장하지 않음.
-- Firebase 이메일/비밀번호 로그인 활성화 확인. 무료 Standard Firestore 서울 리전 생성 완료. 역할별 규칙은 게시 대기, 실제 학생/교사 계정 발급 및 사이트 온라인 활성화·main 병합은 미실시.
+- Firebase 이메일/비밀번호 로그인 활성화 확인. 무료 Standard Firestore 서울 리전 생성 완료. 2026-12-03 사용자 승인 후 역할별 규칙 게시 성공 확인. 실제 학생/교사 계정 발급 및 사이트 온라인 활성화·main 병합은 미실시.
 - 변경 파일: public/account-firestore.js, public/account-teacher.js, functions/manage-student.mjs, firestore.rules/indexes.json, firebase.json, 계정 UI·저장 모듈, content/platform.mjs, scripts/platform.mjs/accounts.mjs/verify-accounts.mjs, 플랫폼·계정 CSS, 테스트/CI/패키지 잠금/연결 문서.
 
 ## 이전 구현 기록 — 2026-11-30
