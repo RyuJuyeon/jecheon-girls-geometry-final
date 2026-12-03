@@ -9,7 +9,7 @@ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),sub=(a,b)=>a.map((x,i)=>x-b[i]),a
 // 여러 평면으로 잘라 본 단면의 변의 개수 최댓값
 function maxSidesFound(){let best=0;for(const n of [[1,1,1],[1,2,3],[3,2,1],[1,1,2],[2,3,5],[1,-1,2],[2,1,1],[1,3,2]]){const [lo,hi]=dRange(n);for(let i=0;i<=80;i++)best=Math.max(best,cubeSection(n,lo+(hi-lo)*i/80).length)}return best}
 export function verifyLabsMath(){
- assert.equal(labs.length,8);assert.equal(new Set(labs.map(l=>l.id)).size,8);
+ assert.equal(labs.length,10);assert.equal(new Set(labs.map(l=>l.id)).size,10);
  // 실험별 독립 계산값 (문항 데이터의 정답 문자열과 별도로 계산)
  const hex=cubeSection([1,1,1],3);
  const shortest=(()=>{const A=[1,2,3],B=[5,4,1],A2=[1,2,-3],t=3/(3+1),P=add(A2,scale(sub(B,A2),t));let best=Infinity;for(let x=0;x<=6;x+=.01)for(let y=0;y<=6;y+=.05)best=Math.min(best,norm(sub(A,[x,y,0]))+norm(sub(B,[x,y,0])));return {A2z:A2[2],min:norm(sub(A2,B)),P,best}})();
@@ -24,7 +24,9 @@ export function verifyLabsMath(){
   'vector-ops':[...w,norm(w),null],
   'boat':[Math.hypot(4,3),60/4,3*(1/4),Math.sqrt(25-9)],
   'line-plane':[lp.t,lp.P[2],null,lp.k],
-  'similarity':[cos([1,2,2],[2,1,2]),cos([1,2,2],[2,4,4]),null]
+  'similarity':[cos([1,2,2],[2,1,2]),cos([1,2,2],[2,4,4]),null],
+  'tetra-centroid':(()=>{const A=[0,0,3],B=[3,0,0],C=[0,3,0],D=[3,3,3],G1=scale(add(add(B,C),D),1/3);return [G1[2],(A[0]+3*G1[0])/4,null]})(),
+  'bezier':(()=>{const A=[0,4],O=[0,0],B=[4,0],Q=t=>{const l=(p,q)=>add(scale(p,1-t),scale(q,t));return l(l(A,O,t),l(O,B,t))};return [Q(.5)[0],Q(.5)[1],Q(.25)[1],null]})()
  };
  for(const lab of labs){
   assert.ok(lab.steps.length>=3&&lab.facts&&lab.intro&&lab.summary,lab.id);assert.equal(computed[lab.id].length,lab.checks.length,lab.id);
@@ -35,6 +37,11 @@ export function verifyLabsMath(){
  assert.equal(hex.length,6);assert.equal(classify(hex),'정육각형');
  const maxSides=Math.max(...[[1,1,1],[1,2,3],[3,2,1],[1,1,2],[2,3,5],[1,-1,2]].flatMap(n=>{const [lo,hi]=dRange(n);return Array.from({length:41},(_,i)=>cubeSection(n,lo+(hi-lo)*i/40).length)}));assert.equal(maxSides,6);
  assert.match(labs.find(l=>l.id==='cube-section').checks[0].options[0],/면은 6개/);assert.ok(!labs.find(l=>l.id==='cube-section').steps.join(' ').includes('칠각형'));
+ { // 사면체: 3:1에서만 네 내분점이 일치, 베지에 자취는 포물선 √x+√y=2
+  const V=[[0,0,3],[3,0,0],[0,3,0],[3,3,3]],G=V.map((_,i)=>scale(V.filter((__,j)=>j!==i).reduce(add,[0,0,0]),1/3)),pts=k=>V.map((v,i)=>scale(add(v,scale(G[i],k)),1/(k+1))),spread=k=>Math.max(...pts(k).flatMap(a=>pts(k).map(b=>norm(sub(a,b)))));
+  assert.ok(spread(3)<1e-12);for(const k of [1,2,4])assert.ok(spread(k)>.1);assert.equal(labs.find(l=>l.id==='tetra-centroid').checks[2].answer,2);
+  for(const t of [.1,.5,.9]){const x=4*t*t,y=4*(1-t)**2;near(Math.sqrt(x)+Math.sqrt(y),2)}assert.equal(labs.find(l=>l.id==='bezier').checks[3].answer,1);
+ }
  near(shortest.best,6,.02);assert.ok(shortest.best>=6-1e-9);
  const sim=[[1,3,0],[6,1,2],[0,2,5]].map(b=>cos([3,0,1],b));assert.equal(sim.indexOf(Math.max(...sim)),labs.find(l=>l.id==='similarity').checks[2].answer);
  assert.equal(dot([1,2,1],[1,-1,1]),0);assert.notEqual(dot([1,2,1],[-1,0,1]),6); // line-plane k=-1에서 평행, A는 평면 밖
@@ -46,7 +53,7 @@ const setRange=(tab,label,value)=>tab.getByLabel(label,{exact:true}).evaluate((e
 const setVector=async(tab,legend,values)=>{const inputs=tab.locator('fieldset.lab-vector',{hasText:legend}).locator('input');for(const [i,v] of values.entries())await inputs.nth(i).fill(String(v))};
 export async function verifyLabsUI(tab){
  await tab.setViewportSize({width:1280,height:900});
- await tab.goto(base+'index.html');const hrefs=await tab.locator('#labs a[href^="lab-"]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));assert.equal(hrefs.length,8);
+ await tab.goto(base+'index.html');const hrefs=await tab.locator('#labs a[href^="lab-"]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));assert.equal(hrefs.length,labs.length);
  const errors=[];tab.on('pageerror',e=>errors.push(e.message));
  for(const lab of labs){
   await tab.goto(base+`lab-${lab.id}.html`);await tab.waitForFunction(()=>window.labState);
@@ -67,6 +74,8 @@ export async function verifyLabsUI(tab){
  await tab.goto(base+'lab-line-plane.html');await tab.waitForFunction(()=>window.labState);await setVector(tab,'직선 위의 점 A',[1,0,2]);await setVector(tab,'방향벡터 u',[1,1,-1]);await setRange(tab,'d',11);s=await state(tab);near(s.t,4);assert.deepEqual(s.P.map(x=>Math.round(x*1e9)/1e9),[5,4,-2]);
  await tab.getByRole('button',{name:'처음 상태'}).click();await tab.getByRole('button',{name:'u를 n과 수직으로'}).click();s=await state(tab);assert.equal(s.dot,0);assert.match(s.relation,/평행/);
  await tab.goto(base+'lab-similarity.html');await tab.waitForFunction(()=>window.labState);await setVector(tab,'학생 B의 점수',[2,1,2]);s=await state(tab);near(s.cos,8/9);await tab.getByRole('button',{name:'b를 a의 2배로'}).click();near((await state(tab)).cos,1);
+ await tab.goto(base+'lab-tetra-centroid.html');await tab.waitForFunction(()=>window.labState);s=await state(tab);assert.equal(s.meet,false);await tab.getByRole('button',{name:'3 : 1'}).click();s=await state(tab);assert.equal(s.meet,true);s.Q.forEach(q=>q.forEach(x=>near(x,1.5)));await setVector(tab,'꼭짓점 D',[4,1,2]);s=await state(tab);assert.equal(s.meet,true);s.Q[0].forEach((x,i)=>near(x,s.mean[i]));
+ await tab.goto(base+'lab-bezier.html');await tab.waitForFunction(()=>window.labState);await tab.getByRole('button',{name:'t = 1/4'}).click();s=await state(tab);near(s.Q[0],.25);near(s.Q[1],2.25);await setRange(tab,'t (0 ≤ t ≤ 1)',1);s=await state(tab);assert.deepEqual(s.Q,[4,0]);
  // 실험 확인 문제 자동 채점
  await tab.goto(base+'lab-cube-section.html');await tab.locator('form.autocheck input[name=f0][value="0"]').check();await tab.locator('form.autocheck input[name=f1]').fill('6');await tab.locator('form.autocheck input[name=f2]').fill('3');await tab.locator('form.autocheck input[name=f3]').fill('√2');await tab.locator('form.autocheck button[type=submit]').click();await tab.locator('.check-result').filter({hasText:'모두 맞았어요'}).waitFor();
  assert.deepEqual(errors,[]);

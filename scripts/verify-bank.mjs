@@ -20,11 +20,26 @@ export function verifyBankMath(){
  'b-v09':[norm([2,-1,2]),...scale([2,-1,2],1/norm([2,-1,2]))],'b-v10':[...sub([3,-1,2],[1,4,-2]),norm(sub([3,-1,2],[1,4,-2]))],'b-v11':[-(3*1-1*4)/2],'b-v12':[2*3*Math.cos(2*Math.PI/3),Math.sqrt(4+2*2*3*Math.cos(2*Math.PI/3)+9)],
  'b-v13':add([1,0,2],sub([4,3,1],[3,1,0])),'b-v14':[dot([1,-1,0],[0,1,-1]),Math.acos(dot([1,-1,0],[0,1,-1])/(norm([1,-1,0])*norm([0,1,-1])))],'b-v15':[dot([1,2,2],[3,0,4]),.5*Math.sqrt(dot([1,2,2],[1,2,2])*dot([3,0,4],[3,0,4])-dot([1,2,2],[3,0,4])**2)],
  'b-v16':(()=>{const a=[1,0,1],d=[1,1,1],p=[3,1,4],t=dot(sub(p,a),d)/dot(d,d),q=add(a,scale(d,t));return [...q,norm(sub(p,q))]})(),'b-v17':[Math.abs(dot([1,2,-2],[3,-1,2])-6)/norm([1,2,-2])],
- 'b-v18':(()=>{const k=-(2*1-1*3)/2;return [k,3/norm([2,-1,k])]})(),'b-v19':[...scale(add([1,0,3],[3,4,-1]),.5),Math.sqrt(7+dot(sub([3,4,-1],[1,0,3]),sub([3,4,-1],[1,0,3]))/4)],'b-v20':(()=>{const a=[1,2,0],d=[1,0,1],t=-dot(a,d)/dot(d,d);return [t,norm(add(a,scale(d,t)))]})()
+ 'b-v18':(()=>{const k=-(2*1-1*3)/2;return [k,3/norm([2,-1,k])]})(),'b-v19':[...scale(add([1,0,3],[3,4,-1]),.5),Math.sqrt(7+dot(sub([3,4,-1],[1,0,3]),sub([3,4,-1],[1,0,3]))/4)],'b-v20':(()=>{const a=[1,2,0],d=[1,0,1],t=-dot(a,d)/dot(d,d);return [t,norm(add(a,scale(d,t)))]})(),
+ // 3차 확장 14문항: 좌표·정의에서 다시 계산한다(정답 데이터와 별도).
+ 'b-s21':(()=>{const u=sub([1,1,0],[0,0,0]),v=sub([1,1,1],[1,0,0]);return [Math.acos(Math.abs(dot(u,v))/(norm(u)*norm(v)))]})(),
+ 'b-s26':(()=>{const A=[1,-2,3],B=[4,7,-6],t=A[2]/(A[2]-B[2]),P=add(A,scale(sub(B,A),t));return [(1-t)/t,P[0],P[1]]})(),
+ 'b-s22':[Math.PI*9/Math.cos(Math.PI/2-Math.PI/3)],
+ 'b-s23':(()=>{const A=[3,0,0],B=[0,4,0],C=[0,0,2],t=dot(sub([0,0,0],A),sub(B,A))/dot(sub(B,A),sub(B,A)),H=add(A,scale(sub(B,A),t)),n1=[4*2,3*2,3*4];return [norm(H),norm(sub(C,H)),Math.abs(dot(n1,[0,0,1]))/norm(n1)]})(),
+ 'b-s24':(()=>{const A=[2,0,1],B=[0,4,-1],C=[-2,2,3],D=[4,-2,5],G1=scale(add(add(B,C),D),1/3),P=scale(add(A,scale(G1,3)),1/4);return [G1[2],...P]})(),
+ 'b-s25':(()=>{const B=[2,0,0],D=[0,2,0],M=[2,2,1],c=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],n=c(sub(D,B),sub(M,B));return [norm(n)/2,Math.abs(n[2])/norm(n)]})(),
+ 'b-s27':[(6-Math.sqrt(36-28))/2,(6+Math.sqrt(36-28))/2],
+ 'b-v21':(()=>{const P=k=>[Math.cos(k*Math.PI/3),Math.sin(k*Math.PI/3)],A=P(0),B=P(1),D=P(3),F=P(5),a=sub(B,A),b=sub(F,A),solve=w=>{const det=a[0]*b[1]-a[1]*b[0];return [(w[0]*b[1]-w[1]*b[0])/det,(a[0]*w[1]-a[1]*w[0])/det]};return [...solve(sub(D,A)),...solve(sub(D,B))]})(),
+ 'b-v22':(()=>{const AB=sub([3,-1,2],[1,2,-1]),t=(7-1)/AB[0];return [2+t*AB[1],t]})(),
+ 'b-v23':(()=>{const p=[1,0,0],q=[0,1,0],r=[0,0,1],N=scale(add(add(add(p,q),add(p,r)),add(q,r)),1/3),G=add(add(p,q),r);return [N[0],norm(N)/norm(sub(G,N))]})(),
+ 'b-v24':(()=>{const u=[1,1,0],n=[0,1,1],c=Math.abs(dot(u,n))/(norm(u)*norm(n));return [Math.acos(c),Math.asin(c)]})(),
+ 'b-v25':(()=>{const a=[2,-1,1],b=[1,1,2];return [dot(a,b),Math.acos(Math.abs(dot(a,b))/(norm(a)*norm(b)))]})(),
+ 'b-v26':(()=>{const t=1,P=[1+2*t,3+t,-1-t],u=[2,1,-1],v=[1,2,1];return [...P,Math.acos(Math.abs(dot(u,v))/(norm(u)*norm(v)))]})(),
+ 'b-v27':(()=>{const A=[0,4],O=[0,0],B=[4,0],Q=t=>{const P1=add(scale(A,1-t),scale(O,t)),P2=add(scale(O,1-t),scale(B,t));return add(scale(P1,1-t),scale(P2,t))};let m=Infinity;for(let i=0;i<=1000;i++){const q=Q(i/1000);m=Math.min(m,q[0]+q[1])}return [...Q(.5),Q(.25)[1],m]})(),
  };
- assert.equal(bankQuestions.length,60);assert.equal(new Set(bankQuestions.map(q=>q.id)).size,60);
- for(const q of bankQuestions){assert.ok(computed[q.id]);assert.equal(q.expected.length,computed[q.id].length);q.expected.forEach((v,i)=>near(v,computed[q.id][i]));assert.equal(q.hints.length,2);for(const key of ['prompt','answer','solution','misconception','topic'])assert.ok(q[key]);assert.ok(['original-v1','original-v2'].includes(q.provenance))}
- for(const unit of ['conics','space','vectors']){const qs=bankQuestions.filter(q=>q.unit===unit);assert.equal(qs.length,20);assert.deepEqual(['기본','적용','도전'].map(stage=>qs.filter(q=>q.stage===stage).length),[7,8,5])}
+ assert.equal(bankQuestions.length,74);assert.equal(new Set(bankQuestions.map(q=>q.id)).size,74);
+ for(const q of bankQuestions){assert.ok(computed[q.id]);assert.equal(q.expected.length,computed[q.id].length);q.expected.forEach((v,i)=>near(v,computed[q.id][i]));assert.equal(q.hints.length,2);for(const key of ['prompt','answer','solution','misconception','topic'])assert.ok(q[key]);assert.ok(['original-v1','original-v2','original-v3'].includes(q.provenance))}
+ const per={conics:[7,8,5],space:[9,11,7],vectors:[9,11,7]};for(const unit of ['conics','space','vectors']){const qs=bankQuestions.filter(q=>q.unit===unit);assert.equal(qs.length,per[unit].reduce((a,b)=>a+b));assert.deepEqual(['기본','적용','도전'].map(stage=>qs.filter(q=>q.stage===stage).length),per[unit])}
  // Independent geometric substitution checks beyond answer metadata.
  near(3**2/18+2**2/8,1);near(2*3+3*2,12);
  for(const x of [-2,0,1,5])near(x*x/8-(x/2-1)**2-1,-((x-4)**2)/8);
@@ -48,6 +63,14 @@ export function verifyBankMath(){
  near(dot([2,-1,.5],[1,3,2]),0); // v18 법선 수직
  for(const [y,z] of [[3,0],[0,3],[-3,0]]){near(4*4+y*y+z*z,25);near((4-6)**2+y*y+z*z,13)} // s20
  near(Math.sqrt(2)/Math.sqrt(6),Math.sqrt(3)/3); // s18 두 방법 일치
+ // 3차 확장 조건 대입 검사
+ for(const r of [3-Math.SQRT2,3+Math.SQRT2])near((1-r)**2+(2-r)**2+(3-r)**2,r*r); // s27 구 위의 점
+ near(Math.hypot(1,1,1)*0.5*Math.hypot(2,2,0),Math.sqrt(6)); near(Math.sqrt(6)*Math.sqrt(6)/3,2); // s25 넓이 두 방법, 정사영 넓이 2
+ near(Math.sqrt(61)*6/Math.sqrt(61),6); // s23 정사영 넓이 = 삼각형 OAB
+ near(dot([1,1,0],[0,1,1]),1); near(1+2*1-(1+2)+0,0); // v24 교차(평행 아님)
+ near(1+2*1,1+2);near(3+1,2*2);near(-1-1,-4+2); // v26 교점 대입
+ for(const t of [0,.3,1]){const x=4*t*t,y=4*(1-t)**2;near(Math.sqrt(x)+Math.sqrt(y),2)} // v27 자취 √x+√y=2(포물선의 일부)
+ near(scale(add(add([2,0,1],[0,4,-1]),add([-2,2,3],[4,-2,5])),1/4)[2],2); // s24 네 꼭짓점 평균
  // 자동 채점 칸: 숫자 정답은 검산된 expected 중 하나와 같아야 하고, 선택형 정답은 보기 범위 안이어야 한다.
  for(const q of bankQuestions){assert.ok(q.checks.length>=1,q.id+' 채점 칸 없음');for(const f of q.checks){assert.ok(f.label);if(f.type==='choice'){assert.ok(Number.isInteger(f.answer)&&f.answer>=0&&f.answer<f.options.length,q.id)}else{const v=parse(f.answer);assert.ok(Number.isFinite(v),q.id+' 정답식 해석 실패 '+f.answer);assert.ok(q.expected.some(e=>Math.abs(e-v)<1e-9),q.id+' 채점 정답 '+f.answer+'이 검산값에 없음');assert.equal(grade(f,f.answer),'correct')}}}
  const choice=id=>bankQuestions.find(q=>q.id===id).checks.find(f=>f.type==='choice');
@@ -61,10 +84,10 @@ export function verifyBankMath(){
  assert.equal(grade({type:'choice',answer:2},'2'),'correct');assert.equal(grade({type:'choice',answer:2},'0'),'wrong');assert.equal(grade({type:'choice',answer:2},''),'empty');
 }
 export async function verifyBankUI(tab,b){
- await tab.goto('http://127.0.0.1:4175/dist/bank.html');assert.equal(await tab.locator('.bank-card').count(),60);
+ await tab.goto('http://127.0.0.1:4175/dist/bank.html');assert.equal(await tab.locator('.bank-card').count(),bankQuestions.length);
  for(const width of [1440,768,390,320]){await tab.setViewportSize({width,height:1000});assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}
  await tab.locator('[name=unit]').selectOption('conics');assert.equal(await tab.locator('.bank-card:visible').count(),20);await tab.locator('[name=level]').selectOption('도전');assert.equal(await tab.locator('.bank-card:visible').count(),5);await tab.locator('[name=search]').fill('외부');assert.equal(await tab.locator('.bank-card:visible').count(),1);await tab.reload();assert.equal(await tab.locator('.bank-card:visible').count(),1);
- await tab.locator('[name=search]').fill('없는유형');assert.ok(await tab.locator('#bank-empty').isVisible());await tab.locator('button[type=reset]').click();await tab.waitForFunction(()=>document.querySelectorAll('.bank-card:not([hidden])').length===60);
+ await tab.locator('[name=search]').fill('없는유형');assert.ok(await tab.locator('#bank-empty').isVisible());await tab.locator('button[type=reset]').click();await tab.waitForFunction(n=>document.querySelectorAll('.bank-card:not([hidden])').length===n,bankQuestions.length);
  const urls=await tab.locator('.bank-card h3 a').evaluateAll(els=>els.map(e=>e.href));
  for(const url of urls){await tab.goto(url);assert.equal(await tab.locator('.question').count(),1);assert.ok(await tab.locator('form.autocheck').isVisible());assert.ok(await tab.locator('.check-field').count()>=1);assert.match(await tab.locator('.check-mistake-note').textContent(),/오답노트에 자동으로 저장/);assert.equal(await tab.locator('.katex-error').count(),0);await tab.locator('textarea:not([disabled])').waitFor();await tab.locator('[data-panel=hint]').click();assert.ok(await tab.locator('[data-view=hint]').isVisible());await tab.locator('[data-panel=solution]').click();assert.ok(await tab.locator('[data-view=solution]').isVisible());assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  const links=await tab.locator('a[href]').evaluateAll(els=>els.map(e=>e.getAttribute('href')));for(const href of new Set(links)){if(href.startsWith('#'))assert.equal(await tab.locator(href).count(),1);else assert.equal((await tab.request.get(new URL(href,url).href)).status(),200)} }
@@ -77,7 +100,7 @@ export async function verifyBankUI(tab,b){
  await tab.goto('http://127.0.0.1:4175/dist/practice-b-s01.html');await tab.locator('input[name=f0][value="0"]').check();await tab.locator('form.autocheck button[type=submit]').click();await tab.locator('.check-result').filter({hasText:'1칸 중 0칸'}).waitFor();
 await tab.locator('[data-check-reset]').click();assert.equal(await tab.locator('input[name=f0]:checked').count(),0);
  await tab.goto('http://127.0.0.1:4175/dist/practice-b-s01.html');assert.equal(await tab.locator('[data-key]').count(),0);
- await tab.goto('http://127.0.0.1:4175/dist/bank.html');assert.match(await tab.locator('#bank-progress').textContent(),/맞힌 문제 2개 · 다시 도전 1개/);assert.equal(await tab.locator('#bank-meter').getAttribute('max'),'60');
+ await tab.goto('http://127.0.0.1:4175/dist/bank.html');assert.match(await tab.locator('#bank-progress').textContent(),/맞힌 문제 2개 · 다시 도전 1개/);assert.equal(await tab.locator('#bank-meter').getAttribute('max'),String(bankQuestions.length));
  await tab.locator('[name=status]').selectOption('solved');assert.equal(await tab.locator('.bank-card:visible').count(),2);await tab.locator('[name=status]').selectOption('retry');assert.equal(await tab.locator('.bank-card:visible').count(),1);assert.match(await tab.locator('.bank-card:visible .bank-grade').textContent(),/다시 도전/);await tab.reload();assert.equal(await tab.locator('.bank-card:visible').count(),1);await tab.locator('button[type=reset]').click();
  for(const width of [390,320]){await tab.setViewportSize({width,height:900});await tab.goto('http://127.0.0.1:4175/dist/practice-b-c08.html');assert.ok(await tab.locator('form.autocheck').isVisible());assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))}
  const nojs=await b.newContext({javaScriptEnabled:false});const page=await nojs.newPage();await page.goto('http://127.0.0.1:4175/dist/practice-b-c01.html');assert.ok(await page.locator('[data-view=solution]').isVisible());assert.ok(await page.locator('form.autocheck').isHidden());await nojs.close();
