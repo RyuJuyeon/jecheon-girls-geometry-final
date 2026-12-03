@@ -52,7 +52,7 @@ export function verifyExam(){
  for(const l of labs.filter(l=>l.unit!=='conics'))assert.ok(ITEM_TYPES['lab-'+l.id]?.every(id=>byId[id]),l.id);
  // 준비도·예상 점수
  const items=[...bankQuestions.filter(q=>q.unit!=='conics').map(q=>({id:q.id,unit:q.unit,stage:q.stage})),...labs.filter(l=>l.unit!=='conics').map(l=>({id:'lab-'+l.id,unit:l.unit,stage:'실험'}))];
- assert.equal(items.length,48);
+ assert.equal(items.length,64);
  let r=compute({items});assert.equal(r.prediction,null);assert.equal(r.need.total,15);assert.equal(r.units.space.mastery,0);
  const all=(fn)=>Object.fromEntries(items.map((i,k)=>[i.id,fn(i,k)]));
  r=compute({items,grades:all(()=>({tries:1,solved:true}))});assert.ok(r.prediction.low>=90&&r.prediction.high===100,JSON.stringify(r.prediction));assert.equal(r.level,'탄탄해요');near(r.units.space.mastery,1);
@@ -63,8 +63,8 @@ export function verifyExam(){
  // 남은 오답은 맞혔어도 0.5, 졸업은 1, 여러 번 만에 맞히면 0.8
  assert.equal(credit('x',{x:{tries:1,solved:true}},{x:{status:'open'}}),.5);assert.equal(credit('x',{x:{tries:3,solved:false}},{x:{status:'graduated'}}),1);assert.equal(credit('x',{x:{tries:2,solved:true}},{}),.8);assert.equal(credit('x',{},{}),null);assert.equal(credit('x',{},{x:{status:'open'}}),0);
  // 범위: 푼 문제가 많을수록 좁아지고, 항상 0~100 안
- const half=n=>{const pick=items.filter((_,k)=>k%Math.ceil(48/n)===0);const g=Object.fromEntries(pick.map((i,k)=>[i.id,{tries:1,solved:k%3!==0}]));const x=compute({items,grades:g});return x.prediction?x.prediction.high-x.prediction.low:null};
- const w16=half(16),w48=half(48);assert.ok(w16!==null&&w48!==null&&w48<w16,`${w16} ${w48}`);
+ const half=n=>{const pick=items.filter((_,k)=>k%Math.ceil(items.length/n)===0);const g=Object.fromEntries(pick.map((i,k)=>[i.id,{tries:1,solved:k%3!==0}]));const x=compute({items,grades:g});return x.prediction?x.prediction.high-x.prediction.low:null};
+ const w16=half(16),w48=half(items.length);assert.ok(w16!==null&&w48!==null&&w48<w16,`${w16} ${w48}`);
  for(let s=0;s<200;s++){const g=all((i,k)=>Math.random()<.6?{tries:1+(k%3),solved:Math.random()<.7}:undefined);for(const k in g)if(!g[k])delete g[k];const x=compute({items,grades:g});if(x.prediction){assert.ok(x.prediction.low>=0&&x.prediction.high<=100&&x.prediction.low<=x.prediction.mid&&x.prediction.mid<=x.prediction.high)}}
  return count;
 }
