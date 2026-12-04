@@ -4,8 +4,8 @@
 
 | 영상 | 길이 | 코드 | 완성본 |
 |---|---|---|---|
-| 만든 과정 소개 | 2분 52초 | `src/MakingOf.jsx` | `out/making-of.mp4` |
-| 트레일러 | 57초 | `src/Trailer.jsx` | `out/trailer.mp4` |
+| 만든 과정 소개 | 2분 55초 | `src/MakingOf.jsx` | `out/making-of.mp4` |
+| 트레일러 | 51초 | `src/Trailer.jsx` | `out/trailer.mp4` |
 
 - `src/ui.jsx`: 두 영상이 같이 쓰는 화면 조각(사이트와 같은 초록·분홍 팔레트, 고치기 전/후 비교 장면)
 - `public/shots/`: 사이트 화면 캡처. **고치기 전 화면은 예전 커밋을 그대로 빌드해서 찍었습니다.**

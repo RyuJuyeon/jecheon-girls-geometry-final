@@ -12,7 +12,7 @@ tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.Offl
 S = json.load(open(R+'narration/script.json')); v = S['voice']; os.makedirs(R+'public/voice', exist_ok=True); dur = {}
 for part in ['making', 'trailer']:
     for key, text in S[part]:
-        g = sherpa_onnx.GenerationConfig(); g.sid = v['sid']; g.num_steps = 12; g.speed = v['speed']; g.extra['lang'] = v['lang']
+        g = sherpa_onnx.GenerationConfig(); g.sid = v['sid']; g.num_steps = 16; g.speed = v['speed']; g.extra['lang'] = v['lang']
         a = tts.generate(text, g); s = np.clip(np.array(a.samples, dtype=np.float32), -1, 1)
         with wave.open('/tmp/_n.wav', 'wb') as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(a.sample_rate); w.writeframes((s*32767).astype(np.int16).tobytes())
