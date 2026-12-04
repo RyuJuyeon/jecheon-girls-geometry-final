@@ -3,6 +3,8 @@ import {verifyLabsMath,verifyLabsUI} from './verify-labs.mjs';
 import {verifyMistakeRules,verifyMistakesUI} from './verify-mistakes.mjs';
 import {verifyExam,verifyExamUI} from './verify-exam.mjs';
 import {verifyFeedback,verifyFeedbackUI} from './verify-feedback.mjs';
+import {verifyDatabase} from './verify-db.mjs';
+import {verifyDbClient} from './verify-dbclient.mjs';
 import {checkNotebooks} from './verify-notebooks.mjs';
 import {units,navigation} from '../content/platform.mjs';
 import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {spawn} from 'node:child_process';
@@ -58,6 +60,7 @@ verifyFeedback();ok('개수 자동 계산(메인·복습·PDF 목록) · 기록 
 verifyMistakeRules();ok('오답노트 규칙: 자동 수집 · 이유 필수 · 같은 날 졸업 불가 · 자정 경계 · 재오답 시 다시 열림 · 수동 추가/스스로 확인 · 손상 데이터 · 226개 문항 연결');
 verifyLabsMath();ok('실험 16개 확인 문제 독립 계산 · 정육면체 단면 분류/최대 육각형 · 최단 경로 격자 탐색 · 관련 문항 연결');
 verifyBankMath();ok('창작 190문항 독립 검산 · 곡선/접선/거리/벡터 조건 대입 · 단원별 52·63·75문항 · 채점 정답=검산값 · 수식 해석기');
+await verifyDatabase();ok('Supabase 마이그레이션(PostgreSQL·가상 학생): RLS 전체 활성 · 학생은 자기 기록만 · 승인된 담당 교사만 학급 기록 · 익명 JWT 교사 불가 · 코드 해시 저장·재발급·기기 이동 · 무차별 대입 제한 · 문항 236개 동기화');
 const pdfs=(await fs.readdir('output/pdf')).filter(n=>n.endsWith('.pdf'));assert.equal(pdfs.length,10);for(const file of pdfs){const pdf=await PDFDocument.load(await fs.readFile('output/pdf/'+file));assert.equal(pdf.getPageCount(),file.includes('complete')?21:file.includes('concepts')?2:file.includes('worksheet')?5:6);for(const p of pdf.getPages())assert.ok(Math.abs(p.getWidth()-595.28)<2&&Math.abs(p.getHeight()-841.89)<2)}ok('PDF 7개 · 총 40쪽 · A4 규격');
 await fs.mkdir('output/qa',{recursive:true});await fs.mkdir('tmp/qa',{recursive:true});
 const server=spawn(process.execPath,['scripts/serve.mjs','.'],{env:{...process.env,PORT:'4175'},stdio:'pipe'});await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.once('error',reject)});
@@ -81,6 +84,7 @@ const links=await tab.locator('a[href]').evaluateAll(els=>els.map(e=>e.getAttrib
 await checkNotebooks(tab,b);ok('손풀이 30개 · 필기/지우개/취소/복원/PNG · 키보드 탭 · 펜/터치 분리 · 저장 실패 안내');
 await verifyFeedbackUI(b);ok('교과서 단원 순서 카드 · 시험 범위 설정(저장·되돌리기) · 차시 기준 진행 표시 · 기록 내보내기→다른 기기 불러오기 · 요약 코드 내용 표시 · 반 결과 모아 보기·CSV · 인쇄 시 백업 숨김');
 await verifyExamUI(b);ok('나의 시험 준비 · 시간 제한 실전 연습(제한 시간·자동 제출·답+풀이 점수): 잠금/예상 점수 범위 표시 · 오답 유형 맞춤 복습 · 변형 문제 채점·연속 정답·완료 · 같은 번호 같은 문제 · 좁은 화면');
+await verifyDbClient(b);ok('학습 기록 데이터베이스 화면(가짜 Supabase·가상 학생): 설정 없으면 요청 없음 · 학습 코드 연결 · 채점/틀린 이유/실전 연습 저장 · 연결 실패 시 기기에 보관 후 다시 보냄 · 중복 저장 방지 · 교사 승인·학급·코드 발급·보고서');
 await verifyMistakesUI(b);ok('오답노트 화면: 채점 후 자동 수집·이유 저장 · 다른 날 졸업 · 실험/복습 문항 · 필터·URL · 두 번 눌러 빼기 · A4 인쇄 머리글(이름 미저장) · 좁은 화면');
 await verifyLabsUI(tab);ok('실험 16개 페이지 · 3D/2D 화면 · 조작 결과(단면·정사영·최단경로·접하는 구·벡터 합·배·상대 속도·직선과 평면·유사도·종이접기·원뿔 단면·타원 당구·접선 판별식·원기둥 그림자) · 실험 채점 · 좁은 화면 · 내부 링크');
 await verifyBankUI(tab,b);ok('문제은행 필터/상태/검색/URL 복원 · 190개 학습 페이지/탭/채점 칸 · 자동 채점·근삿값·각도·선택형·복원 · 개별 저장');
