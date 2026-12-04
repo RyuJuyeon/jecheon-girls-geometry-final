@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>햇빛과 원기둥의 그림자</title>
+<style>
+:root{color-scheme:light;--ink:#213b39;--green:#36786c;--orange:#da8a28;--shadow:#64758c}*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:var(--ink);font-family:system-ui,'Malgun Gothic',sans-serif}main{max-width:1180px;margin:auto;padding:32px 24px}header p{color:#657872;margin:8px 0 24px}h1{font-size:28px;letter-spacing:-1px;margin:8px 0}small,.eyebrow{color:#657872}.eyebrow{letter-spacing:2px;font-size:12px}button,input{font:inherit}button{cursor:pointer;border:1px solid #cdd8d1;border-radius:8px;padding:9px 14px;background:white;color:var(--ink)}button:hover{background:#edf4ed}button.active{background:var(--green);color:white;border-color:var(--green)}.controls{padding:22px;background:white;border-radius:16px;border:1px solid #dce3d9}.slider-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.angle{font-size:28px;font-weight:600;color:var(--green);min-width:96px}.slider-wrap{flex:1;min-width:190px}input[type=range]{width:100%;accent-color:var(--green);cursor:pointer;min-height:32px}.ends{display:flex;justify-content:space-between;font-size:12px;color:#657872}.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.checks{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px}.checks label{display:flex;gap:7px;align-items:center;cursor:pointer;min-height:32px}input[type=checkbox]{accent-color:var(--green);width:18px;height:18px}.views{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.view{background:white;border:1px solid #dce3d9;border-radius:16px;overflow:hidden;min-width:0}.view h2{font-size:16px;font-weight:600;margin:20px 20px 0}.view p{margin:6px 20px 0;color:#657872;font-size:13px}.drawing{width:100%;height:310px;display:block}.legend{display:flex;gap:16px;flex-wrap:wrap;padding:0 20px 18px;font-size:13px}.swatch{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:3px;vertical-align:-1px}.result{padding:18px 20px;background:#eaf1e8;border-radius:12px;margin:18px 0;font-size:16px;line-height:1.65}.metrics{display:flex;flex-wrap:wrap;gap:12px 30px;margin:18px 0;font-size:14px}.metrics strong{font-variant-numeric:tabular-nums}.prompt{color:#657872;line-height:1.7}details{border-top:1px solid #d6dfd3;padding:18px 0;line-height:1.85}summary{cursor:pointer;font-weight:600}.math{max-width:820px}.formula{font-size:18px;color:var(--green)}svg text{font-family:inherit;font-size:13px;fill:var(--ink)}footer{font-size:12px;color:#657872;margin-top:14px}@media(max-width:760px){main{padding:20px 14px}h1{font-size:24px}.views{grid-template-columns:1fr}.drawing{height:280px}.controls{padding:16px}.slider-row{gap:8px}.angle{font-size:24px}header p{line-height:1.6}.checks{gap:10px}}
+</style></head>
+<body><main>
+<header><span class="eyebrow">수학 실험실 · 빛과 도형</span><h1>햇빛의 각도가 바뀌면, 그림자는?</h1><p>반지름 1, 높이 2인 원기둥입니다. 햇빛과 지면 사이의 각도를 움직여 보세요.</p></header>
+<section class="controls" aria-label="실험 조작">
+<div class="slider-row"><label for="angle">햇빛과 지면 사이의 각</label><output class="angle" id="angleValue" for="angle">60.0°</output><div class="slider-wrap"><input id="angle" type="range" min="0" max="90" step="0.1" value="60"><div class="ends"><span>0° · 지면과 나란히</span><span>90° · 수직으로</span></div></div></div>
+<div class="presets"><button data-angle="30">30°</button><button data-angle="60">문제의 60°</button><button data-angle="63.43494882292201">경계각 ≈ 63.4°</button><button data-angle="75">75°</button><button data-angle="90">90°</button></div>
+<div class="checks"><label><input id="half" type="checkbox" checked>끝부분 반원 강조</label><label><input id="transparent" type="checkbox">원기둥을 투명하게</label><label><input id="rays" type="checkbox" checked>햇빛 경로</label></div>
+</section>
+<div class="views">
+<section class="view"><h2>입체로 보기</h2><p>평행한 햇빛이 원기둥을 지나 지면에 닿습니다.</p><svg id="space" class="drawing" role="img" aria-label="원기둥과 지면에 생기는 그림자의 입체도"></svg><div class="legend"><span><i class="swatch" style="background:#9bc3a6"></i>원기둥</span><span><i class="swatch" style="background:#c5ced9"></i>그림자</span><span><i class="swatch" style="background:#edbc70"></i>끝부분 반원</span></div></section>
+<section class="view"><h2>바로 위에서 보기</h2><p>초록 원은 원기둥의 밑면입니다.</p><svg id="plan" class="drawing" role="img" aria-label="그림자와 원기둥 밑면의 겹침을 보여 주는 평면도"></svg><div class="legend"><span>● O: 밑면 중심</span><span>● C: 윗면 중심의 그림자</span><span id="scaleNote">두 그림의 비율은 같습니다.</span></div></section>
+</div>
+<section class="view" style="margin-top:18px"><h2>옆에서 보기 · 햇빛과 지면 사이의 각 θ</h2><p>햇빛의 진행 방향을 옆에서 봅니다. 주황색 호가 지면과 이루는 각입니다.</p><svg id="side" class="drawing" role="img" aria-label="원기둥의 옆모습과 햇빛이 지면과 이루는 세타 각"></svg><div class="legend"><span id="sideNote">가로와 세로를 같은 비율로 표시합니다.</span></div></section>
+<div class="metrics"><span>중심의 이동 거리 OC: <strong id="distance"></strong></span><span>밑면 반지름: <strong>1</strong></span><span>높이: <strong>2</strong></span></div>
+<div id="status" class="result" role="status" aria-live="polite"></div>
+<p class="prompt">관찰해 보세요: 60° → 경계각 → 75° 순서로 바꾸면 주황색 반원은 어떻게 되나요? ‘원기둥을 투명하게’를 켜서 가려진 부분을 확인해 보세요.</p>
+<details><summary>관찰 후 확인하기 · 왜 반원이 가려질까요?</summary><div class="math">
+<p>윗면의 원은 햇빛을 따라 지면으로 평행이동합니다. 중심의 이동 거리를 d라 하면 <b>d = 2 / tan θ</b>입니다. 원기둥 전체의 지면 투영은 원이 거리 d만큼 이동하며 쓸고 간 모양입니다.</p>
+<p>끝부분 반원은 이동한 원의 오른쪽 절반입니다. <b>d ≥ 1이면 반원 전체가 밑면 밖에 있고, 0 ≤ d &lt; 1이면 반원 영역 일부가 밑면과 겹칩니다.</b> 경계는 θ = arctan 2 ≈ 63.435°입니다. 단, 90°에서는 반원 전체가 밑면 안에 들어갑니다.</p>
+<p>여기서 가려지는 것은 반원의 <b>내부 영역</b>입니다. 0° &lt; θ &lt; 90°일 때 끝의 둥근 바깥 호는 여전히 보입니다. 평면도의 투명 보기는 밑면 아래에 겹친 영역을 빗금으로 표시합니다.</p>
+<p>밑면 아래까지 포함한 전체 투영 넓이는 π + 2d입니다. 문제 그림처럼 <b>원기둥 바깥에 드러나는 그림자</b>의 넓이는 밑면의 넓이 π를 빼면 됩니다. 반원이 일부 가려져도 이 계산은 그대로 성립합니다.</p>
+<p class="formula">S = (π + 2d) − π = 2d = 4 / tan θ</p><p>60°일 때: <b>S = 4 / √3 = 4√3 / 3</b>. 밑면 아래까지 포함하는 넓이를 구한다면 여기에 π를 더합니다.</p>
+<p>0°는 이상적인 평행광에서 그림자가 무한히 뻗는 극한 상태입니다. 90°에서는 그림자가 밑면에만 겹쳐 바깥에 드러나는 넓이는 0입니다.</p>
+</div></details><footer>평평한 지면 · 불투명한 원기둥 · 평행광 가정. 인터넷 연결 없이 사용할 수 있습니다.<br>제작자: 제천여자고등학교 류주연</footer>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',critical=Math.atan(2)*180/Math.PI;
+let angle=60;
+function el(tag,attrs={},text){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;return n;}
+function add(svg,tag,attrs,text){const n=el(tag,attrs,text);svg.append(n);return n;}
+function path(points){return points.map((p,i)=>(i?'L':'M')+p.map(n=>n.toFixed(3)).join(',')).join(' ')+' Z';}
+function arc(cx,a,b,z=0){return Array.from({length:81},(_,i)=>{const t=a+(b-a)*i/80;return[cx+Math.cos(t),Math.sin(t),z]});}
+function drawSide(d){
+const svg=$('side'),w=svg.clientWidth||500,h=svg.clientHeight||310;
+svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+const a=angle*Math.PI/180,cut=d>8,D=cut?8:d,s=Math.min(66,(w-90)/(D+2)),left=(w-(D+2)*s)/2,ground=h-60,right=left+2*s,tip=right+D*s;
+const line=(x1,y1,x2,y2,attrs={})=>add(svg,'line',{x1,y1,x2,y2,stroke:'#657872','stroke-width':1.5,...attrs});
+const label=(x,y,text,attrs={})=>add(svg,'text',{x,y,...attrs},text);
+const defs=add(svg,'defs'),marker=el('marker',{id:'sideArrow',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto'});marker.append(el('path',{d:'M0 0 L10 5 L0 10 Z',fill:'#d58a2d'}));defs.append(marker);
+line(20,ground,w-20,ground,{stroke:'#36786c'});
+line(right,ground,tip,ground,{stroke:'#78899b','stroke-width':7});
+add(svg,'rect',{x:left,y:ground-2*s,width:2*s,height:2*s,fill:$('transparent').checked?'#9bc3a650':'#9bc3a6',stroke:'#36786c','stroke-width':1.8});
+label(left-9,ground-s,'2',{'text-anchor':'end'});
+label(w-23,ground+24,'지면',{'text-anchor':'end'});
+label(22,28,`θ = ${angle.toFixed(1)}°`,{'font-weight':600});
+// The ray and ground share an undistorted, equal-scale side projection.
+const endY=cut?ground-2*s+D*s*Math.tan(a):ground;
+line(right,ground-2*s,tip,endY,{id:'sideRay',stroke:'#d58a2d','stroke-width':2,'marker-end':'url(#sideArrow)'});
+let vx=tip,vy=ground,r=30;
+if(cut){vx=w-40;vy=95;r=26;label(w-22,28,'각도 확대',{'text-anchor':'end'});line(vx-105,vy,vx+8,vy);line(vx-105*Math.cos(a),vy-105*Math.sin(a),vx,vy,{stroke:'#d58a2d','stroke-width':2,'marker-end':'url(#sideArrow)'});line(tip,ground-8,tip,ground+8,{'stroke-dasharray':'3 3'});}
+if(angle>0){const ax=vx-r,ay=vy,bx=vx-r*Math.cos(a),by=vy-r*Math.sin(a);add(svg,'path',{id:'thetaArc',d:`M ${ax} ${ay} A ${r} ${r} 0 0 1 ${bx} ${by}`,fill:'none',stroke:'#d58a2d','stroke-width':2.5});label(vx-(r+17)*Math.cos(a/2),vy-(r+17)*Math.sin(a/2)-3,'θ',{'text-anchor':'middle'});}
+else label(vx-45,vy-12,'θ = 0°',{'text-anchor':'middle'});
+if(!cut){line(right,ground+38,tip,ground+38);for(const x of [right,tip])line(x,ground+33,x,ground+43);label((right+tip)/2,ground+55,`d = ${d.toFixed(3)}`,{'text-anchor':'middle'});}
+$('sideNote').textContent=cut?'긴 그림자의 끝은 생략합니다. 오른쪽 위는 같은 방향의 햇빛과 지면이 이루는 각입니다.':'가로·세로는 같은 비율입니다. d는 윗면의 점이 지면에 투영될 때 수평으로 이동한 거리입니다.';
+}
+function draw(svg,top,d){const w=svg.clientWidth||500,h=svg.clientHeight||310;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.replaceChildren();const cut=!Number.isFinite(d)||d>8,D=cut?8:d,scale=Math.min((w-66)/(Math.max(D,2)+4),top?75:65),ox=w/2-D*scale*(top?.5:.47),oy=top?h/2-12:h*.67;
+const P=([x,y,z=0])=>top?[ox+x*scale,oy+y*scale]:[ox+(x*.94+y*.46)*scale,oy+(x*.22-y*.38-z*.92)*scale];
+const poly=(points,attrs)=>add(svg,'path',{d:path(points.map(P)),...attrs});
+const line=(a,b,attrs={})=>{const A=P(a),B=P(b);return add(svg,'line',{x1:A[0],y1:A[1],x2:B[0],y2:B[1],stroke:'#657872','stroke-width':1.3,...attrs})};
+const label=(p,s,attrs={})=>{const q=P(p);add(svg,'text',{x:q[0],y:q[1],...attrs},s)};
+const defs=add(svg,'defs');const marker=el('marker',{id:top?'arrowP':'arrowS',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto'});marker.append(el('path',{d:'M 0 0 L 10 5 L 0 10 Z',fill:'#d58a2d'}));defs.append(marker);
+if(!top){poly([[-1.5,-1.7,0],[D+1.3,-1.7,0],[D+1.3,1.7,0],[-1.5,1.7,0]],{fill:'#f0f3ed',stroke:'#dfe5dd'});for(let x=0;x<=D+1;x++)line([x,-1.7,0],[x,1.7,0],{stroke:'#dde4db','stroke-width':.7});}
+const capsule=cut?[...arc(0,Math.PI/2,Math.PI*1.5),[D,-1,0],[D,1,0]]:[...arc(0,Math.PI/2,Math.PI*1.5),...arc(D,-Math.PI/2,Math.PI/2)];
+poly(capsule,{fill:'#c5ced9',stroke:'#78899b','stroke-width':1.5});
+if($('half').checked&&!cut){poly([[D,0,0],...arc(D,-Math.PI/2,Math.PI/2)],{fill:'#edbc70',stroke:'#d58a2d','stroke-width':1.5});line([D,-1,0],[D,1,0],{stroke:'#a96815','stroke-dasharray':'4 3'});}
+const trans=$('transparent').checked;
+if(top){poly(arc(0,0,Math.PI*2),{fill:trans?'#9bc3a640':'#9bc3a6',stroke:'#36786c','stroke-width':2});
+if(trans&&$('half').checked&&!cut){const clip=el('clipPath',{id:'baseClip'});clip.append(el('path',{d:path(arc(0,0,Math.PI*2).map(P))}));defs.append(clip);const pattern=el('pattern',{id:'hatch',width:7,height:7,patternUnits:'userSpaceOnUse'});pattern.append(el('path',{d:'M 0 7 L 7 0',stroke:'#a96815','stroke-width':1.5}));defs.append(pattern);poly([[D,0,0],...arc(D,-Math.PI/2,Math.PI/2)],{fill:'url(#hatch)','clip-path':'url(#baseClip)'});}
+line([0,0,0],[D,0,0],{'stroke-dasharray':'4 3',stroke:'#213b39'});for(const [x,s,dy] of [[0,'O',20],[D,'C',-12]]){const q=P([x,0,0]);add(svg,'circle',{cx:q[0],cy:q[1],r:3,fill:'#213b39'});label([x,0,0],s,{dy,'text-anchor':'middle'});}
+line([0,1.4,0],[D,1.4,0]);line([0,1.32,0],[0,1.48,0]);line([D,1.32,0],[D,1.48,0]);label([D/2,1.4,0],cut?'OC: 화면 밖까지 이어짐':`OC = ${d.toFixed(3)}`,{dy:22,'text-anchor':'middle'});
+}else{const tangent=Math.atan2(.46,.94);const left=tangent+Math.PI,right=tangent+Math.PI*2;const side=[...arc(0,left,right,0),...arc(0,right,left,2)];poly(side,{fill:trans?'#9bc3a650':'#9bc3a6',stroke:'#36786c','stroke-width':1.5});poly(arc(0,tangent,tangent+Math.PI*2,2),{fill:trans?'#cde1b750':'#cde1b7',stroke:'#36786c','stroke-width':1.8});if(trans)poly(arc(0,tangent,tangent+Math.PI*2,0),{fill:'none',stroke:'#36786c','stroke-dasharray':'4 3'});
+label([-1.25,-.6,1],'2',{'text-anchor':'end'});
+if($('rays').checked){for(const y of [-.65,.65]){const x=Math.sqrt(1-y*y);const end=cut?[D,y,angle===0?2:Math.max(0,2-(D-x)*Math.tan(angle*Math.PI/180))]:[x+d,y,0];line([x,y,2],end,{stroke:'#d58a2d','stroke-width':1.6,'marker-end':'url(#arrowS)'});}label([.1,0,2.45],`햇빛 · ${angle.toFixed(1)}°`,{'text-anchor':'middle'});}}
+if(cut){line([D,-1.25,0],[D,1.25,0],{stroke:'#78899b','stroke-width':2,'stroke-dasharray':'4 4'});add(svg,'text',{x:w-16,y:28,'text-anchor':'end'},angle===0?'0° · 무한히 이어지는 그림자':'긴 그림자 · 끝부분 생략');}
+}
+function render(){const d=angle===0?Infinity:angle===90?0:2/Math.tan(angle*Math.PI/180);$('angleValue').textContent=angle.toFixed(1)+'°';$('angle').setAttribute('aria-valuetext',angle.toFixed(1)+'도');$('distance').textContent=Number.isFinite(d)?d.toFixed(3):'∞';let s;if(angle===0)s='햇빛이 지면과 나란합니다. 그림자는 끝없이 이어지며, 유한한 끝부분 반원은 없습니다.';else if(angle===90)s='햇빛이 수직으로 내려옵니다. 끝부분 반원 전체가 밑면 아래에 겹치며, 바깥에 드러나는 그림자는 없습니다.';else if(Math.abs(d-1)<1e-8)s='경계입니다. OC = 반지름 = 1. 반원의 지름이 밑면에 닿지만, 반원 내부는 가려지지 않습니다.';else if(d>1)s='OC > 반지름: 끝부분 반원 전체가 원기둥 밖에 드러납니다.';else s='OC < 반지름: 끝부분 반원 영역 일부가 밑면 아래에 가려집니다. 투명하게 보기로 겹침을 확인하세요.';$('status').textContent=s;$('scaleNote').textContent=d>8?'긴 그림자는 화면에서 잘라 표시합니다.':'각도가 낮아지면 화면 배율을 조절합니다.';document.querySelectorAll('[data-angle]').forEach(b=>b.classList.toggle('active',Math.abs(Number(b.dataset.angle)-angle)<.001));draw($('space'),false,d);draw($('plan'),true,d);drawSide(d);}
+$('angle').addEventListener('input',e=>{angle=Number(e.target.value);render()});document.querySelectorAll('[data-angle]').forEach(b=>b.addEventListener('click',()=>{angle=Number(b.dataset.angle);$('angle').value=angle;render()}));['half','transparent','rays'].forEach(id=>$(id).addEventListener('change',render));new ResizeObserver(render).observe($('space'));render();
+})();
+</script></body></html>
