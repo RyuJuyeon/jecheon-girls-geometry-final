@@ -9,7 +9,7 @@ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),sub=(a,b)=>a.map((x,i)=>x-b[i]),a
 // 여러 평면으로 잘라 본 단면의 변의 개수 최댓값
 function maxSidesFound(){let best=0;for(const n of [[1,1,1],[1,2,3],[3,2,1],[1,1,2],[2,3,5],[1,-1,2],[2,1,1],[1,3,2]]){const [lo,hi]=dRange(n);for(let i=0;i<=80;i++)best=Math.max(best,cubeSection(n,lo+(hi-lo)*i/80).length)}return best}
 export function verifyLabsMath(){
- assert.equal(labs.length,11);assert.equal(new Set(labs.map(l=>l.id)).size,11);
+ assert.equal(labs.length,16);assert.equal(new Set(labs.map(l=>l.id)).size,16);
  // 실험별 독립 계산값 (문항 데이터의 정답 문자열과 별도로 계산)
  const hex=cubeSection([1,1,1],3);
  const shortest=(()=>{const A=[1,2,3],B=[5,4,1],A2=[1,2,-3],t=3/(3+1),P=add(A2,scale(sub(B,A2),t));let best=Infinity;for(let x=0;x<=6;x+=.01)for(let y=0;y<=6;y+=.05)best=Math.min(best,norm(sub(A,[x,y,0]))+norm(sub(B,[x,y,0])));return {A2z:A2[2],min:norm(sub(A2,B)),P,best}})();
@@ -24,6 +24,11 @@ export function verifyLabsMath(){
   'vector-ops':[...w,norm(w),null],
   'boat':[Math.hypot(4,3),60/4,3*(1/4),Math.sqrt(25-9)],
   'relative':(()=>{const rel=sub([30,0],[0,40]);return [norm(rel),null,norm(sub([0,20],[0,20]))]})(),
+  'cylinder-shadow':[4/Math.tan(Math.PI/3),2/Math.tan(Math.atan(2)),Math.atan(4/4)*180/Math.PI],
+  'paper-fold':(()=>{const F=[0,2],ly=-2,p=(F[1]-ly)/2;let k=null;for(let x=1;x<=4;x++){const y=x*x/(4*p),PF=Math.hypot(x-F[0],y-F[1]);assert.ok(Math.abs(PF-(y-ly))<1e-12);k=x*x/y}return [k,8,null]})(),
+  'cone-section':[null,90-30,null],
+  'billiards':(()=>{const a=10,b=6,c=Math.sqrt(a*a-b*b);let sum=0;for(const t of [.3,1.2,2.5,4]){const P=[a*Math.cos(t),b*Math.sin(t)];sum=Math.hypot(P[0]-c,P[1])+Math.hypot(P[0]+c,P[1])}return [sum,null,2*c]})(),
+  'tangent':(()=>{let n1=null;for(let n=-3;n<=3;n+=.001){if(Math.abs((2*n-4)**2-4*n*n)<1e-6)n1=n}const m=1,n2=4*m*m+1,D=(8*m)**2*n2-4*(1+4*m*m)*(4*n2-4);assert.ok(Math.abs(D)<1e-9);return [Math.round(n1*1000)/1000,n2,null]})(),
   'line-plane':[lp.t,lp.P[2],null,lp.k],
   'similarity':[cos([1,2,2],[2,1,2]),cos([1,2,2],[2,4,4]),null],
   'tetra-centroid':(()=>{const A=[0,0,3],B=[3,0,0],C=[0,3,0],D=[3,3,3],G1=scale(add(add(B,C),D),1/3);return [G1[2],(A[0]+3*G1[0])/4,null]})(),
@@ -73,6 +78,19 @@ export async function verifyLabsUI(tab){
  await tab.goto(base+'lab-vector-ops.html');await tab.waitForFunction(()=>window.labState);await setRange(tab,'t (v의 계수)',2);s=await state(tab);assert.deepEqual(s.w,[1,4,4]);
  await tab.goto(base+'lab-boat.html');await tab.waitForFunction(()=>window.labState);await setRange(tab,'강물의 속력',3);s=await state(tab);near(s.speed,5);near(s.minutes,15);await tab.getByRole('button',{name:'배 5, 강물 3'}).click();await setRange(tab,'뱃머리 방향 (북쪽에서 서쪽으로 + 각)',37);s=await state(tab);assert.ok(Math.abs(s.drift)<.02);assert.ok(Math.abs(s.speed-4)<.05);
  await tab.goto(base+'lab-relative.html');await tab.waitForFunction(()=>window.labState);s=await state(tab);near(s.speed,50);assert.deepEqual(s.rel,[30,-40]);assert.equal(s.direction,'남동쪽');await tab.getByRole('button',{name:'나란히 같은 속도'}).click();s=await state(tab);near(s.speed,0);await tab.getByRole('button',{name:'마주 보고 달리기'}).click();s=await state(tab);near(s.speed,60);assert.equal(s.direction,'남쪽');
+ await tab.goto(base+'lab-paper-fold.html');await tab.waitForFunction(()=>window.labState);s=await state(tab);near(s.PF,s.PA);await setRange(tab,'지금 접는 점 A의 위치',73);s=await state(tab);near(s.PF,s.PA);near(s.P[1],s.P[0]**2/8);
+ await tab.getByLabel('만들 곡선',{exact:true}).selectOption('ellipse');s=await state(tab);near(s.key,8);await setRange(tab,'지금 접는 점 A의 위치',12);s=await state(tab);near(s.PO+s.PF,8);
+ await tab.getByLabel('만들 곡선',{exact:true}).selectOption('hyperbola');await setRange(tab,'지금 접는 점 A의 위치',40);s=await state(tab);near(Math.abs(s.PO-s.PF),4);await tab.getByRole('button',{name:'많이 접기 (72번)'}).click();s=await state(tab);assert.equal(s.folds,72);assert.equal(await tab.locator('#creases line').count(),72);
+ await tab.goto(base+'lab-cone-section.html');await tab.waitForFunction(()=>window.labState);for(const [b,k] of [[0,'원'],[30,'타원'],[60,'포물선'],[75,'쌍곡선']]){await setRange(tab,'평면의 기울기 β (수평면과 이루는 각)',b);s=await state(tab);assert.equal(s.kind,k,String(b))}
+ await tab.goto(base+'lab-billiards.html');await tab.waitForFunction(()=>window.labState);s=await state(tab);near(s.sum,20);assert.equal(s.success,true);
+ for(const d of [0,95,200,317]){await setRange(tab,'발사 방향',d);s=await state(tab);assert.equal(s.success,true,'F1 '+d)}
+ await tab.getByRole('button',{name:'12방향으로 쏘아 보기'}).click();s=await state(tab);assert.equal(s.sweep.ok,12);
+ await tab.getByLabel('출발 위치',{exact:true}).selectOption('center');await tab.getByRole('button',{name:'12방향으로 쏘아 보기'}).click();s=await state(tab);assert.ok(s.sweep.ok<12);
+ await setRange(tab,'짧은 반지름 b (긴 반지름 a = 10)',6);s=await state(tab);near(s.c,8);await tab.getByLabel('탐구 모드',{exact:true}).selectOption('definition');await setRange(tab,'정의 탐구: 타원 위 점 P의 위치',123);s=await state(tab);near(s.sum,20);
+ await tab.goto(base+'lab-tangent.html');await tab.waitForFunction(()=>window.labState);s=await state(tab);assert.equal(s.count,0);await tab.getByRole('button',{name:'접하게 만들기 (n > 0)'}).click();s=await state(tab);near(s.n,1);assert.equal(s.tangent,true);assert.equal(s.count,1);
+ await tab.getByLabel('이차곡선',{exact:true}).selectOption('ellipse');await tab.getByRole('button',{name:'접하게 만들기 (n > 0)'}).click();s=await state(tab);near(s.n**2,5);assert.equal(s.tangent,true);await setRange(tab,'y절편 n',0);s=await state(tab);assert.equal(s.count,2);
+ await tab.getByLabel('이차곡선',{exact:true}).selectOption('hyperbola');await setRange(tab,'기울기 m',.5);s=await state(tab);assert.equal(s.D,null);assert.ok(s.count<=1);assert.equal(s.tangent,false);
+ await tab.goto(base+'lab-cylinder-shadow.html');await tab.waitForFunction(()=>window.labState);s=await state(tab);near(s.area,4/Math.sqrt(3));await tab.getByRole('button',{name:'경계각 ≈ 63.4°'}).click();s=await state(tab);near(s.d,1);await setRange(tab,'햇빛과 지면 사이의 각 θ',45);s=await state(tab);near(s.area,4);
  await tab.goto(base+'lab-line-plane.html');await tab.waitForFunction(()=>window.labState);await setVector(tab,'직선 위의 점 A',[1,0,2]);await setVector(tab,'방향벡터 u',[1,1,-1]);await setRange(tab,'d',11);s=await state(tab);near(s.t,4);assert.deepEqual(s.P.map(x=>Math.round(x*1e9)/1e9),[5,4,-2]);
  await tab.getByRole('button',{name:'처음 상태'}).click();await tab.getByRole('button',{name:'u를 n과 수직으로'}).click();s=await state(tab);assert.equal(s.dot,0);assert.match(s.relation,/평행/);
  await tab.goto(base+'lab-similarity.html');await tab.waitForFunction(()=>window.labState);await setVector(tab,'학생 B의 점수',[2,1,2]);s=await state(tab);near(s.cos,8/9);await tab.getByRole('button',{name:'b를 a의 2배로'}).click();near((await state(tab)).cos,1);
