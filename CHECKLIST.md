@@ -39,3 +39,33 @@
 ## 검증 기록 (2026-12-04)
 - 글꼴: bd8180c / 색상: 591b0d2 / 학습 편의성: d8dd0e8. 기존 이력을 삭제하거나 재작성하지 않음.
 - 기존 검증기의 일부 출력 문구·JSON 개수는 7종/40쪽으로 고정되어 있으나, 실제 생성 및 전체 렌더링 검증은 10종/60쪽을 대상으로 실행됨.
+
+# 학습 기록 데이터베이스(Supabase) 연동 체크리스트 (2026-12-05, feature/supabase-db)
+
+## 개발 목적
+- 기말과제의 데이터베이스 활용 가산점: PostgreSQL 스키마·RLS·서버 함수 설계와 저장·조회 구현.
+- 수업 활용: 교사가 담당 학급의 문항별 정답률·틀린 이유·학습자별 진행을 바로 확인.
+- 이번 단계는 데이터베이스 연결과 저장·조회까지. AI API는 추가하지 않음.
+
+## 분석
+- [x] 저장소 구조와 localStorage 키, 채점·오답노트 흐름 분석 (docs/SUPABASE.md 2장).
+- [x] Google Sheets 오답 수집: 저장소 전체(모든 브랜치·커밋)에 Sheets/Apps Script 코드 없음을 확인. 기존 요약 코드·반 결과 모아 보기·`summaryFormUrl`(구글 폼 버튼)은 변경 없이 유지.
+
+## 데이터베이스
+- [x] `supabase/migrations/20261205000000_learning_records.sql`: questions·teachers·classes·class_teachers·learners·attempts·timed_sessions·claim_failures.
+- [x] 문항 ID 연결: `20261205000100_seed_questions.sql` 자동 생성(문제은행 190·실험 16·복습 30 = 236개), 사이트 문항과 일치 여부를 테스트에서 확인.
+- [x] 저장 항목: 문항 ID, 단원(서버가 채움), 정오답, 시도 순번(서버가 채움), 입력한 답, 틀린 이유, 모드, 풀이 시간·제한 시간, 제출 시각.
+- [x] 익명 학습 코드: 8자리, SHA-256 해시만 저장, 한 번만 원문 표시, 재발급·기기 이동, 1시간 10회 실패 제한.
+- [x] RLS 전체 활성. 학생은 자기 기록만 읽기·쓰기(수정·삭제 불가), 승인된 담당 교사는 자기 학급만 조회. 교사 승인은 관리자만. 익명 JWT는 교사 불가.
+
+## 사이트
+- [x] `public/db.js`: 설정 없으면 네트워크 요청 없음. 연결 시 보낼 목록에 쌓고 전송, 실패 시 보관 후 재전송, `client_event_id`로 중복 방지.
+- [x] 학생 화면: 시험 대비·오답노트의 '학습 기록 연결' 상자. 교사 화면: `teacher-db.html`.
+- [x] 기존 기능(localStorage, 문제은행, 자동 채점, 오답노트, 기록 내보내기, 요약 코드) 유지. 연결 실패 중에도 채점·오답노트·시험 대비 정상 동작 확인.
+- [x] 비밀키 미포함: publishable 키만 빌드 때 주입(GitHub Actions Variables), secret/service_role 키는 빌드가 거부, `.env`·`content/supabase.local.json`은 `.gitignore`.
+
+## 검증
+- [x] `npm run test:db`: PGlite에서 마이그레이션 2회(멱등), 가상 교사 3·학생 기기 4·학급 2로 RLS·함수 검증.
+- [x] `npm test` 23개 통과(기존 21개 + 데이터베이스 2개), `npm run test:reading` 통과, `npm run build`/`npm run pdf` 완료.
+- [x] 실제 학생 정보 없이 가상 데이터만 사용(`teacher1@example.test`, `가상 2-5반 기하`, `ABCD-2345` 등).
+- [ ] 실제 Supabase 프로젝트 연결 확인: docs/SUPABASE.md 6장 설정 후 교사 승인·코드 발급·학생 연결 1회 시험.

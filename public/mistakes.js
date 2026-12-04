@@ -13,7 +13,10 @@
   const attr=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   function entry(m,id,source){return m[id]||(m[id]={id,source,added:today(),reason:'',note:'',wrongCount:0,rightCount:0,status:'open'})}
   // 채점 결과 기록. 반환값: {state:'recorded'|'graduated'|'same-day'|'need-reason'|'none', entry}
-  function recordAttempt(id,correct,inputs,source='bank'){
+  // 데이터베이스 연동(db.js)이 받아 가는 알림. db.js가 없거나 연결되지 않았으면 아무 일도 하지 않는다.
+  const notify=(name,detail)=>{try{root.dispatchEvent(new CustomEvent(name,{detail}))}catch{}};
+  function recordAttempt(id,correct,inputs,source='bank',meta){
+    notify('geometry-attempt',{id,correct:!!correct,inputs:(inputs||[]).map(clean).slice(0,8),source,meta});
     const m=load();let e=m[id];
     if(!correct){e=entry(m,id,source);e.status='open';delete e.graduated;e.lastWrong=today();e.wrongCount++;e.wrongInputs=(inputs||[]).map(clean).slice(0,8);save(m);return {state:'recorded',entry:e}}
     if(!e||e.status!=='open')return {state:'none',entry:e};
@@ -24,10 +27,10 @@
     else{e.status='graduated';e.graduated=today();state='graduated'}
     save(m);return {state,entry:e};
   }
-  function setReason(id,reason,note){const m=load();const e=m[id];if(!e||!REASONS.some(([k])=>k===reason))return false;e.reason=reason;e.note=clean(note);return save(m)}
-  function addManual(id,source='review'){const m=load();const e=entry(m,id,source);e.status='open';delete e.graduated;e.lastWrong=today();e.wrongCount++;save(m);return e}
+  function setReason(id,reason,note){const m=load();const e=m[id];if(!e||!REASONS.some(([k])=>k===reason))return false;e.reason=reason;e.note=clean(note);notify('geometry-reason',{id,reason});return save(m)}
+  function addManual(id,source='review'){notify('geometry-attempt',{id,correct:false,inputs:[],source});const m=load();const e=entry(m,id,source);e.status='open';delete e.graduated;e.lastWrong=today();e.wrongCount++;save(m);return e}
   // 자동 채점이 없는 문항(기존 20문항)은 다른 날 스스로 다시 풀어 맞혔다고 표시하면 졸업한다.
-  function selfCheck(id){const m=load();const e=m[id];if(!e||e.status!=='open')return {state:'none'};if(!e.reason)return {state:'need-reason',entry:e};e.rightCount++;e.lastRight=today();if(e.lastWrong===today()){save(m);return {state:'same-day',entry:e}}e.status='graduated';e.graduated=today();save(m);return {state:'graduated',entry:e}}
+  function selfCheck(id){const m=load();const e=m[id];if(!e||e.status!=='open')return {state:'none'};if(!e.reason)return {state:'need-reason',entry:e};notify('geometry-attempt',{id,correct:true,inputs:[],source:e.source||'review'});e.rightCount++;e.lastRight=today();if(e.lastWrong===today()){save(m);return {state:'same-day',entry:e}}e.status='graduated';e.graduated=today();save(m);return {state:'graduated',entry:e}}
   function remove(id){const m=load();delete m[id];return save(m)}
   const reasonText=k=>(REASONS.find(([x])=>x===k)||[,''])[1];
   root.GeometryMistakes={KEY,REASONS,load,save,recordAttempt,setReason,addManual,selfCheck,remove,reasonText,today,_setClock:f=>{clock=f}};

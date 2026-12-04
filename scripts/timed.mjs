@@ -13,5 +13,5 @@ export async function buildTimed(){
 <section id="timed-app" aria-live="polite"><noscript><p>시간 제한 연습은 JavaScript가 필요합니다.</p></noscript></section>
 <p class="notice">예상 점수는 이번 연습만의 참고용 점수예요. 답은 자동으로 채점하고, 풀이 서술은 모범 풀이와 채점 기준을 보며 스스로 채점해요. 기록은 이 브라우저에만 저장되고, 틀린 문제는 오답노트에 모여요.</p></main>
 <footer><b>공간을 읽는 기하 2.0</b><span>창작 학습 자료 · 개인정보 수집 없음</span><span class="credit">만든 사람 · 제천여고 류주연</span><a href="index.html">메인으로</a></footer>
-<script type="application/json" id="timed-data">${JSON.stringify(data).replace(/</g,'\\u003c')}</script><script src="answer.js" defer></script><script src="mistakes.js" defer></script><script src="backup.js" defer></script><script src="timed.js" defer></script></body></html>`);
+<script type="application/json" id="timed-data">${JSON.stringify(data).replace(/</g,'\\u003c')}</script><script src="answer.js" defer></script><script src="supabase-config.js"></script><script src="db.js" defer></script><script src="mistakes.js" defer></script><script src="backup.js" defer></script><script src="timed.js" defer></script></body></html>`);
 }

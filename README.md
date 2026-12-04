@@ -103,3 +103,15 @@ MCP의 지도 관련 항목은 일반적인 관찰 증거·평가 관점이며, 
 ## 핵심 개념 정리 (2026-12-04)
 
 메인의 개념 묶음에서 단원 카드의 "핵심 개념 펼쳐 보기"를 누르거나 주제 제목을 누르면 그 자리에서 개념 정리가 펼쳐집니다(모두 펼치기/접기 가능). 같은 내용을 한 페이지로 모은 `concept-space.html`, `concept-vectors.html`은 기말고사 범위의 핵심 개념, 꼭 기억할 식, 자주 하는 실수를 정리한 페이지입니다. 개념마다 관련 실험과 문제은행 검색 결과(문항 수 자동 계산), 변형 문제로 이어지고, 인쇄하거나 PDF로 저장할 수 있습니다. 내용은 `content/concepts.mjs`에서 고칩니다.
+
+## 학습 기록 데이터베이스 (Supabase, 2026-12-05)
+
+기말과제의 데이터베이스 활용과 실제 수업에서의 활용을 위해 Supabase PostgreSQL 연동을 **선택 기능**으로 더했습니다. 자세한 설계와 설정 순서는 [docs/SUPABASE.md](docs/SUPABASE.md)에 있습니다.
+
+- 학생: 실명 대신 교사가 발급한 **익명 학습 코드**와 Supabase 익명 로그인으로 연결. 문제은행·실험·집중 복습·시간 제한 연습의 채점 결과(문항 ID, 단원, 정오답, 시도 순번, 틀린 이유, 풀이 시간, 제출 시각)가 저장됩니다.
+- 교사: `teacher-db.html`에서 이메일 로그인 → 관리자 승인 → 담당 학급의 문항별 정답률, 틀린 이유, 학습자별(표시 번호) 기록 조회.
+- 권한: 모든 테이블에 Row Level Security. 학생은 자기 기록만, 승인된 담당 교사는 자기 학급 기록만. 교사 권한은 데이터베이스 함수가 검증합니다.
+- 기존 localStorage, 문제은행, 자동 채점, 오답노트, 기록 내보내기, 요약 코드·반 결과 모아 보기는 그대로입니다. 설정이 없거나 연결이 실패해도 사이트는 지금처럼 동작하고, 보내지 못한 기록은 기기에 남았다가 다시 보냅니다.
+- 파일: `supabase/migrations/*.sql`(스키마·RLS·함수·문항 236개), `public/db.js`(학생 연결·동기화), `public/teacher-db.js`(교사 화면), `scripts/verify-db.mjs`(PGlite로 RLS 검증), `scripts/verify-dbclient.mjs`(가짜 클라이언트로 화면 검증).
+- 비밀키: 사이트에는 공개용 publishable 키만 들어가고, GitHub Actions Variables(`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`)로 빌드 때만 넣습니다. secret 키는 빌드가 거부합니다.
+- 명령: `npm run test:db`(데이터베이스·RLS 검증), `npm run db:questions`(문항 목록 SQL 다시 만들기).

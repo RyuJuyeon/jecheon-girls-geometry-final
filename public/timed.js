@@ -79,7 +79,7 @@
  function grade(q,a){if(!a)return {states:q.checks.map(()=>'empty'),ans:0};const states=q.checks.map((c,i)=>A.grade({type:c.type,answer:c.type==='choice'?Number(c.answer):c.answer},a.inputs[i]??''));return {states,ans:states.filter(s=>s==='correct'||s==='approx').length/q.checks.length}}
  function record(){const grades=load(GRADE),M=window.GeometryMistakes;
   st.qs.forEach((q,i)=>{const a=st.answers[i];if(!a||a.inputs.every(v=>v===''))return;const all=grade(q,a).ans===1,prev=grades[q.id]&&typeof grades[q.id].tries==='number'?grades[q.id]:{tries:0,solved:false};
-   grades[q.id]={tries:prev.tries+1,solved:prev.solved||all,inputs:a.inputs,at:Date.now()};if(M)M.recordAttempt(q.id,all,a.inputs,'bank')});store(GRADE,grades)}
+   grades[q.id]={tries:prev.tries+1,solved:prev.solved||all,inputs:a.inputs,at:Date.now()};if(M)M.recordAttempt(q.id,all,a.inputs,'bank',{mode:'timed',duration:a.used,limit:a.limit})});store(GRADE,grades)}
  function review(){
   clearInterval(timer);if(st.phase==='review')return;st.phase='review';record();
   const NOTE={correct:'✓',approx:'✓ (근삿값)',wrong:'✗',invalid:'✗ 읽을 수 없는 식',empty:'입력 없음'};
@@ -100,7 +100,7 @@
    P+=p;ans+=p*.6*g.ans;write+=p*.4*checked/RUBRIC.length;const b=byStage[q.stage]??={n:0,p:0,got:0};b.n++;b.p+=p;b.got+=p*(.6*g.ans+.4*checked/RUBRIC.length)});
   const pct=v=>Math.round(v/P*100),answered=st.answers.filter(Boolean),inTime=answered.filter(a=>!a.timeout).length,usage=answered.length?Math.round(answered.reduce((s,a)=>s+a.used/a.limit,0)/answered.length*100):0;
   const r={score:pct(ans+write),ans:pct(ans),write:pct(write),inTime,n:st.qs.length,usage,speed:st.speed,at:Date.now()};st.result=r;
-  const hist=load(HIST);hist['t'+r.at]=r;store(HIST,hist);
+  const hist=load(HIST);hist['t'+r.at]=r;store(HIST,hist);try{window.dispatchEvent(new CustomEvent('geometry-timed',{detail:r}))}catch{}
   const timeouts=answered.filter(a=>a.timeout).length,skipped=r.n-answered.length,tips=[];if(timeouts)tips.push(`시간이 끝나 자동으로 제출된 문제가 ${timeouts}개예요. 막히면 표시해 두고 다음 문제로 넘어가는 연습을 해 보세요.`);if(skipped)tips.push(`풀지 않고 끝낸 문제가 ${skipped}개 있어요. 풀지 않은 문제는 0점으로 계산했어요.`);
   if(r.write<r.ans*.6)tips.push('답에 비해 풀이 점수가 낮아요. 조건 정리와 근거를 한두 줄이라도 꼭 쓰는 습관을 들여 보세요.');
   if(r.ans<60)tips.push('틀린 문제는 오답노트에 모였어요. 변형 문제로 같은 유형을 다시 연습해 보세요.');

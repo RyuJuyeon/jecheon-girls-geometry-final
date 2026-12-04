@@ -3,3 +3,10 @@ tmp/
 dist/
 output/qa/
 .tools/
+
+# Supabase 비밀 설정과 로컬 CLI 파일은 올리지 않는다
+.env
+.env.*
+content/supabase.local.json
+supabase/.temp/
+supabase/.branches/

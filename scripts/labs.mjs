@@ -28,7 +28,7 @@ export async function buildLabs(){
 ${related.length?`<section class="lab-related"><h2>이어서 풀어 볼 문제</h2><ul>${related.map(b=>`<li><a href="practice-${b.id}.html">${esc(b.title)}</a> <span class="meta">${b.stage} · ${esc(b.topic)}</span></li>`).join('')}</ul></section>`:''}
 ${lab.credit?`<p class="notice lab-credit"><b>원작</b> ${esc(lab.credit)}</p>`:'<p class="notice">교과서의 탐구 활동 유형을 참고해 상황·수치·문장·그림을 새로 구성한 실험입니다. 교과서 본문이나 그림을 옮기지 않았습니다.</p>'}
 <nav class="problem-navigation" aria-label="실험 이동">${i?`<a href="lab-${labs[i-1].id}.html">이전 실험</a>`:''}<a href="index.html#labs">실험실 목록</a>${i<labs.length-1?`<a href="lab-${labs[i+1].id}.html">다음 실험</a>`:''}</nav></main>
-<footer><b>공간을 읽는 기하 2.0</b><span>창작 학습 자료 · 개인정보 수집 없음</span><span class="credit">만든 사람 · 제천여고 류주연</span><a href="index.html">메인으로</a></footer><script src="answer.js" defer></script><script src="mistakes.js" defer></script><script src="bank.js" defer></script><script type="module" src="labs/${lab.id}.js"></script></body></html>`;
+<footer><b>공간을 읽는 기하 2.0</b><span>창작 학습 자료 · 개인정보 수집 없음</span><span class="credit">만든 사람 · 제천여고 류주연</span><a href="index.html">메인으로</a></footer><script src="answer.js" defer></script><script src="supabase-config.js"></script><script src="db.js" defer></script><script src="mistakes.js" defer></script><script src="bank.js" defer></script><script type="module" src="labs/${lab.id}.js"></script></body></html>`;
   await fs.writeFile(`dist/lab-${lab.id}.html`,html);
  }
 }
