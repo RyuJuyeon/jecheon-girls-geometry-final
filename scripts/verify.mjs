@@ -68,7 +68,7 @@ await tab.locator('#height').fill('3');await tab.locator('#height').dispatchEven
 tab.once('dialog',dialog=>dialog.accept());await tab.locator('#reset').click();assert.ok(!(await tab.locator('[data-save="q-1-01"]').isChecked()));await tab.reload();assert.ok(!(await tab.locator('[data-save="q-1-01"]').isChecked()));ok('힌트 2단계 · 해설 · 저장/재접속 · 초기화 · 공간/내적 시각화');
 const links=await tab.locator('a[href]').evaluateAll(els=>els.map(e=>e.getAttribute('href')));for(const href of [...new Set(links)])if(href.startsWith('#')){assert.equal(await tab.locator(href).count(),1,href)}else if(!href.startsWith('http')){const response=await tab.request.get('http://127.0.0.1:4175/dist/'+href);assert.equal(response.status(),200,href);if(href.endsWith('.pdf'))assert.match(response.headers()['content-type'],/pdf/)}ok('모든 내부 이동과 PDF 다운로드 링크 응답 확인');
 await checkNotebooks(tab,b);ok('손풀이 20개 · 필기/지우개/취소/복원/PNG · 키보드 탭 · 펜/터치 분리 · 저장 실패 안내');
-await verifyFeedbackUI(b);ok('기말 범위 우선 단원 카드 · 시험 범위 설정(저장·되돌리기) · 차시 기준 진행 표시 · 기록 내보내기→다른 기기 불러오기 · 요약 코드 내용 표시 · 반 결과 모아 보기·CSV · 인쇄 시 백업 숨김');
+await verifyFeedbackUI(b);ok('교과서 단원 순서 카드 · 시험 범위 설정(저장·되돌리기) · 차시 기준 진행 표시 · 기록 내보내기→다른 기기 불러오기 · 요약 코드 내용 표시 · 반 결과 모아 보기·CSV · 인쇄 시 백업 숨김');
 await verifyExamUI(b);ok('나의 시험 준비: 잠금/예상 점수 범위 표시 · 오답 유형 맞춤 복습 · 변형 문제 채점·연속 정답·완료 · 같은 번호 같은 문제 · 좁은 화면');
 await verifyMistakesUI(b);ok('오답노트 화면: 채점 후 자동 수집·이유 저장 · 다른 날 졸업 · 실험/복습 문항 · 필터·URL · 두 번 눌러 빼기 · A4 인쇄 머리글(이름 미저장) · 좁은 화면');
 await verifyLabsUI(tab);ok('실험 16개 페이지 · 3D/2D 화면 · 조작 결과(단면·정사영·최단경로·접하는 구·벡터 합·배·상대 속도·직선과 평면·유사도·종이접기·원뿔 단면·타원 당구·접선 판별식·원기둥 그림자) · 실험 채점 · 좁은 화면 · 내부 링크');
