@@ -7,7 +7,7 @@ const bank=JSON.parse(document.querySelector('#drill-bank').textContent);
 const params=new URLSearchParams(location.search);
 let type=byId[params.get('type')]?params.get('type'):TYPES[0].id,seed=Number(params.get('seed'))||Math.floor(Math.random()*1e9)+1;
 const select=document.querySelector('#drill-type'),root=document.querySelector('#drill-problem');
-select.innerHTML=[['space','공간도형과 공간좌표'],['vectors','벡터']].map(([u,t])=>`<optgroup label="${t}">${TYPES.filter(x=>x.unit===u).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</optgroup>`).join('');
+select.innerHTML=[['conics','이차곡선'],['space','공간도형과 공간좌표'],['vectors','벡터']].map(([u,t])=>`<optgroup label="${t}">${TYPES.filter(x=>x.unit===u).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</optgroup>`).join('');
 select.addEventListener('change',()=>{type=select.value;seed=Math.floor(Math.random()*1e9)+1;show()});
 document.querySelector('#drill-next').addEventListener('click',()=>{seed=Math.floor(Math.random()*1e9)+1;show()});
 function stat(){const s=load()[type]||{tries:0,correct:0,streak:0,done:false};return s}
@@ -16,7 +16,7 @@ function show(){
  select.value=type;const g=generate(type,seed);
  const url=new URL(location.href);url.searchParams.set('type',type);url.searchParams.set('seed',seed);try{history.replaceState(null,'',url)}catch{}
  const related=bank.filter(q=>(TOPIC_TYPES[q.unit+'|'+q.topic]||[]).includes(type));
- root.innerHTML=`<article class="drill-card"><p class="meta">${g.unit==='space'?'공간도형과 공간좌표':'벡터'} · 변형 문제 · 번호 ${seed}</p><h2>${esc(g.title)}</h2><p class="drill-prompt">${math(g.prompt)}</p>
+ root.innerHTML=`<article class="drill-card"><p class="meta">${{conics:'이차곡선',space:'공간도형과 공간좌표',vectors:'벡터'}[g.unit]} · 변형 문제 · 번호 ${seed}</p><h2>${esc(g.title)}</h2><p class="drill-prompt">${math(g.prompt)}</p>
 <form class="autocheck drill-form" novalidate><h5>답 입력하고 채점</h5><p class="work-help">분수는 <code>3/8</code>, 루트는 <code>2√3</code>, 원주율은 <code>π</code>로 입력하세요. 변형 문제는 오답노트에 저장되지 않아요.</p>${g.fields.some(f=>f.type!=='choice')?`<div class="check-keys" role="group" aria-label="기호 입력">${['√','π','/','-','(',')'].map(k=>`<button type="button" data-key="${k}" aria-label="${k} 입력">${k}</button>`).join('')}</div>`:''}
 <div class="check-fields">${g.fields.map((f,i)=>f.type==='choice'?`<fieldset class="check-field" data-i="${i}"><legend>${math(f.label)}</legend><div class="check-options">${f.options.map((o,j)=>`<label><input type="radio" name="f${i}" value="${j}"> ${esc(o)}</label>`).join('')}</div><p class="check-note"></p></fieldset>`:`<div class="check-field" data-i="${i}"><label for="d-f${i}">${math(f.label)}</label><input id="d-f${i}" name="f${i}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"><p class="check-note"></p></div>`).join('')}</div>
 <div class="check-actions"><button type="submit" class="small-button">채점하기</button></div><p class="check-result" role="status" aria-live="polite"></p></form>

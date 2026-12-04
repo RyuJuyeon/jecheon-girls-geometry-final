@@ -1,4 +1,4 @@
-// 변형 문제 생성기: 기말 범위(공간도형·공간좌표, 벡터)의 유형별로 숫자를 바꾼 문제를 만든다.
+// 변형 문제 생성기: 이차곡선, 공간도형·공간좌표, 벡터의 유형별로 숫자를 바꾼 문제를 만든다.
 // 같은 seed는 같은 문제를 만든다. 정답은 채점 엔진(answer.js)이 읽는 식 문자열이다.
 export function rng(seed){let a=(seed>>>0)||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1)),pick=(r,arr)=>arr[Math.floor(r()*arr.length)];
@@ -14,6 +14,7 @@ export function surd(n){if(n<0)throw new Error('neg');let k=1,m=n;for(let f=2;f*
 // √(p/q) 꼴
 function surdFrac(p,q){const g=gcd(p,q);p/=g;q/=g;if(q===1)return surd(p);let k=1,m=p*q;for(let f=2;f*f<=m;f++)while(m%(f*f)===0){m/=f*f;k*=f}const h=gcd(k,q),kn=k/h,den=q/h;if(m===1)return {...frac(kn,den),v:Math.sqrt(p/q)};const top=`${kn===1?'':kn}√${m}`,topT=`${kn===1?'':kn}\\sqrt{${m}}`;return {s:den===1?top:`${top}/${den}`,tex:den===1?topT:`\\frac{${topT}}{${den}}`,v:Math.sqrt(p/q)}}
 const P=v=>`(${v.join(',')})`;
+const qf=(v,D)=>D===1?`${v}^2`:`\\frac{${v}^2}{${D}}`,mx=m=>m===1?'':m===-1?'-':`${m}`;
 const term=(c,x,first)=>c===0?'':`${c<0?'-':first?'':'+'}${Math.abs(c)===1&&x?'':Math.abs(c)}${x}`;
 const linear=(n,k)=>{let s='',f=true;for(const [c,x] of [[n[0],'x'],[n[1],'y'],[n[2],'z']]){if(c){s+=term(c,x,f);f=false}}return `${s}=${k}`};
 const num=(label,answer)=>({type:'number',label,answer:String(answer)}),ang=(label,answer)=>({type:'angle',label,answer}),pickf=(label,options,answer)=>({type:'choice',label,options,answer});
@@ -23,6 +24,30 @@ const N3=[1,2,2];
 const angleTex={30:'\\frac{\\pi}{6}',45:'\\frac{\\pi}{4}',60:'\\frac{\\pi}{3}',90:'\\frac{\\pi}{2}',120:'\\frac{2\\pi}{3}',135:'\\frac{3\\pi}{4}'},angleAns={30:'π/6',45:'π/4',60:'π/3',90:'π/2',120:'2π/3',135:'3π/4'};
 
 export const TYPES=[
+// ── 이차곡선 ──
+{id:'parabola-focus',unit:'conics',title:'포물선의 초점과 준선',gen(r){const p=nz(r,-5,5),m=ri(r,-3,3),n=ri(r,-3,3),vert=r()<.5;
+ const sq=(v,c)=>c===0?`${v}^2`:`(${v}${c<0?'+':'-'}${Math.abs(c)})^2`,lin=(v,c)=>c===0?v:`(${v}${c<0?'+':'-'}${Math.abs(c)})`,k=4*p;
+ const eq=vert?`${sq('x',m)}=${k}${lin('y',n)}`:`${sq('y',n)}=${k}${lin('x',m)}`;const F=vert?[m,n+p]:[m+p,n],D=vert?n-p:m-p;
+ return {params:{p,m,n,vert},prompt:`포물선 $${eq}$의 초점의 좌표와 준선의 방정식을 구하세요.`,fields:[num('초점의 x좌표',F[0]),num('초점의 y좌표',F[1]),num(vert?'준선 y = □ 의 값':'준선 x = □ 의 값',D)],hints:[`평행이동하기 전 포물선 ${vert?'x²=4py':'y²=4px'}에서 4p = ${k}이므로 p를 먼저 구하세요.`,`꼭짓점 (${m}, ${n})만큼 초점과 준선도 함께 평행이동합니다.`],solution:`$4p=${k}$이므로 $p=${p}$이다. ${vert?`$x^2=${k}y$의 초점은 $(0,${p})$, 준선은 $y=${-p}$`:`$y^2=${k}x$의 초점은 $(${p},0)$, 준선은 $x=${-p}$`}이고, 이것을 $x$축으로 ${m}, $y$축으로 ${n}만큼 평행이동하면 초점은 $(${F[0]},${F[1]})$, 준선은 $${vert?'y':'x'}=${D}$이다.`}}},
+{id:'parabola-dist',unit:'conics',title:'포물선 위의 점과 초점 사이의 거리',gen(r){const p=ri(r,1,5),t=nz(r,-4,4),x1=p*t*t,y1=2*p*t;
+ return {params:{p,x1,y1},prompt:`포물선 $y^2=${4*p}x$ 위의 점 $P(${x1},${y1})$와 초점 F 사이의 거리를 구하세요.`,fields:[num('초점의 x좌표',p),num('선분 PF의 길이',x1+p)],hints:['포물선 위의 점에서 초점까지의 거리는 준선까지의 거리와 같습니다.',`준선은 x = ${-p}입니다.`],solution:`$4p=${4*p}$에서 $p=${p}$이므로 초점은 $(${p},0)$, 준선은 $x=${-p}$이다. $\\overline{PF}$는 P에서 준선까지의 거리 $${x1}-(${-p})=${x1+p}$와 같다.`}}},
+{id:'ellipse-foci',unit:'conics',title:'타원의 초점과 장축',gen(r){const [b,c,a]=pick(r,[[3,4,5],[6,8,10],[5,12,13],[8,6,10],[4,3,5],[12,5,13],[8,15,17],[15,8,17],[12,9,15]]),k=pick(r,[1,1,2,3]),tall=r()<.5;
+ const A=a*a*k*k,B=b*b*k*k,eq=tall?`\\frac{x^2}{${B}}+\\frac{y^2}{${A}}=1`:`\\frac{x^2}{${A}}+\\frac{y^2}{${B}}=1`;
+ return {params:{a:a*k,b:b*k,c:c*k,tall},prompt:`타원 $${eq}$의 장축의 길이와 두 초점 사이의 거리를 구하세요. 초점은 ${tall?'y':'x'}축 위에 있나요?`,fields:[num('장축의 길이',2*a*k),num('두 초점 사이의 거리',2*c*k),pickf('초점이 있는 축',['x축','y축'],tall?1:0)],hints:['분모가 큰 쪽의 축 위에 초점과 장축이 있습니다.','타원에서는 c² = (큰 분모) − (작은 분모)입니다.'],solution:`큰 분모가 $${A}=${a*k}^2$이므로 장축의 길이는 $${2*a*k}$이고 초점은 ${tall?'y':'x'}축 위에 있다. $c^2=${A}-${B}=${c*c*k*k}$이므로 $c=${c*k}$, 두 초점 사이의 거리는 $${2*c*k}$이다.`}}},
+{id:'ellipse-def',unit:'conics',title:'정의로 타원의 방정식 세우기',gen(r){const [b,c,a]=pick(r,[[3,4,5],[4,3,5],[5,12,13],[12,5,13],[8,6,10],[6,8,10],[8,15,17],[15,8,17],[9,12,15],[12,9,15]]);const d1=ri(r,a-c,a+c);
+ return {params:{a,b,c,d1},prompt:`두 점 $F(${c},0)$, $F'(${-c},0)$에서 거리의 합이 ${2*a}인 점 P가 그리는 타원을 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$로 나타낼 때 $a^2$, $b^2$를 구하세요. 또 이 타원 위의 점 P에 대해 $\\overline{PF}=${d1}$이면 $\\overline{PF'}$은 얼마인가요?`,fields:[num('a²',a*a),num('b²',b*b),num("PF'의 길이",2*a-d1)],hints:['거리의 합 = 장축의 길이 = 2a입니다.','b² = a² − c²'],solution:`$2a=${2*a}$에서 $a=${a}$, $c=${c}$이므로 $b^2=${a*a}-${c*c}=${b*b}$이다. 타원의 정의에서 $\\overline{PF}+\\overline{PF'}=${2*a}$이므로 $\\overline{PF'}=${2*a}-${d1}=${2*a-d1}$이다.`}}},
+{id:'hyperbola-asym',unit:'conics',title:'쌍곡선의 점근선과 초점',gen(r){const a=ri(r,1,6),b=ri(r,1,6),s=r()<.5?1:-1,A=a*a,B=b*b,sl=frac(b,a),fc=surd(4*(A+B));
+ return {params:{a,b,s},prompt:`쌍곡선 $${qf('x',A)}-${qf('y',B)}=${s}$의 점근선의 기울기(양수)와 두 초점 사이의 거리를 구하고, 초점이 있는 축을 고르세요.`,fields:[num('점근선의 양수 기울기',sl.s),num('두 초점 사이의 거리',fc.s),pickf('초점이 있는 축',['x축','y축'],s>0?0:1)],hints:['우변을 0으로 바꾸어 인수분해하면 점근선이 나옵니다.','쌍곡선에서는 c² = a² + b²입니다. 우변이 −1이면 초점은 y축 위에 있어요.'],solution:`점근선은 $y=\\pm\\frac{${b}}{${a}}x$이므로 양수 기울기는 $${sl.tex}$이다. $c^2=${A}+${B}=${A+B}$이므로 두 초점 사이의 거리는 $2c=${fc.tex}$이다. 우변이 $${s}$이므로 초점은 ${s>0?'x':'y'}축 위에 있다.`}}},
+{id:'tangent-slope',unit:'conics',title:'기울기가 주어진 접선',gen(r){const kind=pick(r,['parabola','ellipse','hyperbola']);
+ if(kind==='parabola'){const p=ri(r,1,6),m=pick(r,[1,2,-1,-2,3,-3].filter(x=>p%x===0||[1,-1].includes(x))),n=frac(p,m);
+  return {params:{kind,p,m},prompt:`포물선 $y^2=${4*p}x$에 접하고 기울기가 ${m}인 접선 $y=${mx(m)}x+n$에서 $n$을 구하세요.`,fields:[num('n',n.s)],hints:['y = mx + n을 대입한 이차방정식의 판별식이 0이어야 합니다.','y² = 4px에 접하고 기울기가 m인 접선은 y = mx + p/m입니다.'],solution:`$p=${p}$이므로 $n=\\frac{p}{m}=${n.tex}$이다.`}}
+ const a=ri(r,1,4),b=ri(r,1,4),m=nz(r,-3,3);if((kind==='hyperbola'&&a*a*m*m<=b*b)||(kind==='ellipse'&&a===b))return this.gen(r);const n2=kind==='ellipse'?a*a*m*m+b*b:a*a*m*m-b*b;
+ const eq=`${qf('x',a*a)}${kind==='ellipse'?'+':'-'}${qf('y',b*b)}=1`;
+ return {params:{kind,a,b,m},prompt:`${kind==='ellipse'?'타원':'쌍곡선'} $${eq}$에 접하고 기울기가 ${m}인 접선 $y=${mx(m)}x+n$에서 $n^2$을 구하세요.`,fields:[num('n²',n2)],hints:['y = mx + n을 대입한 x의 이차방정식에서 판별식 D = 0으로 놓으세요.',kind==='ellipse'?'타원의 접선: n² = a²m² + b²':'쌍곡선의 접선: n² = a²m² − b²'],solution:`${kind==='ellipse'?`$n^2=a^2m^2+b^2=${a*a}\\cdot${m*m}+${b*b}$`:`$n^2=a^2m^2-b^2=${a*a}\\cdot${m*m}-${b*b}$`}$=${n2}$이다.`}}},
+{id:'tangent-point',unit:'conics',title:'곡선 위의 점에서의 접선',gen(r){if(r()<.5){const p=ri(r,1,4),t=nz(r,-3,3),x1=p*t*t,y1=2*p*t,sl=frac(1,t),ic=p*t;
+  return {params:{kind:'parabola',p,x1,y1},prompt:`포물선 $y^2=${4*p}x$ 위의 점 $(${x1},${y1})$에서의 접선을 $y=mx+n$으로 나타낼 때 $m$, $n$을 구하세요.`,fields:[num('기울기 m',sl.s),num('y절편 n',ic)],hints:['y² = 4px 위의 점 (x₁, y₁)에서의 접선은 y₁y = 2p(x + x₁)입니다.','양변을 y₁로 나누어 y = mx + n 꼴로 고치세요.'],solution:`$${y1}y=${2*p}(x+${x1})$이므로 $y=${sl.tex}x+${ic}$이다.`}}
+ const s=pick(r,[1,2,3]),x1=nz(r,-3,3),y1=nz(r,-3,3)*(s===2?2:s===3?3:1),A=x1*x1*(1+s),B=y1*y1*(1+s)/s,sl=frac(-x1*B,y1*A),ic=frac(B,y1);if(A===B)return this.gen(r);
+ return {params:{kind:'ellipse',A,B,x1,y1},prompt:`타원 $\\frac{x^2}{${A}}+\\frac{y^2}{${B}}=1$ 위의 점 $(${x1},${y1})$에서의 접선을 $y=mx+n$으로 나타낼 때 $m$, $n$을 구하세요.`,fields:[num('기울기 m',sl.s),num('y절편 n',ic.s)],hints:['타원 위의 점 (x₁, y₁)에서의 접선은 x₁x/a² + y₁y/b² = 1입니다.','y에 대해 정리해 기울기와 y절편을 읽으세요.'],solution:`접선은 $\\frac{${x1}x}{${A}}+\\frac{${y1}y}{${B}}=1$이고, $y$에 대해 정리하면 $y=${sl.tex}x+${ic.tex}$이다.`}}},
 {id:'dist',unit:'space',title:'두 점 사이의 거리',gen(r){const q=pick(r,QUADS),d=permSign(r,q.slice(0,3)),A=[ri(r,-4,4),ri(r,-4,4),ri(r,-4,4)],B=add(A,d);
  return {params:{A,B},prompt:`두 점 $A${P(A)}$, $B${P(B)}$ 사이의 거리를 구하세요.`,fields:[num('선분 AB의 길이',q[3])],hints:['좌표의 차를 각각 구하세요.','AB=√((x₂−x₁)²+(y₂−y₁)²+(z₂−z₁)²)'],solution:`좌표의 차는 $${P(d)}$이므로 $AB=\\sqrt{${d.map(x=>x*x).join('+')}}=\\sqrt{${q[3]**2}}=${q[3]}$이다.`}}},
 {id:'sym',unit:'space',title:'대칭이동한 점',gen(r){const Pt=[nz(r,-5,5),nz(r,-5,5),nz(r,-5,5)];const T=pick(r,[['xy평면',[1,1,-1]],['yz평면',[-1,1,1]],['zx평면',[1,-1,1]],['x축',[1,-1,-1]],['y축',[-1,1,-1]],['z축',[-1,-1,1]],['원점',[-1,-1,-1]]]);const Q=Pt.map((x,i)=>x*T[1][i]);
@@ -80,9 +105,12 @@ export const TYPES=[
 ];
 export const byId=Object.fromEntries(TYPES.map(t=>[t.id,t]));
 // 문제은행 유형(주제) → 변형 문제 유형
-export const TOPIC_TYPES={'space|위치 관계':['skew'],'space|정사영':['projection'],'space|공간좌표':['dist','sym'],'space|구의 방정식':['sphere-eq'],'space|삼수선 정리':['three-perp'],'space|내분점':['divide','centroid'],'space|구의 단면':['sphere-section'],'space|구와 평면':['sphere-tangent'],
+export const TOPIC_TYPES={'conics|포물선':['parabola-focus','parabola-dist'],'conics|타원':['ellipse-foci','ellipse-def'],'conics|쌍곡선':['hyperbola-asym'],'conics|접선':['tangent-slope','tangent-point'],
+ 'space|위치 관계':['skew'],'space|정사영':['projection'],'space|공간좌표':['dist','sym'],'space|구의 방정식':['sphere-eq'],'space|삼수선 정리':['three-perp'],'space|내분점':['divide','centroid'],'space|구의 단면':['sphere-section'],'space|구와 평면':['sphere-tangent'],
  'vectors|벡터 연산':['vec-op'],'vectors|벡터의 평행':['vec-parallel'],'vectors|내적':['vec-perp','vec-dotdef'],'vectors|벡터의 크기':['vec-norm'],'vectors|벡터의 각':['vec-angle'],'vectors|직선의 방정식':['line-foot'],'vectors|평면의 방정식':['plane-eq','plane-dist'],'vectors|직선과 평면':['line-plane'],'vectors|내적과 최솟값':['min-length'],'vectors|구의 방정식':['sphere-eq']};
 // 기존 복습 20문항과 실험 → 변형 문제 유형
-export const ITEM_TYPES={'1-01':['dist'],'1-02':['dist'],'1-03':['divide'],'1-04':['sphere-eq'],'1-05':['vec-op'],'1-06':['vec-op'],'1-07':['sphere-eq','dist'],'1-08':['divide'],'1-09':['sphere-eq'],'1-10':['divide','sphere-eq'],'2-01':['vec-op'],'2-02':['vec-perp'],'2-03':['vec-angle'],'2-04':['line-foot'],'2-05':['plane-eq'],'2-06':['line-plane'],'2-07':['sphere-eq'],'2-08':['plane-eq'],'2-09':['vec-perp','plane-dist'],'2-10':['line-plane','sphere-eq'],
+export const ITEM_TYPES={'3-01':['parabola-focus'],'3-02':['parabola-focus'],'3-03':['ellipse-foci'],'3-04':['hyperbola-asym'],'3-05':['tangent-slope'],'3-06':['ellipse-foci','ellipse-def'],'3-07':['hyperbola-asym'],'3-08':['tangent-point'],'3-09':['parabola-dist'],'3-10':['tangent-slope'],
+ 'lab-paper-fold':['parabola-focus','ellipse-def'],'lab-cone-section':['ellipse-foci','hyperbola-asym'],'lab-billiards':['ellipse-def','ellipse-foci'],'lab-tangent':['tangent-slope','tangent-point'],
+ '1-01':['dist'],'1-02':['dist'],'1-03':['divide'],'1-04':['sphere-eq'],'1-05':['vec-op'],'1-06':['vec-op'],'1-07':['sphere-eq','dist'],'1-08':['divide'],'1-09':['sphere-eq'],'1-10':['divide','sphere-eq'],'2-01':['vec-op'],'2-02':['vec-perp'],'2-03':['vec-angle'],'2-04':['line-foot'],'2-05':['plane-eq'],'2-06':['line-plane'],'2-07':['sphere-eq'],'2-08':['plane-eq'],'2-09':['vec-perp','plane-dist'],'2-10':['line-plane','sphere-eq'],
  'lab-cube-section':['three-perp'],'lab-shadow':['projection'],'lab-cylinder-shadow':['projection'],'lab-shortest-path':['dist','sym'],'lab-tangent-sphere':['sphere-tangent','sphere-section'],'lab-vector-ops':['vec-op'],'lab-boat':['vec-dotdef','vec-op'],'lab-relative':['vec-op'],'lab-line-plane':['line-plane','plane-eq'],'lab-similarity':['vec-angle'],'lab-tetra-centroid':['centroid','divide'],'lab-bezier':['vec-op','divide']};
 export function generate(typeId,seed){const t=byId[typeId];if(!t)throw new Error('unknown type '+typeId);return {type:t.id,title:t.title,unit:t.unit,seed,...t.gen(rng(seed))}}
