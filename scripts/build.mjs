@@ -42,3 +42,5 @@ await buildMistakes();
 await buildDrill();
 await buildClassSummary();
 await buildConcepts();
+
+await (await import('./reading.mjs')).buildReading();

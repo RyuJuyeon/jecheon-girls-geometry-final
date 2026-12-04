@@ -1,0 +1,10 @@
+/* Web-only reading typography. KaTeX and PDF layout keep their original fonts. */
+@font-face{font-family:'Pretendard Variable';src:url('assets/pretendard/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+:root{--reading-scale:1;--reading-body:17px;--reading-question:18px}
+body{font-family:'Pretendard Variable','Noto Sans KR','Malgun Gothic',sans-serif;font-size:calc(var(--reading-body)*var(--reading-scale));line-height:1.75}
+button,input,select,textarea{font-family:inherit}
+main p,main li,.concept p,.lab p,.unit-card p,.feature-card p,.concept-item-body li,.work-panel p,.support,.notice,.checks label,.done{font-size:calc(var(--reading-body)*var(--reading-scale));line-height:1.75}
+.question .prompt,.prompt,.question h4{font-size:calc(var(--reading-question)*var(--reading-scale));line-height:1.75}
+h1,h2,h3,h4,h5{font-family:inherit;font-weight:750;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:600px){:root{--reading-body:16px;--reading-question:17px}}
+@media print{:root{--reading-scale:1}}
