@@ -82,3 +82,35 @@ html{scroll-padding-top:150px}
 .save-actions{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
 @media print{.music-bar,.save-guide .save-actions{display:none!important}}
 @media(max-width:800px){.music-bar{flex-wrap:nowrap}.music-bar-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.music-bar select{max-width:none;width:100%;min-width:0;padding:4px 6px}.music-bar-field:first-of-type{flex:1;min-width:0}.music-play{padding:5px 12px;font-size:12.5px;white-space:nowrap}}
+/* 개념 묶음: 펼쳐 보는 핵심 개념 */
+.concept-open{display:inline-block;margin:2px 0 10px;padding:6px 14px;border-radius:999px;background:#142440;color:#fff!important;font-weight:700;font-size:14px;text-decoration:none}
+.concept-open:hover,.concept-open:focus-visible{background:#315fbd}
+.concept-acc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px;align-items:start}
+.concept-acc{border:1px solid var(--line);border-radius:16px;background:#fff;padding:20px 20px 14px;scroll-margin-top:160px;min-width:0}
+.concept-acc-head h3{margin:0;font-size:21px}
+.concept-acc-head p{margin:2px 0 10px;color:var(--muted);font-size:14px}
+.concept-item{border-top:1px solid var(--line)}
+.concept-item summary{display:flex;align-items:center;gap:10px;padding:13px 4px;cursor:pointer;list-style:none;font-weight:700;font-size:16.5px}
+.concept-item summary::-webkit-details-marker{display:none}
+.concept-item summary::after{content:'+';margin-left:auto;font-size:22px;line-height:1;color:#315fbd;font-weight:400}
+.concept-item[open] summary::after{content:'−'}
+.concept-item summary:hover .concept-item-title{color:#315fbd}
+.concept-item .concept-num{font-size:12px;font-weight:800;color:#7d8aa0;min-width:20px}
+.concept-item-body{padding:0 4px 14px}
+.concept-item-body .concept-points{padding-left:20px;margin:0 0 10px}
+.concept-item-body .concept-points li{margin:5px 0}
+.concept-acc .concept-label{font-size:13px;font-weight:800;margin:0 0 6px}
+.concept-acc .concept-formulas{background:#f0f5fc;border-radius:12px;padding:12px 14px;margin:10px 0}
+.concept-acc .concept-formulas .concept-label{color:#214eab}
+.concept-acc .concept-formulas ul{list-style:none;padding:0;margin:0}
+.concept-acc .concept-formulas li{margin:7px 0;overflow-x:auto;overflow-y:hidden}
+.concept-acc .concept-pitfalls{border-left:4px solid #d9822b;background:#fff8f0;border-radius:0 12px 12px 0;padding:10px 14px;margin:10px 0}
+.concept-acc .concept-pitfalls .concept-label{color:#a3561a}
+.concept-acc .concept-pitfalls ul{padding-left:18px;margin:0}
+.concept-acc .concept-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.concept-acc .concept-link{display:inline-block;margin:0;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);line-height:1.5}
+.concept-acc .concept-link.lab{background:#eef7f5}.concept-acc .concept-link.bank{background:#eef3fd}.concept-acc .concept-link.drill{background:#f6f0fd}
+.concept-acc-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px;margin:0;font-size:14px;font-weight:600}
+@media(max-width:900px){.concept-acc-grid{grid-template-columns:1fr}.concept-acc{scroll-margin-top:20px}}
+@media(max-width:700px){.concept-acc .concept-formulas .katex{font-size:.98em}}
+@media print{.concept-acc-grid{display:none}}

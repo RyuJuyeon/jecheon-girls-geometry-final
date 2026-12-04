@@ -7,16 +7,22 @@ import {bankQuestions} from '../content/bank.mjs';
 const header=()=>platformHeader().replace(/href="#([^"]+)"/g,(_,id)=>`href="${id==='bank'?'bank.html':id==='mistakes'?'mistakes.html':'index.html#'+id}"`);
 const labTitle=id=>labs.find(l=>l.id===id)?.title;
 export function conceptCount(unit,topic){return bankQuestions.filter(q=>q.unit===unit&&q.topic===topic).length}
-function section(u,s,i){
- const links=[...s.labs.map(id=>`<a class="concept-link lab" href="lab-${id}.html">실험 · ${esc(labTitle(id))}</a>`),
-  ...s.topics.map(t=>`<a class="concept-link bank" href="bank.html?unit=${u.id}&amp;search=${encodeURIComponent(t)}">문제은행 · ${esc(t)} ${conceptCount(u.id,t)}문항</a>`)].join('');
- return `<section class="concept-card" id="${u.id}-${s.id}" aria-labelledby="${u.id}-${s.id}-title"><p class="concept-num">${String(i+1).padStart(2,'0')}</p><h2 id="${u.id}-${s.id}-title">${esc(s.title)}</h2>
-<ul class="concept-points">${s.points.map(p=>`<li>${rich(p)}</li>`).join('')}</ul>
+function links(u,s){return [...s.labs.map(id=>`<a class="concept-link lab" href="lab-${id}.html">실험 · ${esc(labTitle(id))}</a>`),
+  ...s.topics.map(t=>`<a class="concept-link bank" href="bank.html?unit=${u.id}&amp;search=${encodeURIComponent(t)}">문제은행 · ${esc(t)} ${conceptCount(u.id,t)}문항</a>`),'<a class="concept-link drill" href="drill.html">변형 문제 연습</a>'].join('')}
+function body(u,s){return `<ul class="concept-points">${s.points.map(p=>`<li>${rich(p)}</li>`).join('')}</ul>
 ${s.formulas.length?`<div class="concept-formulas"><p class="concept-label">꼭 기억할 식</p><ul>${s.formulas.map(f=>`<li>${rich(f)}</li>`).join('')}</ul></div>`:''}
 ${s.after?`<p class="concept-after">${rich(s.after)}</p>`:''}
 <div class="concept-pitfalls"><p class="concept-label">자주 하는 실수</p><ul>${s.pitfalls.map(p=>`<li>${rich(p)}</li>`).join('')}</ul></div>
-<nav class="concept-links" aria-label="${esc(s.title)} 이어서 학습하기">${links}<a class="concept-link drill" href="drill.html">변형 문제 연습</a></nav></section>`;
+<nav class="concept-links" aria-label="${esc(s.title)} 이어서 학습하기">${links(u,s)}</nav>`}
+function section(u,s,i){
+ return `<section class="concept-card" id="${u.id}-${s.id}" aria-labelledby="${u.id}-${s.id}-title"><p class="concept-num">${String(i+1).padStart(2,'0')}</p><h2 id="${u.id}-${s.id}-title">${esc(s.title)}</h2>
+${body(u,s)}</section>`;
 }
+// 메인 페이지용: 주제를 누르면 펼쳐지는 개념 정리
+export function conceptAccordion(unitId){const u=conceptUnits.find(x=>x.id===unitId);
+ return `<section class="concept-acc" id="acc-${u.id}" aria-labelledby="acc-${u.id}-title"><div class="concept-acc-head"><h3 id="acc-${u.id}-title">${esc(u.title)} 핵심 개념</h3><p>주제를 누르면 열려요. 다시 누르면 닫혀요.</p></div>
+${u.sections.map((s,i)=>`<details class="concept-item" id="acc-${u.id}-${s.id}"><summary><span class="concept-num">${String(i+1).padStart(2,'0')}</span><span class="concept-item-title">${esc(s.title)}</span></summary><div class="concept-item-body">${body(u,s)}</div></details>`).join('')}
+<p class="concept-acc-foot"><a href="concept-${u.id}.html">한 페이지로 모아 보기 · 인쇄</a><button type="button" class="small-button" data-acc-toggle="${u.id}">모두 펼치기</button></p></section>`}
 export async function buildConcepts(){
  for(const u of conceptUnits){
   const other=conceptUnits.find(x=>x.id!==u.id);
