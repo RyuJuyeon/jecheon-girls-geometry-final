@@ -20,11 +20,13 @@
 - [x] 지문·수식·해설 여백 확대, 버튼 최소 높이 44px, 카드·컨트롤 모서리 통일.
 - 교육적 목적: 시각적 주의 분산 완화, 학생이 자신의 읽기 속도와 시력에 맞게 조절, 터치 오조작 감소.
 - [x] 1440/768/390/320px에서 130% 확대 가로 넘침 없음, 설정 재접속 유지, 집중 모드 종료와 30문항 복원 검증.
-- [x] 수정 전후 12장 저장: screenshots/before-*.png / after-*.png.
+- [x] 수정 전후 비교 12장과 집중 모드 1장 저장: screenshots/before-*.png / after-*.png.
 - [x] 대표 본문·버튼·헤더·강조 색상 대비 5.17:1 이상. 본문/배경 11.53:1 (screenshots/reading-verification.json).
 - [x] 모바일 메뉴 글자가 헤더의 흰색을 상속하던 문제를 시각 검수에서 수정.
 - [x] npm run build / npm run pdf 실행 완료. PDF 10종 생성; PDF 소스와 렌더링 구조 변경 없음.
-- [ ] npm test 전체 회귀 검증 및 GitHub Pages 배포 결과 확인.
+- [x] npm test 전체 회귀 검증 통과: 190문항, 30개 복습 문항, 16개 실험, 손풀이·오답노트·내부 링크, PDF 10종 60쪽.
+- [x] npm run test:reading 통과. GitHub CI와 Pages에도 같은 검증 단계를 추가.
+- 배포 추적: PR #28과 GitHub Actions의 Validate and deploy classroom 실행 결과에서 확인. 실패한 빌드는 Pages 배포 단계로 진행하지 않음.
 
 ## 변경 파일 및 후속 작업
 - scripts/reading.mjs, scripts/build.mjs: 웹 전용 스타일·설정 삽입 및 로컬 글꼴 복사.
@@ -33,3 +35,7 @@
 - scripts/capture-ui.mjs, scripts/verify-reading.mjs, .github/workflows/*: 비교 화면과 읽기 기능 회귀 검증.
 - 기존 학생 계정 개발은 별도 feature/student-accounts 브랜치에 보존. 이번 배포에 포함하지 않음.
 - 후속: 실제 학생 패드에서 펜 사용성과 선호 글자 크기 피드백을 받아 조정.
+
+## 검증 기록 (2026-12-04)
+- 글꼴: bd8180c / 색상: 591b0d2 / 학습 편의성: d8dd0e8. 기존 이력을 삭제하거나 재작성하지 않음.
+- 기존 검증기의 일부 출력 문구·JSON 개수는 7종/40쪽으로 고정되어 있으나, 실제 생성 및 전체 렌더링 검증은 10종/60쪽을 대상으로 실행됨.
