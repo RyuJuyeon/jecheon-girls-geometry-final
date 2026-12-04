@@ -115,3 +115,9 @@ MCP의 지도 관련 항목은 일반적인 관찰 증거·평가 관점이며, 
 - 파일: `supabase/migrations/*.sql`(스키마·RLS·함수·문항 236개), `public/db.js`(학생 연결·동기화), `public/teacher-db.js`(교사 화면), `scripts/verify-db.mjs`(PGlite로 RLS 검증), `scripts/verify-dbclient.mjs`(가짜 클라이언트로 화면 검증).
 - 비밀키: 사이트에는 공개용 publishable 키만 들어가고, GitHub Actions Variables(`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`)로 빌드 때만 넣습니다. secret 키는 빌드가 거부합니다.
 - 명령: `npm run test:db`(데이터베이스·RLS 검증), `npm run db:questions`(문항 목록 SQL 다시 만들기).
+
+
+## 기말과제 제출물
+- 체크리스트: [CHECKLIST.md](CHECKLIST.md) (AI가 처음 준 것 / 내가 바꾼 것 / 바꾼 이유)
+- 영상: [video/](video/) — 과정 영상 `video/out/making-of.mp4`, 트레일러 `video/out/trailer.mp4`, Remotion 코드 `video/src/`
+- 개발 중 기능별 체크리스트: [docs/DEV-CHECKLIST.md](docs/DEV-CHECKLIST.md)
