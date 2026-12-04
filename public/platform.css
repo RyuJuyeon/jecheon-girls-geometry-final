@@ -57,3 +57,28 @@ html{scroll-padding-top:96px}
 @media(max-width:800px){html{scroll-padding-top:20px}.platform-header nav{order:4}}
 @media(max-width:800px){.music-toggle{padding:7px 12px}.music-toggle .music-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 .music-volume select{border-radius:6px;border:1px solid #3d5687;background:#1d3159;color:#fff;padding:4px 8px;font:inherit;font-size:14px}.music-now{font-size:14px;color:#9fc0ff;min-height:1.5em;margin:4px 0}
+/* 음악 선택 배너(머리글 아래 줄, 모든 페이지) */
+.music-bar{flex-basis:100%;order:10;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:2px 0 -6px;padding:8px 14px;border-radius:12px;background:linear-gradient(90deg,#142440,#23407a);color:#e6eeff;font-size:14px}
+.music-bar[hidden]{display:none}
+.music-bar-title{font-weight:800;letter-spacing:.3px;color:#fff}
+.music-bar-field{display:flex;align-items:center;gap:6px}
+.music-bar-label{color:#b8c6e3}
+.music-bar select{border-radius:8px;border:1px solid #4a64a0;background:#1d3159;color:#fff;padding:5px 8px;font:inherit;max-width:240px}
+.music-play{border:0;border-radius:999px;padding:6px 16px;font:inherit;font-weight:700;background:#9fc0ff;color:#142440;cursor:pointer}
+.music-play[aria-pressed=true]{background:#fff}
+.music-bar input[type=range]{width:110px;accent-color:#9fc0ff}
+.music-bar .music-now{color:#9fc0ff;margin:0;min-height:0}
+html{scroll-padding-top:150px}
+#review,#concepts{scroll-margin-top:300px}
+@media(max-width:800px){html{scroll-padding-top:20px}#review,#concepts{scroll-margin-top:20px}.music-bar{order:3;padding:6px 10px;gap:8px;font-size:13px;margin:0}.music-bar-volume,.music-bar .music-now,.music-bar-label{display:none}.music-bar select{max-width:170px}.platform-header nav{order:5}}
+/* 내 기록 저장하는 법 */
+.save-guide{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:#fbfcff}
+.save-guide h3{margin:0 0 6px;font-size:21px}
+.save-steps{margin:12px 0;padding-left:22px}
+.save-steps li{margin:8px 0}
+.save-steps b{display:block}
+.save-steps span{color:var(--muted)}
+.save-warn{background:#fff8f0;border-left:4px solid #d9822b;padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.save-actions{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
+@media print{.music-bar,.save-guide .save-actions{display:none!important}}
+@media(max-width:800px){.music-bar{flex-wrap:nowrap}.music-bar-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.music-bar select{max-width:none;width:100%;min-width:0;padding:4px 6px}.music-bar-field:first-of-type{flex:1;min-width:0}.music-play{padding:5px 12px;font-size:12.5px;white-space:nowrap}}

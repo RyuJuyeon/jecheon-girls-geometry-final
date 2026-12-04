@@ -9,7 +9,7 @@
  const AC=window.AudioContext||window.webkitAudioContext;
  if(!buttons.length)return;
  if(!AC){buttons.forEach(b=>{b.hidden=true});document.querySelectorAll('[data-music-track]').forEach(s=>{s.hidden=true});return}
- buttons.forEach(b=>{b.hidden=false});
+ buttons.forEach(b=>{b.hidden=false});document.querySelectorAll('.music-bar').forEach(b=>{b.hidden=false});
  const volumeInput=document.querySelector('[data-music-volume]'),trackSelect=document.querySelector('[data-music-track]'),nowEl=document.querySelector('[data-music-now]');
  // 음이름 → MIDI 번호
  const N=s=>{const m=/^([A-G])(#|b)?(\d)$/.exec(s);return 12*(+m[3]+1)+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)};
