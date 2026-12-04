@@ -16,3 +16,11 @@
  }
  window.geometryPlay={story:()=>current};
 })();
+// 개념 묶음: "핵심 개념 펼쳐 보기"는 해당 단원의 첫 주제를 열고, "모두 펼치기/접기"는 전체를 여닫는다.
+(function(){
+ document.querySelectorAll('[data-acc-open]').forEach(a=>a.addEventListener('click',()=>{const box=document.getElementById('acc-'+a.dataset.accOpen);const first=box?.querySelector('details');if(first)first.open=true}));
+ document.querySelectorAll('[data-acc-toggle]').forEach(b=>{const box=document.getElementById('acc-'+b.dataset.accToggle);const items=()=>[...box.querySelectorAll('details')];
+  const label=()=>{b.textContent=items().every(d=>d.open)?'모두 접기':'모두 펼치기'};
+  b.addEventListener('click',()=>{const open=!items().every(d=>d.open);items().forEach(d=>{d.open=open});label()});
+  box.addEventListener('toggle',label,true);label()});
+})();
