@@ -13,7 +13,9 @@ export function verifyFeedback(){
  for(const f of downloadList())assert.ok(fs.existsSync('output/pdf/'+f.file),f.file);
  const html=fs.readFileSync('dist/index.html','utf8');
  for(const [n,label] of [[counts.bank,'문제은행'],[counts.labs,'3D·2D 실험'],[counts.review,'집중 복습'],[counts.drillTypes,'변형 유형'],[counts.pdfs,'PDF']])assert.ok(html.includes(`<li><b>${n}</b>${label}</li>`),label);
- assert.ok(html.includes(`필수 ${counts.reviewCore}문항`)&&html.includes(`선택 도전 ${counts.reviewChallenge}문항`));
+ // 예전 2차시 수업 블록은 메인에서 빼고 문제은행의 집중 복습 아카이브로 옮겼다(2026-12-05)
+ assert.ok(!html.includes('id="lesson-')&&!html.includes('id="review-path"')&&!html.includes('이 차시 필수'),'메인에 차시 블록 없음');
+ {const bank=fs.readFileSync('dist/bank.html','utf8');assert.ok(bank.includes(`집중 복습 아카이브 · ${counts.review}문항`));for(const q of questions)assert.ok(bank.includes(`href="review-${q.id}.html"`)&&fs.existsSync(`dist/review-${q.id}.html`),q.id)}
  for(const f of fs.readdirSync('dist').filter(f=>f.endsWith('.html'))){const t=fs.readFileSync('dist/'+f,'utf8');assert.ok(!t.includes('단원별 개념 학습 준비 중'),f);assert.ok(!t.includes('창작 20문항'),f);if(f!=='timed.html')assert.ok(!/예상 (기말고사 )?점수/.test(t),f)}
  // 시간 제한 연습(timed.html)만 '이번 연습 예상 점수'를 참고용으로 보여 준다(2026-12-04 사용자 요청)
  // 2) 기록 백업: 정리·합치기·잘못된 파일 거부
@@ -44,8 +46,8 @@ export async function verifyFeedbackUI(b){
  const cards=await tab.locator('#concepts .unit-card h3').allTextContents();assert.deepEqual(cards,['이차곡선','공간도형과 공간좌표','벡터']);assert.match(await tab.locator('#concepts .unit-card').first().textContent(),/1단원.*지금 학습할 수 있어요/s);assert.doesNotMatch(await tab.locator('#concepts').textContent(),/다음 버전|기말고사 범위/);assert.deepEqual(await tab.locator('#concepts .concept-acc h3').allTextContents(),['이차곡선 핵심 개념','공간도형과 공간좌표 핵심 개념','벡터 핵심 개념']);assert.equal(await tab.locator('#concepts .concept-acc').count(),3);assert.match(await tab.locator('#concepts .unit-card').nth(1).textContent(),/2단원.*집중 복습/s);
  for(const href of await tab.locator('#concepts .unit-links a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))))if(!href.startsWith('#'))assert.equal((await tab.request.get(new URL(href,tab.url()).href)).status(),200,href);
  assert.doesNotMatch(await tab.locator('#labs').textContent(),/다음 버전/);for(const id of ['paper-fold','cone-section','billiards','tangent'])assert.equal(await tab.locator(`#labs a[href="lab-${id}.html"]`).count(),1,id);assert.equal(await tab.locator('.play-section .curio-card').count(),4);assert.equal(await tab.locator('.play-section .curio-badge.mine').count(),2);for(const f of ['ellipse-billiards.html','cylinder-shadow.html'])assert.equal((await tab.request.get(new URL('originals/'+f,tab.url()).href)).status(),200,f);
- // 학습 경로 진행 표시는 차시 기준임을 밝히고 데이터와 맞는다
- for(const l of lessons){const c=lessonCounts(l.id);assert.equal(await tab.locator(`#progress-${l.id}`).textContent(),`이 차시 필수 0/${c.core} · 도전 0/${c.challenge}`)}
+ // 차시 진행 표시는 메인에서 뺐다. 단원 카드의 집중 복습 링크는 문제은행 아카이브로 간다
+ assert.equal(await tab.locator('.lesson-progress').count(),0);assert.deepEqual(await tab.locator('#concepts .unit-links a[href^="bank.html#archive-"]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['bank.html#archive-conics','bank.html#archive-space','bank.html#archive-vectors']);
  // 기록 내보내기 → 다른 기기(새 컨텍스트)에서 불러오기
  await tab.goto(base+'practice-b-s03.html');await tab.locator('form.autocheck input[name=f0]').fill('7');await tab.locator('form.autocheck button[type=submit]').click();await tab.locator('.check-result').filter({hasText:'모두 맞았어요'}).waitFor();
  await tab.goto(base+'practice-b-v02.html');await tab.locator('form.autocheck input[name=f0]').fill('3');await tab.locator('form.autocheck button[type=submit]').click();await tab.locator('.mistake-feedback').waitFor();
