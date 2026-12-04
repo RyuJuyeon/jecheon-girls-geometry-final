@@ -6,7 +6,8 @@
  const load=key=>{try{const value=JSON.parse(localStorage.getItem(key)||'{}');if(value&&typeof value==='object'&&!Array.isArray(value))return value}catch{}return {}};
  const store=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
  // 자기 점검(기존)과 자동 채점 기록은 서로 다른 저장소에 둔다. 서버로 보내지 않는다.
- const SELF='geometry-bank-progress-v1',GRADE='geometry-bank-grade-v1';
+ // 집중 복습 아카이브 페이지는 예전 메인 화면의 완료 체크 저장소(jecheon-geometry-v1)를 그대로 쓴다.
+ const SELF=document.querySelector('[data-save-store]')?.dataset.saveStore||'geometry-bank-progress-v1',GRADE='geometry-bank-grade-v1';
  const saved=load(SELF),grades=load(GRADE);
  const valid=g=>g&&typeof g==='object'&&typeof g.tries==='number';
  const statusOf=id=>{const g=grades[id];return valid(g)?(g.solved===true?'solved':'retry'):'new'};
@@ -50,7 +51,8 @@
 
  // ---- 문제 목록 (bank.html) ----
  const form=document.querySelector('.bank-filters');if(!form)return;
- const cards=[...document.querySelectorAll('.bank-card')],total=cards.length;
+ const archive=load('jecheon-geometry-v1');document.querySelectorAll('.archive-card').forEach(card=>{card.querySelector('.bank-done').textContent=archive['q-'+card.dataset.reviewId]?'✓ 완료':''});
+ const cards=[...document.querySelectorAll('.bank-card:not(.archive-card)')],total=cards.length;
  const labels={solved:'✓ 맞혔어요',retry:'다시 도전',new:'아직 안 풀었어요'};
  cards.forEach(card=>{const id=card.dataset.bankId,s=statusOf(id);card.dataset.status=s;const tag=card.querySelector('.bank-grade');tag.textContent=labels[s];tag.className='bank-grade is-'+s;card.querySelector('.bank-done').textContent=saved['q-'+id]?'근거 확인':''});
  const count=s=>cards.filter(c=>c.dataset.status===s).length,selfCount=cards.filter(c=>saved['q-'+c.dataset.bankId]===true).length;
