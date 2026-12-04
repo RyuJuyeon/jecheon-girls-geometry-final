@@ -23,3 +23,19 @@ header.platform-header,header:not(.page-head){background:#365d4e;color:#fff}
 h1 em,.eyebrow{color:#a14d66}
 .platform-header .eyebrow{color:#fff}
 :where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #a14d66;outline-offset:3px}
+/* Comfortable controls and problem rhythm. */
+.reading-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px max(20px,calc((100vw - 1200px)/2));background:#fff;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5;position:relative;z-index:60}
+.reading-tools label{display:flex;align-items:center;gap:10px}.reading-tools select,.reading-tools button,.focus-question{min-height:44px;border:1px solid #9bac9f;border-radius:8px;padding:8px 12px;background:#fff;color:#365d4e;font-size:16px}.reading-tools [role=status]{flex:1;font-size:14px;color:#526258}
+.focus-question{margin-bottom:16px}.question{min-width:0;border-radius:14px;padding:clamp(18px,3vw,30px)}
+.question .prompt{margin:20px 0 28px;overflow-wrap:anywhere}.work-panel{padding:20px 0}.work-panel p{margin:16px 0}.work-tabs{gap:8px;flex-wrap:wrap}.work-tabs button,.ink-tools button,.button,.small-button{min-height:44px;border-radius:8px}
+.question .katex-display{margin:1.25em 0;overflow-x:auto;overflow-y:hidden}.question textarea{font-size:calc(17px*var(--reading-scale));line-height:1.75;max-width:100%}.question label{line-height:1.75}.question summary{padding-block:12px}
+.reading-focus>.reading-tools{position:sticky;top:0}.reading-focus>:not(.focus-path):not(.reading-tools){display:none!important}
+.reading-focus .focus-path>:not(.focus-path):not(.focused-question){display:none!important}
+.reading-focus .focus-path{display:block!important;width:100%;max-width:100%;padding:0;margin:0;background:var(--paper)}
+.reading-focus .focused-question{max-width:960px;margin:24px auto;width:calc(100% - 32px)}
+@media(max-width:600px){.reading-tools{padding:10px 16px}.reading-tools [role=status]:empty{display:none}.question-grid{grid-template-columns:1fr}.work-panel{padding:16px 0}}
+@media print{.reading-tools,.focus-question{display:none!important}}
+.platform-header .menu-toggle{color:#365d4e;background:#fff}
+.question .bank-grade label,.question .bank-grade input,.question .bank-grade select{font-size:calc(var(--reading-question)*var(--reading-scale))}
+.question .bank-grade label{padding-block:6px}
+
