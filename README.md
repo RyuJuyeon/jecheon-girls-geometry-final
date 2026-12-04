@@ -37,6 +37,7 @@ npm run serve
 - `public/mistakes.js`, `public/mistakes-page.js`, `scripts/mistakes.mjs`: 오답노트(자동 수집·이유·졸업·인쇄). 자세한 내용은 docs/MISTAKES.md.
 - `content/labs.mjs`, `public/labs/`: 기하 실험실 16개(이차곡선·공간·벡터, Three.js·SVG). `public/originals/`: 류주연 선생님이 만든 원본 실험 HTML. 자세한 내용은 docs/LABS.md.
 - `content/concepts.mjs`: 기하 전 범위 핵심 개념 정리(이차곡선 7 · 공간도형과 공간좌표 5 · 벡터 7 주제). 메인에서 펼쳐 보고 concept-*.html로 모아 봅니다.
+- `content/exam.mjs`: '나의 시험 준비'의 기본 시험 범위(시험 이름·단원·주제). 매 학기 이 파일만 고치면 됩니다.
 - `content/bank.mjs`: 문제은행 190문항과 자동 채점 칸. `public/answer.js`: 채점용 수식 해석기.
 - `content/course.mjs`: 개념, 20문항, 단계별 힌트, 정답, 풀이, 오개념, 채점 기준, 검산값. 웹과 PDF의 공통 원본입니다.
 - `content/standards.json`: MCP에서 조회한 성취기준 원문·출처 위치의 스냅샷입니다.
@@ -99,3 +100,4 @@ MCP의 지도 관련 항목은 일반적인 관찰 증거·평가 관점이며, 
 ## 핵심 개념 정리 (2026-12-04)
 
 메인의 개념 묶음에서 단원 카드의 "핵심 개념 펼쳐 보기"를 누르거나 주제 제목을 누르면 그 자리에서 개념 정리가 펼쳐집니다(모두 펼치기/접기 가능). 같은 내용을 한 페이지로 모은 `concept-space.html`, `concept-vectors.html`은 기말고사 범위의 핵심 개념, 꼭 기억할 식, 자주 하는 실수를 정리한 페이지입니다. 개념마다 관련 실험과 문제은행 검색 결과(문항 수 자동 계산), 변형 문제로 이어지고, 인쇄하거나 PDF로 저장할 수 있습니다. 내용은 `content/concepts.mjs`에서 고칩니다.
+- `content/exam.mjs`: '나의 시험 준비'의 기본 시험 범위(시험 이름·단원·주제). 매 학기 이 파일만 고치면 됩니다.

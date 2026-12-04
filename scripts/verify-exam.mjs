@@ -1,3 +1,4 @@
+import {examScope,examTopics,normalizeScope} from '../content/exam.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import vm from 'node:vm';import katex from 'katex';
 import {TYPES,generate,TOPIC_TYPES,ITEM_TYPES,byId} from '../public/drill/generators.js';
@@ -78,6 +79,16 @@ export async function verifyExamUI(b){
  assert.equal(await tab.locator('.er-type').count(),2);const links=await tab.locator('.er-type .er-primary').evaluateAll(a=>a.map(x=>x.getAttribute('href')));assert.deepEqual(links.sort(),['drill.html?type=line-plane','drill.html?type=vec-perp']);
  for(const w of [390,320]){await tab.setViewportSize({width:w,height:800});assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))}
  await tab.setViewportSize({width:1280,height:900});await tab.locator('#review').screenshot({path:'output/qa/exam-ready.png'});
+ // 시험 범위 설정: 기본은 선생님 범위, 이차곡선(타원·접선)만 고르면 그 범위로 바뀌고 저장·되돌리기가 된다
+ assert.match(await tab.locator('.er-scope').textContent(),/선생님이 정한 범위/);const before=await tab.evaluate(()=>window.examReady.items);
+ await tab.locator('#er-scope-toggle').click();const f=tab.locator('#er-scope-form');await f.locator('input[name=name]').fill('1학기 중간고사');
+ for(const u of ['space','vectors'])await f.locator(`input[name=unit][value=${u}]`).uncheck();await f.locator('input[name=unit][value=conics]').check();
+ for(const t of ['포물선','쌍곡선'])await f.locator(`input[name=topic-conics][value="${t}"]`).uncheck();await f.getByRole('button',{name:'이 범위로 저장'}).click();
+ await tab.waitForFunction(()=>window.examReady.scope.custom);let sc=await tab.evaluate(()=>window.examReady);assert.deepEqual(sc.scope.units,{conics:['타원','접선']});assert.equal(sc.scope.name,'1학기 중간고사');assert.ok(sc.items<before&&sc.items>0);
+ assert.equal(await tab.locator('.er-gauge').count(),1);assert.match(await tab.locator('.er-gauge').textContent(),/이차곡선/);assert.match(await tab.locator('.er-scope').textContent(),/1학기 중간고사.*이차곡선\(타원, 접선\)/s);
+ await tab.reload();await tab.waitForFunction(()=>window.examReady);assert.equal(await tab.evaluate(()=>window.examReady.scope.name),'1학기 중간고사');
+ for(const w of [390,320]){await tab.setViewportSize({width:w,height:800});await tab.locator('#er-scope-toggle').click();assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'scope '+w);await tab.locator('#er-scope-toggle').click()}
+ await tab.setViewportSize({width:1280,height:900});await tab.locator('#er-scope-toggle').click();await tab.getByRole('button',{name:'선생님이 정한 범위로 되돌리기'}).click();await tab.waitForFunction(()=>!window.examReady.scope.custom);assert.equal(await tab.locator('.er-gauge').count(),2);assert.equal(await tab.evaluate(()=>window.examReady.items),before);
  // 변형 문제 연습: 같은 번호는 같은 문제, 정답 입력 → 연속 정답, 오답 → 초기화, 3연속 → 완료
  await tab.goto(base+'drill.html?type=vec-perp&seed=42');await tab.waitForFunction(()=>window.renderedDrill);const first=await tab.locator('.drill-prompt').textContent();await tab.reload();await tab.waitForFunction(()=>window.renderedDrill);assert.equal(await tab.locator('.drill-prompt').textContent(),first);assert.equal(await tab.locator('.katex-error').count(),0);
  const solve=async(right)=>{const fields=await tab.evaluate(()=>window.renderedDrill.fields);for(const [i,f] of fields.entries()){if(f.type==='choice')await tab.locator(`input[name=f${i}][value="${right?f.answer:(f.answer+1)%f.options.length}"]`).check();else await tab.locator(`input[name=f${i}]`).fill(right?f.answer:'12345')}await tab.locator('.drill-form button[type=submit]').click()};
