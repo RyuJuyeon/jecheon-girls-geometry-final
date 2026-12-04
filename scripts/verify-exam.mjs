@@ -52,7 +52,7 @@ export function verifyExam(){
  for(const l of labs.filter(l=>l.unit!=='conics'))assert.ok(ITEM_TYPES['lab-'+l.id]?.every(id=>byId[id]),l.id);
  // 준비도·예상 점수
  const items=[...bankQuestions.filter(q=>q.unit!=='conics').map(q=>({id:q.id,unit:q.unit,stage:q.stage})),...labs.filter(l=>l.unit!=='conics').map(l=>({id:'lab-'+l.id,unit:l.unit,stage:'실험'}))];
- assert.equal(items.length,127);
+ assert.equal(items.length,149);
  let r=compute({items});assert.equal(r.prediction,null);assert.equal(r.need.total,15);assert.equal(r.units.space.mastery,0);
  const all=(fn)=>Object.fromEntries(items.map((i,k)=>[i.id,fn(i,k)]));
  r=compute({items,grades:all(()=>({tries:1,solved:true}))});assert.ok(r.prediction.low>=90&&r.prediction.high===100,JSON.stringify(r.prediction));assert.equal(r.level,'탄탄해요');near(r.units.space.mastery,1);
