@@ -1,4 +1,4 @@
-// 만든 과정 소개 영상(약 2분 40초): 고치기 전/후 비교, 바꾼 이유, 실제로 AI에게 한 말.
+// 만든 과정 소개 영상(약 2분 52초): 고치기 전/후 비교, 바꾼 이유, 실제로 AI에게 한 말.
 // 고치기 전 화면은 저장소의 예전 커밋을 그대로 빌드해서 찍은 것이다(video/README.md 참고).
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
@@ -100,17 +100,17 @@ const States = () => {
 
 // 채점 기준에 맞춰 정리
 const Rubric = () => {
-  const rows = [['결과물 40', 'AI 기본 디자인(가운데 제목·시작 버튼·카드)에서 벗어나 7곳을 고침 · 모든 기능이 배포 사이트에서 작동 · 휴대폰·빈 화면·오류 상태'],
-    ['과정 영상 25', '고치기 전/후 6번 비교 · 바꾼 이유 · 실제로 AI에게 한 말'],
-    ['체크리스트 20', 'CHECKLIST.md 디자인 7줄 + DB, 배포 화면에서 확인하는 방법까지'],
-    ['트레일러 15', '첫 5초에 대상(제천여고 2학년)과 쓸모(보고·움직이고·풀고·다시 풀기)'],
-    ['가산점 DB +5', 'Supabase에 익명 코드로 저장 · RLS · 배포 사이트에서 실제 작동']];
+  const rows = [['결과물', 'AI 기본 디자인(가운데 제목·시작 버튼·카드)에서 벗어나 7곳을 고침 · 모든 기능이 배포 사이트에서 작동 · 휴대폰·빈 화면·오류 상태'],
+    ['과정 영상', '고치기 전/후 6번 비교 · 바꾼 이유 · 실제로 AI에게 한 말'],
+    ['체크리스트', 'CHECKLIST.md 디자인 7줄 + DB, 배포 화면에서 확인하는 방법까지'],
+    ['트레일러', '첫 5초에 대상(제천여고 2학년)과 쓸모(보고·움직이고·풀고·다시 풀기)'],
+    ['DB 연결', 'Supabase에 익명 코드로 저장 · RLS · 배포 사이트에서 실제 작동']];
   return (
     <Page label="만든 과정" step="정리">
       <div style={{position: 'absolute', top: 120, left: 80, fontSize: 60, fontWeight: 800, ...useIn(0)}}>평가 기준에 맞춰 보면</div>
       <div style={{position: 'absolute', top: 230, left: 80, right: 80, display: 'flex', flexDirection: 'column', gap: 18}}>
         {rows.map(([k, v], i) => <div key={k} style={{display: 'flex', alignItems: 'center', gap: 28, background: '#fff', border: `2px solid ${i % 2 ? C.roseLine : C.line}`, borderLeft: `10px solid ${i % 2 ? C.rose : C.green}`, borderRadius: 14, padding: '20px 28px', ...useIn(8 + i * 8)}}>
-          <div style={{width: 260, fontSize: 34, fontWeight: 800, color: i % 2 ? C.roseInk : C.green}}>{k}</div>
+          <div style={{width: 230, fontSize: 34, fontWeight: 800, color: i % 2 ? C.roseInk : C.green}}>{k}</div>
           <div style={{fontSize: 30, lineHeight: 1.4}}>{v}</div>
         </div>)}
       </div>
