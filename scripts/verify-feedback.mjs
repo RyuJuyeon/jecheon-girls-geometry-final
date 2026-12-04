@@ -14,7 +14,8 @@ export function verifyFeedback(){
  const html=fs.readFileSync('dist/index.html','utf8');
  for(const [n,label] of [[counts.bank,'문제은행'],[counts.labs,'3D·2D 실험'],[counts.review,'집중 복습'],[counts.drillTypes,'변형 유형'],[counts.pdfs,'PDF']])assert.ok(html.includes(`<li><b>${n}</b>${label}</li>`),label);
  assert.ok(html.includes(`필수 ${counts.reviewCore}문항`)&&html.includes(`선택 도전 ${counts.reviewChallenge}문항`));
- for(const f of fs.readdirSync('dist').filter(f=>f.endsWith('.html'))){const t=fs.readFileSync('dist/'+f,'utf8');assert.ok(!t.includes('단원별 개념 학습 준비 중'),f);assert.ok(!t.includes('창작 20문항'),f);assert.ok(!/예상 (기말고사 )?점수/.test(t),f)}
+ for(const f of fs.readdirSync('dist').filter(f=>f.endsWith('.html'))){const t=fs.readFileSync('dist/'+f,'utf8');assert.ok(!t.includes('단원별 개념 학습 준비 중'),f);assert.ok(!t.includes('창작 20문항'),f);if(f!=='timed.html')assert.ok(!/예상 (기말고사 )?점수/.test(t),f)}
+ // 시간 제한 연습(timed.html)만 '이번 연습 예상 점수'를 참고용으로 보여 준다(2026-12-04 사용자 요청)
  // 2) 기록 백업: 정리·합치기·잘못된 파일 거부
  const store={};const sb={localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)}}};vm.createContext(sb);vm.runInContext(fs.readFileSync('public/backup.js','utf8'),sb);const B=sb.GeometryBackup;
  store['geometry-bank-grade-v1']=JSON.stringify({'b-s01':{tries:1,solved:false,inputs:['1'],at:10},'b-s02':{tries:1,solved:true,inputs:['3'],at:5}});
