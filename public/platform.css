@@ -12,7 +12,7 @@ body{font-size:16.5px;line-height:1.8;overflow-wrap:break-word}h1,h2,h3,.band-ti
 .platform-header{align-items:center}
 .platform-header nav{width:auto;flex:1;justify-content:center;gap:4px;font-size:15px}
 .platform-header nav a{display:inline-flex;align-items:center;gap:6px;font-weight:600}
-.nav-num{font-size:11px;color:#7f8e85;font-weight:700;letter-spacing:.5px}
+.nav-num{font-size:11px;color:#5a6a61;font-weight:700;letter-spacing:.5px}
 .music-toggle{border:1px solid var(--line);background:#fdfdfa;border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink);cursor:pointer;white-space:nowrap}
 .music-toggle[aria-pressed=true]{background:#e6f0e6;border-color:#9db6ec;color:#2f6a50}
 .hero-stats{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:26px 0 0}
