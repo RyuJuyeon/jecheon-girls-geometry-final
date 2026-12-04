@@ -8,11 +8,13 @@
     "pdf": "node scripts/pdf.mjs",
     "test": "node scripts/verify.mjs",
     "serve": "node scripts/serve.mjs",
-    "deploy": "node scripts/deploy.mjs"
+    "deploy": "node scripts/deploy.mjs",
+    "test:reading": "node scripts/verify-reading.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans-kr": "5.3.1",
     "katex": "0.19.1",
+    "pretendard": "1.3.9",
     "three": "0.187.0"
   },
   "devDependencies": {

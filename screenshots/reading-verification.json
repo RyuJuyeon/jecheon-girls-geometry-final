@@ -1,0 +1,49 @@
+{
+  "contrast": [
+    {
+      "fg": "26382F",
+      "bg": "F5F7F3",
+      "ratio": "11.53"
+    },
+    {
+      "fg": "26382F",
+      "bg": "FFFFFF",
+      "ratio": "12.43"
+    },
+    {
+      "fg": "FFFFFF",
+      "bg": "3F745D",
+      "ratio": "5.43"
+    },
+    {
+      "fg": "FFFFFF",
+      "bg": "365D4E",
+      "ratio": "7.41"
+    },
+    {
+      "fg": "A14D66",
+      "bg": "F5F7F3",
+      "ratio": "5.17"
+    },
+    {
+      "fg": "526258",
+      "bg": "FFFFFF",
+      "ratio": "6.47"
+    }
+  ],
+  "widths": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "checks": [
+    "font load",
+    "size persistence",
+    "no horizontal overflow at 130%",
+    "focus mode",
+    "Escape and focus return",
+    "30 review questions preserved"
+  ],
+  "errors": []
+}
