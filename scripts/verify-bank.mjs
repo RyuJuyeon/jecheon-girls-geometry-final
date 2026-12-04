@@ -121,10 +121,47 @@ export function verifyBankMath(){
  'b-v60':(()=>{const a=[2,1,-1],b=[1,1,0],c=scale(b,dot(a,b)/dot(b,b)),d=sub(a,c);near(dot(d,b),0);return [c[0],norm(sub(c,d))]})(),
  'b-v61':(()=>{const P=[3,5,1],n=[1,2,-1],t=(4-dot(n,P))/dot(n,n),Q=add(P,scale(n,2*t));return [Math.abs(dot(n,P)-4)/norm(n),...Q]})(),
  'b-v62':(()=>{const C=scale(add(scale([3,0,-3],2),[0,6,3]),1/3),r=norm(C)/2;return [r,4*Math.PI*r*r]})(),
+ // 6차 확장 33문항(세 번째 교과서 유형): 교점·판별식·좌표·수치 탐색으로 다시 계산한다.
+ 'b-c41':(()=>{const k=-2-(-12/4);return [k,k+8/4]})(),
+ 'b-c42':(()=>{const a=10/2,b2=a*a-21;return [b2,a*a+b2]})(),
+ 'b-c43':(()=>{const m=(2*1)/(1);const a=-1/m,b=3-a*2;return [m,a+b]})(),
+ 'b-c44':(()=>{const V=[2,3],F=[4,3],p=F[0]-V[0],x=10-(V[0]-p),y=V[1]+Math.sqrt(4*p*(x-V[0]));near(Math.hypot(x-F[0],y-F[1]),10);return [x,y,.5*x*Math.abs(y-F[1])]})(),
+ 'b-c45':(()=>{const P1=[2,2+2],P2=[2,2-2],C=[0,2],area=Math.abs((P1[0]-C[0])*(P2[1]-C[1])-(P1[1]-C[1])*(P2[0]-C[0]))/2;for(const [x,y] of [[2,4],[2,0]]){}let ok=true;for(const t of [10,100,1000]){const y=2+Math.sqrt(4+t*t);ok=ok&&Math.abs((y-2)-t)<.21}assert.ok(ok);return [area]})(),
+ 'b-c46':(()=>{let best=null;for(let p=.5;p<=5;p+=.5){const h=2-p,A=1,B=-4*p,C=4*p*(3+h);if(Math.abs(B*B-4*A*C)<1e-9)best=[h,h-p]}return best})(),
+ 'b-c47':(()=>{const [x1,y1]=[9,6],m=2/y1,c=y1-m*x1,xi=-c/m,yd=m*(-1)+c;return [xi,.5*(-1-xi)*yd]})(),
+ 'b-c48':(()=>{const ms=[];for(let m=-3;m<=3;m+=1e-5)if(Math.abs(16*m*m-(8*m*m+4))<2e-4)ms.push(m);const neg=ms.filter(m=>m<0),pos=ms.filter(m=>m>0),mean=a=>a.reduce((x,y)=>x+y,0)/a.length;return [Math.round(mean(neg)*mean(pos)*1e4)/1e4]})(),
+ 'b-c49':(()=>{let best=-Infinity;for(let t=0;t<2*Math.PI;t+=1e-5)best=Math.max(best,Math.sqrt(8)*Math.cos(t)+2*Math.sqrt(2)*Math.sin(t));return [Math.round(best*1e6)/1e6]})(),
+ 'b-c50':(()=>{let best=Infinity,arg=0;for(let t=1e-3;t<Math.PI/2;t+=1e-5){const x=4*Math.cos(t),y=3*Math.sin(t),A=16/x,B=9/y,ar=A*B/2;if(ar<best){best=ar;arg=x}}near(Math.round(best*1e6)/1e6,12);return [12,Math.abs(arg-2*Math.SQRT2)<1e-3?2*Math.SQRT2:arg]})(),
+ 'b-c51':(()=>{const s=30-10,d=8,PFp=(s+d)/2,PF=(s-d)/2;return [PF,PFp,PFp*PFp-PF*PF]})(),
+ 'b-c52':(()=>{const P=[5,7.5],PF=Math.hypot(P[0]-5,P[1]),PFp=Math.hypot(P[0]+5,P[1]),a=(PF+PFp)/2,ah=(PFp-PF)/2;return [a,ah,a-ah]})(),
+ 'b-s56':(()=>{const u=[Math.cos(Math.PI/4),Math.sin(Math.PI/4),0],v=[Math.cos(Math.PI/3),0,Math.sin(Math.PI/3)];return [dot(u,v)]})(),
+ 'b-s57':(()=>{const c=4/6;return [c,9*Math.PI*c]})(),
+ 'b-s58':(()=>{const a=3,b=1,A=[a,b,2*a-b],H=[3,1,0],O=[0,0,0];return [A[2],.5*norm(sub(H,O))*norm(sub(A,H))]})(),
+ 'b-s59':(()=>{const r=2,h=3,phi=Math.PI/6;// 원기둥 표면의 점을 많이 뽑아 정사영의 볼록 껍질 넓이를 계산
+   const ax=[Math.cos(phi),0,Math.sin(phi)],e1=[0,1,0],e2=[-Math.sin(phi),0,Math.cos(phi)],pts=[];for(let i=0;i<720;i++){const t=i/720*2*Math.PI;for(const s of [0,h]){const P=add(add(scale(ax,s),scale(e1,r*Math.cos(t))),scale(e2,r*Math.sin(t)));pts.push([P[0],P[1]])}}
+   pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const p of pts){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(const p of [...pts].reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}const hull=lo.slice(0,-1).concat(up.slice(0,-1));let A=0;for(let i=0;i<hull.length;i++){const [x1,y1]=hull[i],[x2,y2]=hull[(i+1)%hull.length];A+=x1*y2-x2*y1}A=Math.abs(A)/2;assert.ok(Math.abs(A-(6*Math.sqrt(3)+2*Math.PI))<1e-3,A);return [6*Math.sqrt(3)+2*Math.PI]})(),
+ 'b-s60':(()=>{const A=[0,-2*Math.sqrt(3),0],B=[-2,0,0],C=[2,0,0],D=[0,0,2*Math.sqrt(3)];near(norm(sub(D,B)),4);near(norm(sub(D,C)),4);const u=sub(B,A),w=sub(D,A),t=dot(w,u)/dot(u,u),F=add(A,scale(u,t));return [norm(w),norm(sub(D,F))]})(),
+ 'b-s61':(()=>{const C=[1,2,4],r=5;return [Math.sqrt(r*r-C[2]**2),C[2]+r,Math.PI*(r*r-C[2]**2)*(C[2]+r)/3]})(),
+ 'b-s62':(()=>{const pts=[[0,0,0],[4,0,0],[0,2,0],[0,0,6]],c=[2,1,3];for(const p of pts)near(dot(sub(p,c),sub(p,c)),14);return [c[0],14,Math.PI*(14-c[0]**2)]})(),
+ 'b-s63':(()=>{let best=Infinity,bt=0;for(let t=0;t<=12.5;t+=1e-3){const d=norm(sub([30-4*t,0,0],[0,8,25-2*t]));if(d<best){best=d;bt=t}}near(Math.round(bt*1e3)/1e3,8.5);near(Math.round(best*1e6)/1e6,12);return [8.5,12]})(),
+ 'b-v63':(()=>{const O=[0,0,1],E=[0,0,-1],A=[1,0,0],B=[0,1,0],C=[-1,0,0],D=[0,-1,0],a=sub(A,O),b=sub(B,O),c=sub(C,O),OE=sub(E,O),DE=sub(E,D);const M=[a,b,c],solve=v=>{const det=(m)=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);const T=[[a[0],b[0],c[0]],[a[1],b[1],c[1]],[a[2],b[2],c[2]]],dd=det(T);return [0,1,2].map(k=>det(T.map((row,i)=>row.map((x,j)=>j===k?v[i]:x)))/dd)};const x=solve(OE),y=solve(DE);return [...x,y[1]]})(),
+ 'b-v64':(()=>{const A=[0,0],B=[12,0],C=[0,5],area=(p,q,r)=>Math.abs((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]))/2,P=add(scale(B,1/3),scale(C,1/2));near(area(A,B,C),30);return [area(A,B,P),area(A,C,P)]})(),
+ 'b-v65':(()=>{const A=[0,0],B=[3,0],D=[0,4],Cc=add(scale(B,2/3),scale(D,1/2)),d1=sub(Cc,A),d2=sub(D,B),det=d1[0]*(-d2[1])-d1[1]*(-d2[0]),k=((B[0]-A[0])*(-d2[1])-(B[1]-A[1])*(-d2[0]))/det;return [k]})(),
+ 'b-v66':(()=>{const A=[-6.5,0],B=[6.5,0],th=Math.acos(1-25/(2*6.5*6.5)),C=[-6.5+5*Math.cos(Math.asin(12/13)),5*Math.sin(Math.asin(12/13))];near(norm(sub(C,A)),5);near(dot(sub(A,C),sub(B,C)),0);const AB=sub(B,A);return [dot(sub(C,A),AB),dot(sub(C,A),AB)+dot(sub(C,B),AB)]})(),
+ 'b-v67':(()=>{const ab=(4-4-4)/4,c=ab/(1*2);return [c,Math.acos(c)]})(),
+ 'b-v68':(()=>{const P=[2,-1,6],u=[1,2,-3],t=-P[2]/u[2],Q=add(P,scale(u,t));return [Q[0],Q[1]]})(),
+ 'b-v69':(()=>{const P=[1,0,2],u=[2,1,-2],A=dot(u,u),B=2*dot(P,u),C=dot(P,P)-9,D=Math.sqrt(B*B-4*A*C);return [norm(u)*D/A]})(),
+ 'b-v70':(()=>{const C=[1,-2,3],P=[3,-1,1];near(dot(sub(P,C),sub(P,C)),9);const n=sub(P,C),k=n[2]/-2,nn=scale(n,1/k);return [nn[0],nn[1],-dot(nn,P)]})(),
+ 'b-v71':(()=>{const n1=[1,-1,0],n2=[0,0,1],u=[n1[1]*n2[2]-n1[2]*n2[1],n1[2]*n2[0]-n1[0]*n2[2],n1[0]*n2[1]-n1[1]*n2[0]],n=[1,0,1],sn=Math.abs(dot(u,n))/(norm(u)*norm(n)),th=Math.asin(sn);return [th,6/Math.cos(th)]})(),
+ 'b-v72':(()=>{const n=[1,1,1],d=3/norm(n),r=Math.sqrt(9-d*d),c=Math.abs(n[2])/norm(n);// 원 위의 점을 정사영해 장축·단축을 직접 잰다
+   const C=scale(n,3/dot(n,n)),e1=scale([1,-1,0],1/Math.SQRT2),e2=(()=>{const v=[1,1,-2];return scale(v,1/norm(v))})();let mx=0,mn=Infinity;for(let t=0;t<Math.PI;t+=1e-4){const P=add(C,add(scale(e1,r*Math.cos(t)),scale(e2,r*Math.sin(t)))),Q=add(C,add(scale(e1,-r*Math.cos(t)),scale(e2,-r*Math.sin(t)))),L=Math.hypot(P[0]-Q[0],P[1]-Q[1]);mx=Math.max(mx,L);mn=Math.min(mn,L)}const a=mx/2,b=mn/2;near(Math.round(b*1e6)/1e6,Math.round(r*c*1e6)/1e6);return [r,2*Math.sqrt(a*a-b*b)]})(),
+ 'b-v73':(()=>{let lo=Infinity,hi=-Infinity;for(let x=-1e4;x<=1e4;x+=1){const t=Math.atan2(2,x);lo=Math.min(lo,t);hi=Math.max(hi,t)}assert.ok(hi-lo<Math.PI&&hi-lo>Math.PI-1e-3);return [Math.PI]})(),
+ 'b-v74':[5*8*Math.sin(Math.PI/6)],
+ 'b-v75':(()=>{const B=[0,0],C=[4,0],A=[2,2*Math.sqrt(3)],D=[0,-4];near(norm(sub(A,B)),4);near(norm(sub(A,C)),4);return [dot(sub(C,A),sub(D,A))]})(),
  };
- assert.equal(bankQuestions.length,157);assert.equal(new Set(bankQuestions.map(q=>q.id)).size,157);
- for(const q of bankQuestions){assert.ok(computed[q.id]);assert.equal(q.expected.length,computed[q.id].length);q.expected.forEach((v,i)=>near(v,computed[q.id][i]));assert.equal(q.hints.length,2);for(const key of ['prompt','answer','solution','misconception','topic'])assert.ok(q[key]);assert.ok(['original-v1','original-v2','original-v3','original-v4','original-v5'].includes(q.provenance))}
- const per={conics:[13,18,9],space:[16,27,12],vectors:[19,27,16]};for(const unit of ['conics','space','vectors']){const qs=bankQuestions.filter(q=>q.unit===unit);assert.equal(qs.length,per[unit].reduce((a,b)=>a+b));assert.deepEqual(['기본','적용','도전'].map(stage=>qs.filter(q=>q.stage===stage).length),per[unit])}
+ assert.equal(bankQuestions.length,190);assert.equal(new Set(bankQuestions.map(q=>q.id)).size,190);
+ for(const q of bankQuestions){assert.ok(computed[q.id]);assert.equal(q.expected.length,computed[q.id].length);q.expected.forEach((v,i)=>near(v,computed[q.id][i]));assert.equal(q.hints.length,2);for(const key of ['prompt','answer','solution','misconception','topic'])assert.ok(q[key]);assert.ok(['original-v1','original-v2','original-v3','original-v4','original-v5','original-v6'].includes(q.provenance))}
+ const per={conics:[16,26,10],space:[18,31,14],vectors:[21,36,18]};for(const unit of ['conics','space','vectors']){const qs=bankQuestions.filter(q=>q.unit===unit);assert.equal(qs.length,per[unit].reduce((a,b)=>a+b));assert.deepEqual(['기본','적용','도전'].map(stage=>qs.filter(q=>q.stage===stage).length),per[unit])}
  // Independent geometric substitution checks beyond answer metadata.
  near(3**2/18+2**2/8,1);near(2*3+3*2,12);
  for(const x of [-2,0,1,5])near(x*x/8-(x/2-1)**2-1,-((x-4)**2)/8);

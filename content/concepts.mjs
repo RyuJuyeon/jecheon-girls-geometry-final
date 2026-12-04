@@ -50,7 +50,7 @@ export const conceptUnits=[
     '세 점 A, B, C가 한 직선 위에 있을 조건: AC = tAB인 실수 t가 있다. 위치벡터로는 OC = (1 − t)OA + tOB, 즉 계수의 합이 1입니다.'],
    formulas:[String.raw`$m:n$ 내분점의 위치벡터: $\dfrac{m\mathbf b+n\mathbf a}{m+n}$`,String.raw`삼각형의 무게중심: $\dfrac{\mathbf a+\mathbf b+\mathbf c}{3}$`],
    pitfalls:['위치벡터를 더하기 전에 시점을 모두 같은 점으로 맞추세요.'],
-   topics:['벡터 연산','벡터의 평행'],labs:['bezier','boat']},
+   topics:['벡터 연산','벡터의 평행'],labs:['bezier','boat','relative']},
   {id:'components',title:'벡터의 성분과 크기',points:[
     '공간벡터 a = (a₁, a₂, a₃)는 세 좌표축 방향의 성분으로 나타냅니다. 두 점 A, B에 대하여 AB = (B의 좌표) − (A의 좌표)입니다.',
     '같은 방향이고 크기가 k인 벡터는 단위벡터에 k를 곱해 만듭니다.'],

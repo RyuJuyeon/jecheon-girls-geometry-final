@@ -8,7 +8,7 @@ import {platformHeader,saveGuide} from './platform.mjs';
 const header=()=>platformHeader().replace(/href="#([^"]+)"/g,(_,id)=>`href="${id==='bank'?'bank.html':id==='mistakes'?'mistakes.html':'index.html#'+id}"`);
 const unitOf=id=>units.find(u=>u.questionIds.includes(id))?.id||'space';
 const titleOf=id=>units.find(u=>u.id===id)?.title||'';
-// 오답노트가 보여 줄 모든 문항: 문제은행 157, 기존 복습 20, 실험 확인 문제 10
+// 오답노트가 보여 줄 모든 문항: 문제은행 190, 기존 복습 20, 실험 확인 문제 11
 export function mistakeItems(){
  const items=[];
  for(const q of bankQuestions)items.push({id:q.id,source:'bank',unit:q.unit,stage:q.stage,title:q.title,href:`practice-${q.id}.html`,opts:q.checks.map(f=>f.type==='choice'?f.options:null),prompt:rich(q.prompt),answer:rich(q.answer),solution:rich(q.solution),misconception:rich(q.misconception)});
