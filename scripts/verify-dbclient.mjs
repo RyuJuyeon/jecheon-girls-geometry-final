@@ -1,7 +1,13 @@
 // 데이터베이스 연동 화면 검증. 실제 Supabase 대신 같은 모양의 가짜 클라이언트(가상 학생·교사 데이터)를 쓴다.
 // 1) 설정이 없을 때: 네트워크 요청 없이 기존 기능 그대로  2) 연결: 학습 코드 → 채점 기록 저장 → 틀린 이유 → 실전 연습
 // 3) 연결 실패: 채점·오답노트는 그대로, 기록은 기기에 남았다가 다시 보냄  4) 교사 화면: 승인·학급·코드 발급·보고서
-import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';import zlib from 'node:zlib';
+// 가상 명렬표(.xlsx): 실제 학생이 아닌 가상 이름. 최소 zip(+deflate)을 직접 만든다.
+export function fakeXlsx(rows){const enc=s=>Buffer.from(s,'utf8');const ss=[...new Set(rows.flat().map(String))];const col=i=>String.fromCharCode(65+i);
+ const files={'[Content_Types].xml':'<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>','xl/workbook.xml':'<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="명렬표" sheetId="1" r:id="rId1"/></sheets></workbook>','xl/_rels/workbook.xml.rels':'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="worksheet" Target="worksheets/sheet1.xml"/></Relationships>','xl/sharedStrings.xml':'<?xml version="1.0"?><sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+ss.map(t=>`<si><t>${t}</t></si>`).join('')+'</sst>','xl/worksheets/sheet1.xml':'<?xml version="1.0"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+rows.map((r,i)=>`<row r="${i+1}">`+r.map((v,j)=>typeof v==='number'?`<c r="${col(j)}${i+1}"><v>${v}</v></c>`:`<c r="${col(j)}${i+1}" t="s"><v>${ss.indexOf(String(v))}</v></c>`).join('')+'</row>').join('')+'</sheetData></worksheet>'};
+ const locals=[],central=[];let off=0;for(const [name,text] of Object.entries(files)){const n=enc(name),raw=enc(text),data=zlib.deflateRawSync(raw);const crc=zlib.crc32?zlib.crc32(raw):0;const h=Buffer.alloc(30);h.writeUInt32LE(0x04034b50,0);h.writeUInt16LE(20,4);h.writeUInt16LE(8,8);h.writeUInt32LE(crc,14);h.writeUInt32LE(data.length,18);h.writeUInt32LE(raw.length,22);h.writeUInt16LE(n.length,26);locals.push(h,n,data);
+  const c=Buffer.alloc(46);c.writeUInt32LE(0x02014b50,0);c.writeUInt16LE(20,4);c.writeUInt16LE(20,6);c.writeUInt16LE(8,10);c.writeUInt32LE(crc,16);c.writeUInt32LE(data.length,20);c.writeUInt32LE(raw.length,24);c.writeUInt16LE(n.length,28);c.writeUInt32LE(off,42);central.push(c,n);off+=30+n.length+data.length}
+ const cd=Buffer.concat(central),e=Buffer.alloc(22);e.writeUInt32LE(0x06054b50,0);e.writeUInt16LE(Object.keys(files).length,8);e.writeUInt16LE(Object.keys(files).length,10);e.writeUInt32LE(cd.length,12);e.writeUInt32LE(off,16);return Buffer.concat([...locals,cd,e])}
 const base='http://127.0.0.1:4175/dist/';
 export const FAKE=String.raw`(function(){
  const K='fake-supabase';
@@ -121,6 +127,17 @@ export async function verifyDbClient(b){
  assert.equal(await tab.locator('.tdb-report [data-del]').count(),3);tab.once('dialog',d=>{assert.match(d.message(),/S03/);d.accept()});await tab.locator('.tdb-report [data-del="S03"]').click();
  await tab.waitForFunction(()=>document.querySelectorAll('.tdb-report [data-del]').length===2);assert.equal(await tab.locator('.tdb-codetable tbody tr').count(),2,'발급 목록에서도 빠짐');assert.deepEqual((await F()).deleted,['S03']);
  tab.once('dialog',d=>{assert.match(d.message(),/저장된 풀이 3개/);d.dismiss()});await tab.locator('.tdb-report [data-del="S01"]').click();assert.equal(await tab.locator('.tdb-report [data-del]').count(),2,'취소하면 그대로');
+ // 명렬표(가상 학생) 연결: 엑셀을 열면 학번 순서대로 S01부터 짝짓고, 이름은 서버로 보내지 않는다
+ const xlsx=fakeXlsx([['2학년 5반 명렬표'],['학년','반','번호','성명'],[2,5,2,'가상학생나'],[2,5,1,'가상학생가'],[2,5,3,'가상학생다']]);
+ await tab.locator('.tdb-roster-file').setInputFiles({name:'명렬표.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:xlsx});
+ await tab.waitForFunction(()=>window.teacherDB?.roster===2);const rows=await tab.locator('.tdb-report table').last().locator('tbody tr').allTextContents();
+ assert.match(rows[0],/S01.*20501.*가상학생가/);assert.match(rows[1],/S02.*20502.*가상학생나/);assert.match(await tab.locator('.tdb-roster-msg').textContent(),/코드가 1개 부족/);
+ assert.match(await tab.locator('.tdb-codetable').textContent(),/20501.*가상학생가/s,'발급한 코드 표에도 학번·이름');
+ assert.ok(!JSON.stringify(await F()).includes('가상학생'),'명렬표 이름은 데이터베이스로 보내지 않음');
+ // CSV(EUC-KR이 아닌 UTF-8)도 읽고, 이름 열이 없으면 안내
+ assert.deepEqual(await tab.evaluate(()=>window.GeometryRoster._pick(window.GeometryRoster._csv('학번,이름\n20502,가상2\n20501,가상1\n'))),[{sid:'20501',name:'가상1'},{sid:'20502',name:'가상2'}]);
+ assert.match(await tab.evaluate(()=>{try{window.GeometryRoster._pick([['a','b'],['1','2']]);return ''}catch(e){return e.message}}),/이름/);
+ tab.once('dialog',d=>d.accept());await tab.locator('[data-act=roster-forget]').click();await tab.waitForFunction(()=>window.teacherDB?.roster===0);assert.equal(await tab.evaluate(()=>localStorage.getItem('geometry-roster-v1')),'{}');
  for(const w of [390,320]){await tab.setViewportSize({width:w,height:800});assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'teacher-db '+w)}
  await tab.setViewportSize({width:1280,height:900});tab.once('dialog',d=>{assert.match(d.message(),/되돌릴 수 없어요/);d.accept()});await tab.locator('[data-act=delclass]').click();
  await tab.waitForFunction(()=>window.teacherDB?.classes===0);assert.match(await tab.locator('#tdb-app').textContent(),/아직 만든 학급이 없어요/);

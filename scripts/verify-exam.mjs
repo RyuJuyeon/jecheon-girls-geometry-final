@@ -146,3 +146,20 @@ async function verifyTimedUI(b){
  for(const w of [390,320]){await tab.setViewportSize({width:w,height:800});assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'timed '+w)}
  assert.deepEqual(errors,[]);await ctx.close();
 }
+// 출력: 동형 문제 학습지(단원·문항 수·답지·같은 번호 재현·내 오답 유형·인쇄 화면)
+export async function verifyWorksheetUI(b){
+ const ctx=await b.newContext({viewport:{width:1280,height:900}});const tab=await ctx.newPage();const errors=[];tab.on('pageerror',e=>errors.push(e.message));
+ await tab.goto(base+'index.html#downloads');assert.equal(await tab.locator('#downloads a[href="worksheet.html"]').count(),1);assert.equal(await tab.locator('#downloads a[href="mistakes.html#m-print"]').count(),1);assert.equal(await tab.locator('#downloads a[href$=".pdf"]').count(),0,'차시 PDF 목록은 뺐다');
+ await tab.goto(base+'worksheet.html');assert.equal(await tab.locator('input[value=mistakes]').isDisabled(),true,'오답이 없으면 내 오답 유형 선택 불가');
+ await tab.locator('input[name=unit][value=space]').uncheck();await tab.locator('input[name=unit][value=vectors]').uncheck();await tab.locator('select[name=n]').selectOption('6');await tab.getByRole('button',{name:'학습지 만들기'}).click();
+ await tab.waitForFunction(()=>window.renderedWorksheet);const w=await tab.evaluate(()=>window.renderedWorksheet);assert.equal(w.n,6);assert.equal(await tab.locator('.ws-q').count(),6);assert.equal(await tab.locator('.ws-answers li').count(),6);assert.equal(await tab.locator('.ws-sheet .katex-error').count(),0);
+ const {TYPES}=await import('../public/drill/generators.js');const conic=new Set(TYPES.filter(t=>t.unit==='conics').map(t=>t.id));assert.ok(w.types.every(t=>conic.has(t)),'고른 단원 유형만');assert.equal(await tab.locator('#ws-print').isDisabled(),false);
+ const text=await tab.locator('.ws-list').textContent();await tab.goto(base+`worksheet.html?seed=${w.seed}&n=6&u=conics`);await tab.waitForFunction(()=>window.renderedWorksheet);assert.equal(await tab.locator('.ws-list').textContent(),text,'같은 학습지 번호는 같은 문제');
+ await tab.emulateMedia({media:'print'});assert.equal(await tab.locator('.ws-setup').first().isVisible(),false);assert.equal(await tab.locator('.platform-header').isVisible(),false);assert.equal(await tab.locator('.ws-answers').evaluate(e=>getComputedStyle(e).breakBefore),'page');await tab.emulateMedia({media:'screen'});
+ // 오답노트에 남은 유형으로 만들기
+ await tab.evaluate(()=>localStorage.setItem('geometry-mistakes-v1',JSON.stringify({'b-c03':{id:'b-c03',status:'open',reason:'calc',lastWrong:'2026-12-01',wrongCount:1}})));await tab.goto(base+'worksheet.html');
+ assert.match(await tab.locator('#ws-mistake-note').textContent(),/남은 유형 1개/);await tab.locator('input[value=mistakes]').check();assert.equal(await tab.locator('.ws-units').isVisible(),false);await tab.locator('select[name=n]').selectOption('4');await tab.getByRole('button',{name:'학습지 만들기'}).click();
+ await tab.waitForFunction(()=>window.renderedWorksheet);assert.deepEqual([...new Set(await tab.evaluate(()=>window.renderedWorksheet.types))],['hyperbola-asym']);
+ for(const width of [390,320]){await tab.setViewportSize({width,height:800});assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'worksheet '+width)}
+ assert.deepEqual(errors,[]);await ctx.close();
+}

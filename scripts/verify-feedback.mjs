@@ -12,7 +12,7 @@ export function verifyFeedback(){
  assert.equal(counts.reviewCore+counts.reviewChallenge,counts.review);assert.equal(lessons.reduce((s,l)=>s+lessonCounts(l.id).core,0),counts.reviewCore);
  for(const f of downloadList())assert.ok(fs.existsSync('output/pdf/'+f.file),f.file);
  const html=fs.readFileSync('dist/index.html','utf8');
- for(const [n,label] of [[counts.bank,'문제은행'],[counts.labs,'3D·2D 실험'],[counts.review,'집중 복습'],[counts.drillTypes,'변형 유형'],[counts.pdfs,'PDF']])assert.ok(html.includes(`<li><b>${n}</b>${label}</li>`),label);
+ for(const [n,label] of [[counts.bank,'문제은행'],[counts.labs,'3D·2D 실험'],[counts.review,'집중 복습'],[counts.drillTypes,'변형 유형']])assert.ok(html.includes(`<li><b>${n}</b>${label}</li>`),label);
  // 예전 2차시 수업 블록은 메인에서 빼고 문제은행의 집중 복습 아카이브로 옮겼다(2026-12-05)
  assert.ok(!html.includes('id="lesson-')&&!html.includes('id="review-path"')&&!html.includes('이 차시 필수'),'메인에 차시 블록 없음');
  {const bank=fs.readFileSync('dist/bank.html','utf8');assert.ok(bank.includes(`집중 복습 아카이브 · ${counts.review}문항`));for(const q of questions)assert.ok(bank.includes(`href="review-${q.id}.html"`)&&fs.existsSync(`dist/review-${q.id}.html`),q.id)}
