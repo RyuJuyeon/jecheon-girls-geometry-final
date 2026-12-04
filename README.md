@@ -37,6 +37,7 @@ npm run serve
 - `public/mistakes.js`, `public/mistakes-page.js`, `scripts/mistakes.mjs`: 오답노트(자동 수집·이유·졸업·인쇄). 자세한 내용은 docs/MISTAKES.md.
 - `content/labs.mjs`, `public/labs/`: 기하 실험실 16개(이차곡선·공간·벡터, Three.js·SVG). `public/originals/`: 류주연 선생님이 만든 원본 실험 HTML. 자세한 내용은 docs/LABS.md.
 - `content/concepts.mjs`: 기하 전 범위 핵심 개념 정리(이차곡선 7 · 공간도형과 공간좌표 5 · 벡터 7 주제). 메인에서 펼쳐 보고 concept-*.html로 모아 봅니다.
+- `content/exam.mjs`: '나의 시험 준비'의 기본 시험 범위(시험 이름·단원·주제). 매 학기 이 파일만 고치면 됩니다.
 - `content/bank.mjs`: 문제은행 190문항과 자동 채점 칸. `public/answer.js`: 채점용 수식 해석기.
 - `content/course.mjs`: 개념, 20문항, 단계별 힌트, 정답, 풀이, 오개념, 채점 기준, 검산값. 웹과 PDF의 공통 원본입니다.
 - `content/standards.json`: MCP에서 조회한 성취기준 원문·출처 위치의 스냅샷입니다.

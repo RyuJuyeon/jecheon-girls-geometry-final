@@ -30,6 +30,7 @@ export function verifyFeedback(){
  // 3) 결과 요약 코드: 왕복·변조 감지·개인정보 없음
  const s={week:isoWeek(new Date(2026,10,27)),units:{space:{attempted:12,total:24,pct:41},vectors:{attempted:9,total:24,pct:30}},stage:2,open:{projection:2,'vec-angle':1},reasons:[1,0,2,0],graduated:3,drillDone:['projection']};
  assert.equal(s.week,'2026-W48');const code=encode(s);assert.match(code,/^GEO1-[A-Za-z0-9_-]+-[0-9a-f]{4}$/);assert.deepEqual(JSON.parse(JSON.stringify(decode(code))),s);
+ {const s2={...s,name:'1학기 중간고사',units:{...s.units,conics:{attempted:5,total:20,pct:55}}};assert.deepEqual(JSON.parse(JSON.stringify(decode(encode(s2)))),s2)}
  assert.equal(decode(code.replace(/-[0-9a-f]{4}$/,'-0000')),null);assert.equal(decode(code.slice(0,-6)+'A'+code.slice(-5)),null);assert.equal(decode('GEO1-hello-1234'),null);
  assert.deepEqual(extract(`이름 홍길동 ${code}\n${code}, 기타`),[code,code]);
  const raw=Buffer.from(code.split('-').slice(1,-1).join('-').replace(/-/g,'+').replace(/_/g,'/'),'base64').toString();assert.ok(!/name|이름|input|학번/.test(raw));
