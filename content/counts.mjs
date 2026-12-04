@@ -17,6 +17,6 @@ export const counts={
  labs:labs.length,
  labsByUnit:Object.fromEntries(['conics','space','vectors'].map(u=>[u,labs.filter(l=>l.unit===u).length])),
  drillTypes:TYPES.length,
- drillByUnit:Object.fromEntries(['space','vectors'].map(u=>[u,TYPES.filter(t=>t.unit===u).length])),
+ drillByUnit:Object.fromEntries(['conics','space','vectors'].map(u=>[u,TYPES.filter(t=>t.unit===u).length])),
  get pdfs(){return downloadList().length}
 };

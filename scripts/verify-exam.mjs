@@ -11,6 +11,15 @@ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),sub=(a,b)=>a.map((x,i)=>x-b[i]),a
 const rad=d=>d*Math.PI/180;
 // 유형별 독립 계산: 생성기 내부 정답 문자열과 별도로 params(또는 문제 문장)에서 다시 계산한다.
 const expect={
+ 'parabola-focus':p=>{const F=p.vert?[p.m,p.n+p.p]:[p.m+p.p,p.n],D=p.vert?p.n-p.p:p.m-p.p;for(const t of [-3,-1,.5,2]){const Q=p.vert?[p.m+t,p.n+t*t/(4*p.p)]:[p.m+t*t/(4*p.p),p.n+t];assert.ok(Math.abs(Math.hypot(Q[0]-F[0],Q[1]-F[1])-Math.abs((p.vert?Q[1]:Q[0])-D))<1e-9)}return [...F,D]},
+ 'parabola-dist':p=>{assert.equal(p.y1*p.y1,4*p.p*p.x1);return [p.p,Math.hypot(p.x1-p.p,p.y1)]},
+ 'ellipse-foci':p=>{assert.equal(p.a*p.a-p.b*p.b,p.c*p.c);return [2*p.a,2*Math.sqrt(p.a*p.a-p.b*p.b),p.tall?1:0]},
+ 'ellipse-def':p=>{assert.ok(p.d1>=p.a-p.c&&p.d1<=p.a+p.c);return [p.a*p.a,p.a*p.a-p.c*p.c,2*p.a-p.d1]},
+ 'hyperbola-asym':p=>[p.b/p.a,2*Math.sqrt(p.a*p.a+p.b*p.b),p.s>0?0:1],
+ 'tangent-slope':p=>{if(p.kind==='parabola'){const n=p.p/p.m;assert.ok(Math.abs((2*p.m*n-4*p.p)**2-4*p.m*p.m*n*n)<1e-9);return [n]}const sg=p.kind==='ellipse'?1:-1,a2=p.a*p.a,b2=p.b*p.b;
+  // 대입한 이차방정식 (b²±a²m²)x² ± 2a²mn x ± a²(n² ∓ b²) = 0 의 판별식이 n²에 대해 일차식이므로 두 점에서 값을 구해 0이 되는 n²을 찾는다
+  const D=N=>{const A=b2+sg*a2*p.m*p.m,B=2*sg*a2*p.m,C=sg*a2*(N-sg*b2);return B*B*N-4*A*C};const d0=D(0),d1=D(1);return [-d0/(d1-d0)]},
+ 'tangent-point':p=>{if(p.kind==='parabola'){const m=2*p.p/p.y1;return [m,p.y1-m*p.x1]}assert.ok(Math.abs(p.x1*p.x1/p.A+p.y1*p.y1/p.B-1)<1e-12);const m=-(p.x1/p.A)/(p.y1/p.B);return [m,p.y1-m*p.x1]},
  dist:p=>[norm(sub(p.B,p.A))],
  sym:p=>{const f={'xy평면':[1,1,-1],'yz평면':[-1,1,1],'zx평면':[1,-1,1],'x축':[1,-1,-1],'y축':[-1,1,-1],'z축':[-1,-1,1],'원점':[-1,-1,-1]}[p.target];return p.P.map((x,i)=>x*f[i])},
  divide:p=>scale(add(scale(p.A,p.n),scale(p.B,p.m)),1/(p.m+p.n)),
@@ -35,7 +44,7 @@ const expect={
 };
 const tex=s=>{for(const m of String(s).matchAll(/\$([^$]+)\$/g))katex.renderToString(m[1],{throwOnError:true})};
 export function verifyExam(){
- assert.equal(TYPES.length,21);assert.deepEqual(Object.keys(expect).sort(),TYPES.map(t=>t.id).sort());
+ assert.equal(TYPES.length,28);assert.deepEqual(Object.keys(expect).sort(),TYPES.map(t=>t.id).sort());
  let count=0;
  for(const t of TYPES){const seen=new Set();
   for(let seed=1;seed<=400;seed++){const g=generate(t.id,seed);count++;
@@ -48,9 +57,9 @@ export function verifyExam(){
   assert.equal(JSON.stringify(generate(t.id,77)),JSON.stringify(generate(t.id,77)));
  }
  // 문제은행 유형·복습·실험 → 변형 유형 연결
- for(const q of bankQuestions.filter(q=>q.unit!=='conics')){const ts=TOPIC_TYPES[q.unit+'|'+q.topic];assert.ok(ts&&ts.length,`${q.id} ${q.topic} 연결 없음`);ts.forEach(id=>assert.ok(byId[id]))}
+ for(const q of bankQuestions){const ts=TOPIC_TYPES[q.unit+'|'+q.topic];assert.ok(ts&&ts.length,`${q.id} ${q.topic} 연결 없음`);ts.forEach(id=>assert.ok(byId[id]))}
  for(const q of questions)assert.ok(ITEM_TYPES[q.id]?.every(id=>byId[id]),q.id);
- for(const l of labs.filter(l=>l.unit!=='conics'))assert.ok(ITEM_TYPES['lab-'+l.id]?.every(id=>byId[id]),l.id);
+ for(const l of labs)assert.ok(ITEM_TYPES['lab-'+l.id]?.every(id=>byId[id]),l.id);
  // 준비도·예상 점수
  const items=[...bankQuestions.filter(q=>q.unit!=='conics').map(q=>({id:q.id,unit:q.unit,stage:q.stage})),...labs.filter(l=>l.unit!=='conics').map(l=>({id:'lab-'+l.id,unit:l.unit,stage:'실험'}))];
  assert.equal(items.length,150);

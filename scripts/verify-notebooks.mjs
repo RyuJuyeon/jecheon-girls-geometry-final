@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 export async function checkNotebooks(tab,b){
   await tab.setViewportSize({width:1440,height:1000});
-  assert.equal(await tab.locator('.workspace').count(),20);
-  assert.equal(await tab.locator('[role="tab"]').count(),80);
+  assert.equal(await tab.locator('.workspace').count(),30);
+  assert.equal(await tab.locator('[role="tab"]').count(),120);
   await tab.locator('#tab-1-01-write').click();
   const q=tab.locator('#q-1-01'),canvas=q.locator('canvas'),status=q.locator('.ink-status');
   await q.locator('textarea').fill('거리의 제곱 = 3² + 4²');

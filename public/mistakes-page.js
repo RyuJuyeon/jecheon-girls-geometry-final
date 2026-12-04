@@ -3,7 +3,7 @@
  const M=window.GeometryMistakes;if(!M)return;
  const items=JSON.parse(document.querySelector('#m-items').textContent),byId=Object.fromEntries(items.map(i=>[i.id,i]));
  const list=document.querySelector('#m-list'),form=document.querySelector('.m-filters');
- const sources={bank:'문제은행',review:'기말고사 집중 복습',lab:'실험실'};
+ const sources={bank:'문제은행',review:'집중 복습',lab:'실험실'};
  const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  const dateText=d=>d?d.slice(5).replace('-','월 ')+'일':'–';
  const params=new URLSearchParams(location.search);for(const n of ['status','unit'])if(params.has(n))form.elements[n].value=params.get(n);
