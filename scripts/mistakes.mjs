@@ -12,7 +12,7 @@ const titleOf=id=>units.find(u=>u.id===id)?.title||'';
 export function mistakeItems(){
  const items=[];
  for(const q of bankQuestions)items.push({id:q.id,source:'bank',unit:q.unit,stage:q.stage,title:q.title,href:`practice-${q.id}.html`,opts:q.checks.map(f=>f.type==='choice'?f.options:null),prompt:rich(q.prompt),answer:rich(q.answer),solution:rich(q.solution),misconception:rich(q.misconception)});
- for(const q of questions)items.push({id:q.id,source:'review',unit:unitOf(q.id),stage:q.stage,title:q.title,href:`index.html#q-${q.id}`,opts:[],prompt:rich(q.prompt),answer:rich(q.answer),solution:rich(q.solution),misconception:rich(q.misconception)});
+ for(const q of questions)items.push({id:q.id,source:'review',unit:unitOf(q.id),stage:q.stage,title:q.title,href:`review-${q.id}.html`,opts:[],prompt:rich(q.prompt),answer:rich(q.answer),solution:rich(q.solution),misconception:rich(q.misconception)});
  for(const l of labs)items.push({id:'lab-'+l.id,source:'lab',unit:l.unit,stage:'실험',title:l.title+' (실험 확인 문제)',href:`lab-${l.id}.html`,opts:l.checks.map(f=>f.type==='choice'?f.options:null),prompt:`<ol>${l.checks.map(f=>`<li>${rich(f.label)}</li>`).join('')}</ol>`,answer:`<ol>${l.checks.map(f=>`<li>${f.type==='choice'?esc(f.options[f.answer]):esc(f.answer)}</li>`).join('')}</ol>`,solution:rich(l.facts),misconception:''});
  return items;
 }

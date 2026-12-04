@@ -56,7 +56,7 @@ export async function verifyMistakesUI(b){
  await tab.goto(base+'mistakes.html');assert.equal(await tab.locator('.m-card.needs-reason').count(),1);assert.match(await tab.locator('.m-card').first().textContent(),/실험실/);
  await tab.locator('.m-card').first().locator('input[value=calc]').check();await tab.locator('.m-card').first().locator('.m-msg').filter({hasText:'저장했어요'}).waitFor();assert.equal(await tab.locator('.m-card.needs-reason').count(),0);
  // 5) 기존 복습 문항 수동 추가와 스스로 확인
- await tab.goto(base+'index.html');const add=tab.locator('[data-mistake-id="1-01"]');await add.locator('button').first().click();assert.equal(await add.locator('button').first().isDisabled(),true);await add.locator('input[value=method]').check();await add.locator('button.small-button').last().click();
+ await tab.goto(base+'review-1-01.html');const add=tab.locator('[data-mistake-id="1-01"]');await add.locator('button').first().click();assert.equal(await add.locator('button').first().isDisabled(),true);await add.locator('input[value=method]').check();await add.locator('button.small-button').last().click();
  await tab.goto(base+'mistakes.html');const rc=tab.locator('.m-card',{hasText:'집중 복습'});assert.equal(await rc.count(),1);await rc.locator('[data-act=self]').click();assert.match(await rc.locator('.m-msg').textContent(),/내일 이후/);
  // 6) 단원 필터, URL 유지, 빼기(두 번 눌러야 함)
  await tab.locator('[name=unit]').selectOption('vectors');assert.equal(await tab.locator('.m-card').count(),1);await tab.reload();assert.equal(await tab.locator('.m-card').count(),1);await tab.locator('[name=unit]').selectOption('');

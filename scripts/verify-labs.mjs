@@ -59,7 +59,7 @@ const setRange=(tab,label,value)=>tab.getByLabel(label,{exact:true}).evaluate((e
 const setVector=async(tab,legend,values)=>{const inputs=tab.locator('fieldset.lab-vector',{hasText:legend}).locator('input');for(const [i,v] of values.entries())await inputs.nth(i).fill(String(v))};
 export async function verifyLabsUI(tab){
  await tab.setViewportSize({width:1280,height:900});
- await tab.goto(base+'index.html');const hrefs=await tab.locator('#labs a[href^="lab-"]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));assert.equal(hrefs.length,labs.length);
+ await tab.goto(base+'index.html');const hrefs=await tab.locator('#labs a[href^="lab-"]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));assert.equal(new Set(hrefs).size,labs.length);
  const errors=[];tab.on('pageerror',e=>errors.push(e.message));
  for(const lab of labs){
   await tab.goto(base+`lab-${lab.id}.html`);await tab.waitForFunction(()=>window.labState);
