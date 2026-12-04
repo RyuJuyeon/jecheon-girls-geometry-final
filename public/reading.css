@@ -8,3 +8,18 @@ main p,main li,.concept p,.lab p,.unit-card p,.feature-card p,.concept-item-body
 h1,h2,h3,h4,h5{font-family:inherit;font-weight:750;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:600px){:root{--reading-body:16px;--reading-question:17px}}
 @media print{:root{--reading-scale:1}}
+/* Sage surfaces and dusty rose accents; correctness and diagram colors untouched. */
+:root{--ink:#26382f;--green:#3f745d;--muted:#526258;--paper:#f5f7f3;--line:#cdd8cf;--light:#edf3ed;--reading-rose:#a14d66}
+body{background:var(--paper);color:var(--ink)}
+header.platform-header,header:not(.page-head){background:#365d4e;color:#fff}
+.platform-header .brand,.platform-header nav a{color:#fff}
+.platform-header nav a:hover,.platform-header nav a:focus-visible{background:#fff;color:#365d4e}
+.platform-header .version{background:#fff;color:#365d4e}
+.question,.concept,.unit-card,.feature-card,.bank-card,.curio-card,.concept-acc{background:#fff;border-color:var(--line)}
+.button{background:#3f745d;color:#fff;border-color:#3f745d}
+.small-button{background:#fff;color:#365d4e;border-color:#9bac9f}
+.button:hover,.button:focus-visible{background:#365d4e;color:#fff}
+.small-button:hover,.small-button:focus-visible{background:#f8eef0;color:#a14d66;border-color:#a14d66}
+h1 em,.eyebrow{color:#a14d66}
+.platform-header .eyebrow{color:#fff}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #a14d66;outline-offset:3px}

@@ -8,3 +8,8 @@
 - 기준 버전: origin/main 46d08eb. 기존 계정 개발 브랜치는 변경하지 않음.
 - 공식 출처: https://github.com/orioncactus/pretendard/tree/v1.3.9
 - 수정 전 화면: screenshots/before-*.png (1440 / 768 / 390px).
+
+## 색상 변경
+- [x] 배경 #F5F7F3, 카드 #FFFFFF, 본문 #26382F, 버튼 #3F745D, 헤더 #365D4E, 로즈 강조 #A14D66 적용.
+- [x] 정오답 상태 및 실험실 SVG/Canvas 도형 색상은 변경하지 않음.
+- 교육적 목적: 밝은 카드와 차분한 배경으로 학습 영역 구분, 고대비 텍스트와 명확한 키보드 초점 제공.
