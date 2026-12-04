@@ -7,7 +7,7 @@ import {question} from './question.mjs';
 import {counts} from '../content/counts.mjs';
 const header=()=>platformHeader().replace(/href="#([^"]+)"/g,(_,id)=>`href="${id==='bank'?'bank.html':id==='mistakes'?'mistakes.html':'index.html#'+id}"`);
 const start=title=>head(title,'<link rel="stylesheet" href="platform.css"><link rel="stylesheet" href="notebook.css"><link rel="stylesheet" href="bank.css"><link rel="stylesheet" href="mistakes.css">')+'<body><a class="skip" href="#main">본문으로 건너뛰기</a>'+header();
-const end=()=>'<footer><b>공간을 읽는 기하 2.0</b><span>창작 학습 자료 · 개인정보 수집 없음</span><a href="index.html">메인으로</a></footer><script src="answer.js" defer></script><script src="mistakes.js" defer></script><script src="bank.js" defer></script></body></html>';
+const end=()=>'<footer><b>공간을 읽는 기하 2.0</b><span>창작 학습 자료 · 개인정보 수집 없음</span><span class="credit">만든 사람 · 제천여고 류주연</span><a href="index.html">메인으로</a></footer><script src="answer.js" defer></script><script src="mistakes.js" defer></script><script src="bank.js" defer></script></body></html>';
 const keys=['√','π','/','-','(',')'];
 function field(q,f,i){
  const id=`ck-${q.id}-${i}`;

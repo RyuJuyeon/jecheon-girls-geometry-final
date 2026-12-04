@@ -33,7 +33,7 @@ export async function buildConcepts(){
 <nav class="concept-toc" aria-label="${esc(u.title)} 목차"><ol>${u.sections.map(s=>`<li><a href="#${u.id}-${s.id}">${esc(s.title)}</a></li>`).join('')}</ol></nav>
 ${u.sections.map((s,i)=>section(u,s,i)).join('\n')}
 <p class="work-help concept-note">이 정리는 교육과정 내용을 이 사이트에서 새로 쓴 것입니다. 교과서마다 표현과 순서가 조금 다를 수 있어요.</p></main>
-<footer><b>공간을 읽는 기하 2.0</b><span>창작 학습 자료 · 개인정보 수집 없음</span><a href="index.html">메인으로</a></footer><script src="bank.js" defer></script><script>document.querySelector('[data-print]')?.addEventListener('click',()=>print())</script></body></html>`;
+<footer><b>공간을 읽는 기하 2.0</b><span>창작 학습 자료 · 개인정보 수집 없음</span><span class="credit">만든 사람 · 제천여고 류주연</span><a href="index.html">메인으로</a></footer><script src="bank.js" defer></script><script>document.querySelector('[data-print]')?.addEventListener('click',()=>print())</script></body></html>`;
   await fs.writeFile(`dist/concept-${u.id}.html`,html);
  }
 }
