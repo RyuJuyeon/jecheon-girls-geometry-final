@@ -3,8 +3,8 @@
 // 서버를 거치지 않는다. 손풀이 필기(그림)는 용량이 커서 포함하지 않는다.
 (function(root){
   const APP='jecheon-geometry',VERSION=1;
-  const KEYS={'jecheon-geometry-v1':'flag','geometry-bank-progress-v1':'flag','geometry-lab-cube-found':'flag','geometry-bank-grade-v1':'grade','geometry-mistakes-v1':'mistake','geometry-drill-v1':'drill'};
-  const LABEL={'jecheon-geometry-v1':'집중 복습 자기 점검','geometry-bank-progress-v1':'문제은행 자기 점검','geometry-lab-cube-found':'정육면체 단면 찾기','geometry-bank-grade-v1':'채점 기록','geometry-mistakes-v1':'오답노트','geometry-drill-v1':'변형 문제 연습'};
+  const KEYS={'jecheon-geometry-v1':'flag','geometry-bank-progress-v1':'flag','geometry-lab-cube-found':'flag','geometry-bank-grade-v1':'grade','geometry-mistakes-v1':'mistake','geometry-drill-v1':'drill','geometry-timed-v1':'timed'};
+  const LABEL={'jecheon-geometry-v1':'집중 복습 자기 점검','geometry-bank-progress-v1':'문제은행 자기 점검','geometry-lab-cube-found':'정육면체 단면 찾기','geometry-bank-grade-v1':'채점 기록','geometry-mistakes-v1':'오답노트','geometry-drill-v1':'변형 문제 연습','geometry-timed-v1':'시간 제한 연습 기록'};
   const ID=/^[A-Za-z0-9_-]{1,60}$/,DAY=/^\d{4}-\d{2}-\d{2}$/;
   const int=(v,max=9999)=>Number.isInteger(v)&&v>=0&&v<=max?v:0,str=(v,n)=>typeof v==='string'?v.slice(0,n):'',day=v=>typeof v==='string'&&DAY.test(v)?v:undefined;
   const strs=(a,n=8)=>Array.isArray(a)?a.slice(0,n).map(x=>str(String(x??''),300)):undefined;
@@ -14,6 +14,7 @@
     flag:o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>ID.test(k)&&typeof v==='boolean')),
     grade:o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>ID.test(k)&&v&&typeof v==='object').map(([k,v])=>[k,{tries:int(v.tries),solved:v.solved===true,inputs:strs(v.inputs)||[],at:Number.isFinite(v.at)?v.at:0}])),
     mistake:o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>ID.test(k)&&v&&typeof v==='object'&&['open','graduated'].includes(v.status)).map(([k,v])=>{const e={id:k,source:['bank','lab','review'].includes(v.source)?v.source:'bank',added:day(v.added),reason:['concept','condition','calc','method'].includes(v.reason)?v.reason:'',note:str(v.note,300),wrongCount:int(v.wrongCount),rightCount:int(v.rightCount),status:v.status,lastWrong:day(v.lastWrong),lastRight:day(v.lastRight),graduated:day(v.graduated),wrongInputs:strs(v.wrongInputs)};for(const x in e)if(e[x]===undefined)delete e[x];return [k,e]})),
+    timed:o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>ID.test(k)&&v&&typeof v==='object'&&Number.isFinite(v.score)).map(([k,v])=>[k,{score:int(v.score,100),ans:int(v.ans,100),write:int(v.write,100),inTime:int(v.inTime,99),n:int(v.n,99),usage:int(v.usage,999),speed:['relaxed','real','fast'].includes(v.speed)?v.speed:'real',at:Number.isFinite(v.at)?v.at:0}])),
     drill:o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>ID.test(k)&&v&&typeof v==='object').map(([k,v])=>[k,{tries:int(v.tries),correct:int(v.correct),streak:int(v.streak),done:v.done===true}]))
   };
   const last=e=>[e.lastWrong,e.lastRight,e.graduated,e.added].filter(Boolean).sort().pop()||'';
@@ -22,6 +23,7 @@
     flag:(l,i)=>l===true||i===true,
     grade:(l,i)=>({tries:Math.max(l.tries,i.tries),solved:l.solved||i.solved,inputs:(i.at>l.at?i:l).inputs,at:Math.max(l.at||0,i.at||0)}),
     mistake:(l,i)=>last(i)>last(l)?i:l,
+    timed:(l,i)=>l,
     drill:(l,i)=>({tries:Math.max(l.tries,i.tries),correct:Math.max(l.correct,i.correct),streak:(i.tries>l.tries?i:l).streak,done:l.done||i.done})
   };
   function snapshot(){const data={};for(const k in KEYS)data[k]=clean[KEYS[k]](read(k));return {app:APP,version:VERSION,exportedAt:new Date().toISOString(),data}}

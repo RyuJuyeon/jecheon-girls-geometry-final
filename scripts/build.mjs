@@ -3,6 +3,7 @@ import {buildBank} from './bank.mjs';
 import {buildLabs} from './labs.mjs';
 import {buildMistakes} from './mistakes.mjs';
 import {buildDrill} from './drill.mjs';
+import {buildTimed} from './timed.mjs';
 import {buildClassSummary} from './classsum.mjs';
 import {buildConcepts} from './concepts.mjs';
 import {counts,downloadList,lessonCounts} from '../content/counts.mjs';
@@ -40,6 +41,7 @@ await buildBank();
 await buildLabs();
 await buildMistakes();
 await buildDrill();
+await buildTimed();
 await buildClassSummary();
 await buildConcepts();
 

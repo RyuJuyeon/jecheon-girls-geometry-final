@@ -109,4 +109,40 @@ export async function verifyExamUI(b){
  for(const w of [390,320]){await tab.setViewportSize({width:w,height:800});assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))}
  await tab.goto(base+'index.html#review');await tab.waitForFunction(()=>window.examReady);assert.match(await tab.locator('.er-type',{hasText:'수직 조건'}).textContent(),/완료/);
  assert.deepEqual(errors,[]);await ctx.close();
+ await verifyTimedUI(b);
+}
+// 시간 제한 실전 연습: 난이도별 제한 시간, 시간 종료 자동 제출, 그만하기, 답+풀이 자기 채점 점수, 기록 저장
+async function verifyTimedUI(b){
+ const ctx=await b.newContext({viewport:{width:1280,height:900}});const tab=await ctx.newPage();const errors=[];tab.on('pageerror',e=>errors.push(e.message));
+ await tab.clock.install();await tab.goto(base+'index.html#review');await tab.waitForFunction(()=>window.examReady);assert.equal(await tab.locator('.tp-cta a[href="timed.html"]').count(),1);
+ await tab.goto(base+'timed.html');await tab.waitForFunction(()=>window.timedState?.phase==='setup');
+ await tab.locator('input[name=n][value="5"]').check();await tab.locator('input[name=speed][value="fast"]').check();await tab.waitForFunction(()=>window.timedState.speed==='fast');
+ await tab.locator('#tp-start').click();await tab.waitForFunction(()=>window.timedState.phase==='run');
+ let st=await tab.evaluate(()=>window.timedState);const data=await tab.evaluate(()=>JSON.parse(document.getElementById('timed-data').textContent));
+ const qs=st.ids.map(id=>data.questions.find(q=>q.id===id)),P={'기본':3,'적용':4,'도전':5};
+ assert.equal(qs.length,5);assert.deepEqual(qs.map(q=>q.stage),['기본','기본','적용','적용','도전']);
+ // 범위: 기본 범위(공간·벡터)만
+ assert.ok(qs.every(q=>['space','vectors'].includes(q.unit)));
+ // 제한 시간 = 권장 시간(기본 4·적용 6·도전 8분) × 0.5
+ assert.deepEqual(st.limits,qs.map(q=>Math.max(60,Math.round(q.minutes*60*.5/15)*15)));assert.deepEqual(st.limits,[120,120,180,180,240]);
+ // 1번: 모든 칸 정답 + 풀이
+ const q1=qs[0];for(const [j,c] of q1.checks.entries()){if(c.type==='choice')await tab.locator(`input[name=tf${j}][value="${c.answer}"]`).check();else await tab.locator('#tf'+j).fill(String(c.answer))}
+ await tab.locator('#tp-work').fill('조건 정리 → 공식 → 계산 → 검산');await tab.clock.runFor(30000);await tab.locator('#tp-form button[type=submit]').click();
+ await tab.waitForFunction(()=>window.timedState.index===1);
+ // 2번: 아무것도 하지 않고 제한 시간이 지나면 자동 제출
+ assert.match(await tab.locator('#tp-left').textContent(),/^2:00$/);await tab.clock.runFor(121000);await tab.waitForFunction(()=>window.timedState.index===2);
+ // 3번에서 그만하기
+ await tab.locator('#tp-quit').click();await tab.waitForFunction(()=>window.timedState.phase==='review');
+ assert.equal(await tab.locator('.tp-rev').count(),5);assert.match(await tab.locator('.tp-rev').nth(1).textContent(),/시간 종료로 제출/);assert.match(await tab.locator('.tp-rev').nth(3).textContent(),/풀지 않음/);
+ assert.equal(await tab.locator('.tp-rev').nth(0).locator('fieldset.tp-rubric[disabled]').count(),0);assert.equal(await tab.locator('.tp-rev').nth(1).locator('fieldset.tp-rubric[disabled]').count(),1);
+ await tab.locator('.tp-rev').nth(0).locator('input[data-r]').nth(0).check();await tab.locator('.tp-rev').nth(0).locator('input[data-r]').nth(1).check();await tab.locator('.tp-rev').nth(0).locator('input[data-r]').nth(2).check();
+ await tab.locator('#tp-score').click();await tab.waitForFunction(()=>window.timedState.phase==='result');
+ const tot=qs.reduce((s,q)=>s+P[q.stage],0),p1=P[q1.stage];const want={score:Math.round((p1*.6+p1*.4*3/4)/tot*100),ans:Math.round(p1*.6/tot*100),write:Math.round(p1*.4*3/4/tot*100)};
+ st=await tab.evaluate(()=>window.timedState);assert.equal(st.result.score,want.score);assert.equal(st.result.ans,want.ans);assert.equal(st.result.write,want.write);assert.equal(st.result.inTime,2);assert.equal(st.result.n,5);
+ assert.match(await tab.locator('.tp-result').textContent(),new RegExp(want.score+'점'));
+ const saved=await tab.evaluate(()=>({g:JSON.parse(localStorage.getItem('geometry-bank-grade-v1')||'{}'),h:JSON.parse(localStorage.getItem('geometry-timed-v1')||'{}'),b:window.GeometryBackup.describe(window.GeometryBackup.snapshot().data)}));
+ assert.equal(saved.g[q1.id].solved,true);assert.equal(Object.keys(saved.h).length,1);assert.ok(saved.b.some(x=>x.startsWith('시간 제한 연습 기록 1')));
+ await tab.locator('#tp-again').click();await tab.waitForFunction(()=>window.timedState.phase==='setup');assert.match(await tab.locator('.tp-hist').textContent(),new RegExp(want.score+'점'));
+ for(const w of [390,320]){await tab.setViewportSize({width:w,height:800});assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'timed '+w)}
+ assert.deepEqual(errors,[]);await ctx.close();
 }
