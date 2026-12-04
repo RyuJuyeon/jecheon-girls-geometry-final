@@ -116,3 +116,5 @@ export const labs=[
  facts:r`$y=mx+n$을 대입한 이차방정식의 판별식이 $D>0$이면 두 점에서 만나고, $D=0$이면 접하며, $D<0$이면 만나지 않습니다. $y^2=4x$에 $y=x+n$을 대입하면 $x^2+(2n-4)x+n^2=0$이고 $\frac D4=(n-2)^2-n^2=4-4n=0$에서 $n=1$입니다. 타원 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$에 접하는 기울기 $m$인 접선은 $y=mx\pm\sqrt{a^2m^2+b^2}$이므로 $n^2=4+1=5$입니다. 이차항이 없어지는 경우(포물선의 축, 쌍곡선의 점근선에 평행한 직선)는 교점이 하나여도 접선이 아닙니다.`,
  related:['b-c34','b-c17','b-c06']}
 ];
+// 교과서 단원 순서(이차곡선 → 공간도형과 공간좌표 → 벡터)로 보여 준다. 같은 단원 안에서는 적은 순서를 지킨다.
+const UNIT_ORDER=['conics','space','vectors'];labs.sort((a,b)=>UNIT_ORDER.indexOf(a.unit)-UNIT_ORDER.indexOf(b.unit));

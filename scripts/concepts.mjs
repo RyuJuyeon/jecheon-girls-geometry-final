@@ -28,7 +28,7 @@ export async function buildConcepts(){
   const others=conceptUnits.filter(x=>x.id!==u.id);
   const html=head(`${u.title} 핵심 개념 정리 | 공간을 읽는 기하 2.0`,'<link rel="stylesheet" href="platform.css"><link rel="stylesheet" href="bank.css"><link rel="stylesheet" href="concepts.css">')
   +`<body><a class="skip" href="#main">본문으로 건너뛰기</a>${header()}<main id="main" class="section-wrap concept-page" data-concept-unit="${u.id}">
-<p class="eyebrow">CONCEPTS · ${u.id==='conics'?'기하 1단원':'기말고사 범위'}</p><h1>${esc(u.title)}<br><em>핵심 개념 정리</em></h1><p class="lead">${esc(u.lead)} 한 번 훑어보고, 헷갈리는 곳은 바로 실험이나 문제로 이어서 확인하세요.</p>
+<p class="eyebrow">CONCEPTS · 기하 ${{conics:1,space:2,vectors:3}[u.id]}단원</p><h1>${esc(u.title)}<br><em>핵심 개념 정리</em></h1><p class="lead">${esc(u.lead)} 한 번 훑어보고, 헷갈리는 곳은 바로 실험이나 문제로 이어서 확인하세요.</p>
 <div class="concept-tools"><button type="button" class="small-button" data-print>인쇄하거나 PDF로 저장</button>${others.map(o=>`<a class="small-button" href="concept-${o.id}.html">${esc(o.title)} 정리 보기</a>`).join('')}<a class="small-button" href="index.html#concepts">단원 안내로</a></div>
 <nav class="concept-toc" aria-label="${esc(u.title)} 목차"><ol>${u.sections.map(s=>`<li><a href="#${u.id}-${s.id}">${esc(s.title)}</a></li>`).join('')}</ol></nav>
 ${u.sections.map((s,i)=>section(u,s,i)).join('\n')}

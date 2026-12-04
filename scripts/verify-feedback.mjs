@@ -39,8 +39,8 @@ const base='http://127.0.0.1:4175/dist/';
 export async function verifyFeedbackUI(b){
  const ctx=await b.newContext({viewport:{width:1280,height:900},acceptDownloads:true});const tab=await ctx.newPage();const errors=[];tab.on('pageerror',e=>errors.push(e.message));
  await tab.goto(base+'index.html');
- // 개념 단원: 기말 범위 먼저, 이차곡선까지 전 범위
- const cards=await tab.locator('#concepts .unit-card h3').allTextContents();assert.deepEqual(cards,['공간도형과 공간좌표','벡터','이차곡선']);assert.match(await tab.locator('#concepts .unit-card').nth(2).textContent(),/1단원 · 전 범위.*지금 학습할 수 있어요/s);assert.equal(await tab.locator('#concepts .concept-acc').count(),3);assert.match(await tab.locator('#concepts .unit-card').first().textContent(),/기말고사 범위.*지금 학습할 수 있어요/s);
+ // 개념 단원: 교과서 단원 순서, '다음 버전' 없음
+ const cards=await tab.locator('#concepts .unit-card h3').allTextContents();assert.deepEqual(cards,['이차곡선','공간도형과 공간좌표','벡터']);assert.match(await tab.locator('#concepts .unit-card').first().textContent(),/1단원.*지금 학습할 수 있어요/s);assert.doesNotMatch(await tab.locator('#concepts').textContent(),/다음 버전|기말고사 범위/);assert.deepEqual(await tab.locator('#concepts .concept-acc h3').allTextContents(),['이차곡선 핵심 개념','공간도형과 공간좌표 핵심 개념','벡터 핵심 개념']);assert.equal(await tab.locator('#concepts .concept-acc').count(),3);assert.match(await tab.locator('#concepts .unit-card').nth(1).textContent(),/2단원.*집중 복습/s);
  for(const href of await tab.locator('#concepts .unit-links a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))))if(!href.startsWith('#'))assert.equal((await tab.request.get(new URL(href,tab.url()).href)).status(),200,href);
  assert.doesNotMatch(await tab.locator('#labs').textContent(),/다음 버전/);for(const id of ['paper-fold','cone-section','billiards','tangent'])assert.equal(await tab.locator(`#labs a[href="lab-${id}.html"]`).count(),1,id);assert.equal(await tab.locator('.play-section .curio-card').count(),4);assert.equal(await tab.locator('.play-section .curio-badge.mine').count(),2);for(const f of ['ellipse-billiards.html','cylinder-shadow.html'])assert.equal((await tab.request.get(new URL('originals/'+f,tab.url()).href)).status(),200,f);
  // 학습 경로 진행 표시는 차시 기준임을 밝히고 데이터와 맞는다
