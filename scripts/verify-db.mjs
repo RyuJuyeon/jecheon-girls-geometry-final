@@ -147,6 +147,25 @@ export async function verifyDatabase(){
  // 9. 무차별 대입 제한: 한 시간에 10번 틀리면 잠시 막힌다
  for(let i=0;i<10;i++)await bad(U.s2,'AAAA-AAAA');
  await fails(student(U.s2,()=>q('select public.claim_learning_code($1)',[codes1[1].code])),/too many attempts/);
+ // 10. 교사 관리: 학급 이름 고치기·학습 코드 삭제·학급 삭제는 담당 교사만
+ await teacher(U.t1,()=>q('select public.rename_class($1,$2)',[c1,'  가상 2-5반 기하(수정)  ']));
+ assert.equal((await q('select name from public.classes where id=$1',[c1]))[0].name,'가상 2-5반 기하(수정)');
+ await fails(teacher(U.t2,()=>q('select public.rename_class($1,$2)',[c1,'남의 반'])),/class teacher only/,'다른 교사는 이름 못 고침');
+ await fails(student(U.s2,()=>q('select public.rename_class($1,$2)',[c1,'학생'])),/class teacher only/);
+ await fails(teacher(U.t1,()=>q('select public.rename_class($1,$2)',[c1,'   '])),/name required/);
+ const before=(await q(`select count(*)::int n from public.attempts a join public.learners l on l.id=a.learner_id where l.class_id=$1 and l.label='S02'`,[c1]))[0].n;assert.ok(before>0);
+ await fails(teacher(U.t2,()=>q(`select public.delete_learning_code($1,'S02')`,[c1])),/class teacher only/,'다른 교사는 코드 삭제 불가');
+ await fails(student(U.s2,()=>q(`select public.delete_learning_code($1,'S02')`,[c1])),/class teacher only/);
+ await teacher(U.t1,()=>q(`select public.delete_learning_code($1,'S02')`,[c1]));
+ assert.equal((await q(`select count(*)::int n from public.learners where class_id=$1 and label='S02'`,[c1]))[0].n,0);
+ assert.equal((await q(`select count(*)::int n from public.attempts where learner_id=$1`,[L2]))[0].n,0,'삭제한 코드의 기록도 지워짐');
+ assert.equal(await me(U.s2),null,'삭제한 코드의 학생 기기는 연결이 끊김');
+ await fails(teacher(U.t1,()=>q(`select public.delete_learning_code($1,'S99')`,[c1])),/no such learner/);
+ await fails(teacher(U.t2,()=>q('select public.delete_class($1)',[c1])),/class teacher only/,'다른 교사는 학급 삭제 불가');
+ await teacher(U.t2,()=>q('select public.delete_class($1)',[c2]));
+ assert.equal((await q('select count(*)::int n from public.classes where id=$1',[c2]))[0].n,0);
+ assert.equal((await q('select count(*)::int n from public.learners where class_id=$1',[c2]))[0].n,0,'학급 삭제 시 코드도 삭제');
+ assert.equal((await q('select count(*)::int n from public.classes where id=$1',[c1]))[0].n,1,'다른 학급은 그대로');
  await db.close();
 }
 if(import.meta.url===`file://${process.argv[1]}`){await verifyDatabase();console.log('database ok')}
