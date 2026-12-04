@@ -1,4 +1,4 @@
-import {examScope,examTopics,normalizeScope} from '../content/exam.mjs';
+import {examScope,examSubunits,normalizeScope,subunitOf} from '../content/exam.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import vm from 'node:vm';import katex from 'katex';
 import {TYPES,generate,TOPIC_TYPES,ITEM_TYPES,byId} from '../public/drill/generators.js';
@@ -83,9 +83,9 @@ export async function verifyExamUI(b){
  assert.match(await tab.locator('.er-scope').textContent(),/선생님이 정한 범위/);const before=await tab.evaluate(()=>window.examReady.items);
  await tab.locator('#er-scope-toggle').click();const f=tab.locator('#er-scope-form');await f.locator('input[name=name]').fill('1학기 중간고사');
  for(const u of ['space','vectors'])await f.locator(`input[name=unit][value=${u}]`).uncheck();await f.locator('input[name=unit][value=conics]').check();
- for(const t of ['포물선','쌍곡선'])await f.locator(`input[name=topic-conics][value="${t}"]`).uncheck();await f.getByRole('button',{name:'이 범위로 저장'}).click();
- await tab.waitForFunction(()=>window.examReady.scope.custom);let sc=await tab.evaluate(()=>window.examReady);assert.deepEqual(sc.scope.units,{conics:['타원','접선']});assert.equal(sc.scope.name,'1학기 중간고사');assert.ok(sc.items<before&&sc.items>0);
- assert.equal(await tab.locator('.er-gauge').count(),1);assert.match(await tab.locator('.er-gauge').textContent(),/이차곡선/);assert.match(await tab.locator('.er-scope').textContent(),/1학기 중간고사.*이차곡선\(타원, 접선\)/s);
+ for(const t of ['parabola','hyperbola'])await f.locator(`input[name=sub-conics][value="${t}"]`).uncheck();await f.getByRole('button',{name:'이 범위로 저장'}).click();
+ await tab.waitForFunction(()=>window.examReady.scope.custom);let sc=await tab.evaluate(()=>window.examReady);assert.deepEqual(sc.scope.units,{conics:['ellipse','conic-tangent']});assert.equal(sc.scope.name,'1학기 중간고사');assert.ok(sc.items<before&&sc.items>0);
+ assert.equal(await tab.locator('.er-gauge').count(),1);assert.match(await tab.locator('.er-gauge').textContent(),/이차곡선/);assert.match(await tab.locator('.er-scope').textContent(),/1학기 중간고사.*이차곡선\(타원, 이차곡선의 접선의 방정식\)/s);
  await tab.reload();await tab.waitForFunction(()=>window.examReady);assert.equal(await tab.evaluate(()=>window.examReady.scope.name),'1학기 중간고사');
  for(const w of [390,320]){await tab.setViewportSize({width:w,height:800});await tab.locator('#er-scope-toggle').click();assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'scope '+w);await tab.locator('#er-scope-toggle').click()}
  await tab.setViewportSize({width:1280,height:900});await tab.locator('#er-scope-toggle').click();await tab.getByRole('button',{name:'선생님이 정한 범위로 되돌리기'}).click();await tab.waitForFunction(()=>!window.examReady.scope.custom);assert.equal(await tab.locator('.er-gauge').count(),2);assert.equal(await tab.evaluate(()=>window.examReady.items),before);
