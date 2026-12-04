@@ -27,7 +27,10 @@ export const FAKE=String.raw`(function(){
    case 'request_teacher_access':st.teacher={display_name:args.p_name,approved:false};save();return ok(st.teacher);
    case 'create_class':{if(!st.teacher?.approved)return Promise.resolve({data:null,error:{message:'approved teacher only'}});const id='class-'+(st.classes.length+1);st.classes.push({id,name:args.p_name,school_year:2026});save();return ok(id)}
    case 'issue_learning_codes':{const out=[];for(let i=0;i<args.p_count;i++){st.issued++;out.push({label:'S'+String(st.issued).padStart(2,'0'),code:'TEST-'+String(1000+st.issued).slice(-4).replace(/[01]/g,'Q')})}save();return ok(out)}
-   case 'class_report':return ok({class:{id:args.p_class,name:'가상 2-5반 기하',school_year:2026},learners:st.issued,linked:1,attempts:3,by_unit:[{unit:'space',attempts:3,learners:2,correct_rate:33}],by_question:[{question_id:'b-c03',title:'가상 문항',unit:'space',stage:'기본',attempts:3,learners:2,correct_rate:33,top_reason:'calc'}],reasons:{calc:2},by_learner:[{label:'S01',linked:true,attempts:3,correct_rate:33,timed_avg:70,last_at:'2026-12-04T10:00:00Z'}]});
+   case 'class_report':return ok({class:{id:args.p_class,name:'가상 2-5반 기하',school_year:2026},learners:st.issued,linked:1,attempts:3,by_unit:[{unit:'space',attempts:3,learners:2,correct_rate:33}],by_question:[{question_id:'b-c03',title:'가상 문항',unit:'space',stage:'기본',attempts:3,learners:2,correct_rate:33,top_reason:'calc'}],reasons:{calc:2},by_learner:Array.from({length:st.issued},(_,i)=>'S'+String(i+1).padStart(2,'0')).filter(l=>!(st.deleted||[]).includes(l)).map(label=>label==='S01'?{label,linked:true,attempts:3,correct_rate:33,timed_avg:70,last_at:'2026-12-04T10:00:00Z'}:{label,linked:false,attempts:0,correct_rate:null,timed_avg:null,last_at:null})});
+   case 'rename_class':{const k=st.classes.find(x=>x.id===args.p_class);k.name=args.p_name.trim();save();return ok(null)}
+   case 'delete_learning_code':st.deleted=[...(st.deleted||[]),args.p_label];save();return ok(null);
+   case 'delete_class':st.classes=st.classes.filter(x=>x.id!==args.p_class);save();return ok(null);
   }
   return Promise.resolve({data:null,error:{message:'unknown rpc '+name}});
  }
@@ -112,6 +115,14 @@ export async function verifyDbClient(b){
  await tab.waitForFunction(()=>window.teacherDB?.classes===1&&window.teacherDB?.report);await tab.locator('.tdb-codes input').fill('3');await tab.locator('.tdb-codes button').click();
  await tab.waitForFunction(()=>window.teacherDB?.codes===3);assert.equal(await tab.locator('.tdb-codetable tbody tr').count(),3);
  assert.match(await tab.locator('.tdb-report').textContent(),/정답률이 낮은 문항.*가상 문항.*S01/s);
+ // 학급 이름 고치기 · 잘못 발급한 코드 삭제 · 학급 삭제 (확인 창은 수락)
+ await tab.locator('.tdb-rename input').fill('가상 2-7반 기하');await tab.locator('.tdb-rename button[type=submit]').click();
+ await tab.waitForFunction(()=>/2-7반/.test(document.querySelector('.tdb-class')?.selectedOptions[0]?.textContent||''));assert.equal((await F()).classes[0].name,'가상 2-7반 기하');
+ assert.equal(await tab.locator('.tdb-report [data-del]').count(),3);tab.once('dialog',d=>{assert.match(d.message(),/S03/);d.accept()});await tab.locator('.tdb-report [data-del="S03"]').click();
+ await tab.waitForFunction(()=>document.querySelectorAll('.tdb-report [data-del]').length===2);assert.equal(await tab.locator('.tdb-codetable tbody tr').count(),2,'발급 목록에서도 빠짐');assert.deepEqual((await F()).deleted,['S03']);
+ tab.once('dialog',d=>{assert.match(d.message(),/저장된 풀이 3개/);d.dismiss()});await tab.locator('.tdb-report [data-del="S01"]').click();assert.equal(await tab.locator('.tdb-report [data-del]').count(),2,'취소하면 그대로');
  for(const w of [390,320]){await tab.setViewportSize({width:w,height:800});assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'teacher-db '+w)}
+ await tab.setViewportSize({width:1280,height:900});tab.once('dialog',d=>{assert.match(d.message(),/되돌릴 수 없어요/);d.accept()});await tab.locator('[data-act=delclass]').click();
+ await tab.waitForFunction(()=>window.teacherDB?.classes===0);assert.match(await tab.locator('#tdb-app').textContent(),/아직 만든 학급이 없어요/);
  assert.deepEqual(errors,[]);await ctx.close();
 }

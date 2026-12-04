@@ -61,7 +61,7 @@
 ### 서버 함수 (RPC)
 
 학생: `claim_learning_code`, `release_learning_code`, `set_mistake_reason`, `my_summary`, `current_learner_id`
-교사: `request_teacher_access`, `create_class`, `issue_learning_codes`, `reissue_learning_code`, `class_report`
+교사: `request_teacher_access`, `create_class`, `issue_learning_codes`, `reissue_learning_code`, `class_report`, `rename_class`(학급 이름 고치기), `delete_learning_code`(잘못 발급한 코드 삭제, 그 번호의 기록도 함께 삭제), `delete_class`(학급과 코드·기록 삭제) — 모두 담당 교사인지 서버에서 확인
 
 ## 4. 사이트 동작
 
@@ -89,7 +89,8 @@
 3. 왼쪽 메뉴 **SQL Editor** → **New query**
 4. 저장소의 `supabase/migrations/20261205000000_learning_records.sql` 내용을 모두 붙여 넣고 **Run**
 5. 다시 **New query** → `supabase/migrations/20261205000100_seed_questions.sql`을 붙여 넣고 **Run** (문항 236개)
-6. 왼쪽 **Table Editor**에서 `questions`, `attempts` 등이 보이는지, 각 테이블에 **RLS enabled** 표시가 있는지 확인
+6. 다시 **New query** → `supabase/migrations/20261205000200_teacher_manage.sql`을 붙여 넣고 **Run** (학급 이름 고치기·코드 삭제·학급 삭제)
+7. 왼쪽 **Table Editor**에서 `questions`, `attempts` 등이 보이는지, 각 테이블에 **RLS enabled** 표시가 있는지 확인
 
 ### 6-3. 로그인 방식 켜기
 7. 왼쪽 **Authentication** → **Sign In / Providers**
