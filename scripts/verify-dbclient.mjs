@@ -44,6 +44,8 @@ const fake=()=>JSON.parse(globalThis.__lastFake||'{}');
 export async function verifyDbClient(b){
  // ── 1. 설정 없음: 연결 도구를 불러오지 않고 기존 기능 그대로 ──
  {const ctx=await b.newContext({viewport:{width:1280,height:900}});const tab=await ctx.newPage();const errors=[],vendor=[];tab.on('pageerror',e=>errors.push(e.message));tab.on('request',r=>{if(/vendor\/supabase|supabase\.co/.test(r.url()))vendor.push(r.url())});
+  // 배포 빌드에 실제 연결 설정이 들어 있어도 '설정 없음' 상태를 따로 검증한다
+  await ctx.route('**/supabase-config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.GEOMETRY_DB_CONFIG=null;'}));
   await tab.goto(base+'index.html#review');await tab.waitForFunction(()=>window.examReady&&window.GeometryDB);
   assert.equal(await tab.evaluate(()=>window.GeometryDB.enabled),false);assert.equal(await tab.locator('.db-box.db-off').count(),1);
   await tab.goto(base+'practice-b-c03.html');const f=tab.locator('form.autocheck');await f.locator('input[type=text]').first().fill('999');await f.locator('button[type=submit]').click();
