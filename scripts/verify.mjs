@@ -1,7 +1,7 @@
 import {verifyBankMath,verifyBankUI} from './verify-bank.mjs';
 import {verifyLabsMath,verifyLabsUI} from './verify-labs.mjs';
 import {verifyMistakeRules,verifyMistakesUI} from './verify-mistakes.mjs';
-import {verifyExam,verifyExamUI} from './verify-exam.mjs';
+import {verifyExam,verifyExamUI,verifyWorksheetUI} from './verify-exam.mjs';
 import {verifyFeedback,verifyFeedbackUI} from './verify-feedback.mjs';
 import {verifyDatabase} from './verify-db.mjs';
 import {verifyDbClient} from './verify-dbclient.mjs';
@@ -86,7 +86,8 @@ const links=await tab.locator('a[href]').evaluateAll(els=>els.map(e=>e.getAttrib
 await checkNotebooks(tab,b);ok('손풀이(아카이브 문항 페이지) · 필기/지우개/취소/복원/PNG · 키보드 탭 · 펜/터치 분리 · 저장 실패 안내');
 await verifyFeedbackUI(b);ok('교과서 단원 순서 카드 · 시험 범위 설정(저장·되돌리기) · 단원 카드→집중 복습 아카이브 링크 · 기록 내보내기→다른 기기 불러오기 · 요약 코드 내용 표시 · 반 결과 모아 보기·CSV · 인쇄 시 백업 숨김');
 await verifyExamUI(b);ok('나의 시험 준비 · 시간 제한 실전 연습(제한 시간·자동 제출·답+풀이 점수): 잠금/예상 점수 범위 표시 · 오답 유형 맞춤 복습 · 변형 문제 채점·연속 정답·완료 · 같은 번호 같은 문제 · 좁은 화면');
-await verifyDbClient(b);ok('학습 기록 데이터베이스 화면(가짜 Supabase·가상 학생): 설정 없으면 요청 없음 · 학습 코드 연결 · 채점/틀린 이유/실전 연습 저장 · 연결 실패 시 기기에 보관 후 다시 보냄 · 중복 저장 방지 · 교사 승인·학급·코드 발급·보고서 · 학급 이름 고치기·코드 삭제·학급 삭제');
+await verifyWorksheetUI(b);ok('출력: 내 오답 인쇄 연결 · 동형 문제 학습지(단원·문항 수·답지·같은 번호 재현·내 오답 유형·인쇄 화면·좁은 화면)');
+await verifyDbClient(b);ok('학습 기록 데이터베이스 화면(가짜 Supabase·가상 학생): 설정 없으면 요청 없음 · 학습 코드 연결 · 채점/틀린 이유/실전 연습 저장 · 연결 실패 시 기기에 보관 후 다시 보냄 · 중복 저장 방지 · 교사 승인·학급·코드 발급·보고서 · 학급 이름 고치기·코드 삭제·학급 삭제 · 명렬표(엑셀) 학번·이름 짝짓기(서버 미전송)');
 await verifyMistakesUI(b);ok('오답노트 화면: 채점 후 자동 수집·이유 저장 · 다른 날 졸업 · 실험/복습 문항 · 필터·URL · 두 번 눌러 빼기 · A4 인쇄 머리글(이름 미저장) · 좁은 화면');
 await verifyLabsUI(tab);ok('실험 16개 페이지 · 3D/2D 화면 · 조작 결과(단면·정사영·최단경로·접하는 구·벡터 합·배·상대 속도·직선과 평면·유사도·종이접기·원뿔 단면·타원 당구·접선 판별식·원기둥 그림자) · 실험 채점 · 좁은 화면 · 내부 링크');
 await verifyBankUI(tab,b);ok('문제은행 필터/상태/검색/URL 복원 · 190개 학습 페이지/탭/채점 칸 · 자동 채점·근삿값·각도·선택형·복원 · 개별 저장');
