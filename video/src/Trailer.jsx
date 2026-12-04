@@ -1,4 +1,4 @@
-// 트레일러(45초): 누구에게 무엇이 좋은 앱인지 앞부분에서 바로 보여 준다.
+// 트레일러(57초): 누구에게 무엇이 좋은 앱인지 앞부분에서 바로 보여 준다.
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {C, Caption, Page, Pill, Shot, useIn} from './ui.jsx';
@@ -62,23 +62,25 @@ const Outro = () => {
   );
 };
 
-export const TRAILER_FRAMES = 45 * S;
+export const TRAILER_FRAMES = 57 * S;
 export const Trailer = () => {
   const f = useCurrentFrame();
-  const vol = interpolate(f, [0, 20, TRAILER_FRAMES - 45, TRAILER_FRAMES], [0, .5, .5, 0], {extrapolateRight: 'clamp'});
+  const vol = interpolate(f, [0, 20, TRAILER_FRAMES - 45, TRAILER_FRAMES], [0, .2, .2, 0], {extrapolateRight: 'clamp'});
   const seq = [
     [0, 5, <Hook />],
     [5, 5, <TitleCard />],
-    [10, 8, <Feature no="01 개념·실험" title={<>손으로 돌려 보는<br />3D·2D 실험 16개</>} sub="종이접기로 만드는 이차곡선, 원뿔의 단면, 정사영을 직접 움직여 봐요." points={['이차곡선 · 공간 · 벡터', '예측 → 조작 → 설명']} src="feat-lab.jpg" cap="그림이 움직이면, 공식이 왜 그런지 보입니다." />],
-    [18, 8, <Feature no="02 문제 연습" title={<>창작 문제 190개,<br />바로 자동 채점</>} sub="분수·루트·π도 그대로 입력하면 채점돼요. 틀린 문제는 오답노트에 자동으로 모입니다." points={['힌트 2단계 · 해설', '오답노트 자동 수집']} src="feat-bank.jpg" y1={60} cap="풀고, 채점하고, 틀린 이유까지 남겨요." />],
-    [26, 8, <Feature no="03 시험 대비" title={<>내 시험 범위로<br />준비도와 실전 연습</>} sub="학기마다 범위를 정하고, 제한 시간 안에 답과 풀이를 써 보며 시험 감각을 익혀요." points={['시간 제한 실전 연습', '동형 문제 학습지 인쇄']} src="now-timed.jpg" cap="숫자만 바꾼 같은 유형으로 다시 풀고, 종이로 뽑아요." />],
-    [34, 6, <Feature no="04 선생님" title={<>이름 없이,<br />학급 기록을 한눈에</>} sub="익명 학습 코드로 저장된 풀이 기록을 담당 선생님만 볼 수 있어요(Supabase · RLS)." points={['개인정보 저장 없음', '반 전체 오답 유형']} src="now-teacher.jpg" cap="학생은 코드만, 선생님은 담당 학급만 봅니다." />],
-    [40, 5, <Outro />],
+    [10, 7, <Feature no="01 개념·실험" title={<>손으로 돌려 보는<br />3D·2D 실험 16개</>} sub="종이접기로 만드는 이차곡선, 원뿔의 단면, 정사영을 직접 움직여 봐요." points={['이차곡선 · 공간 · 벡터', '예측 → 조작 → 설명']} src="feat-lab.jpg" cap="그림이 움직이면, 공식이 왜 그런지 보입니다." />],
+    [17, 7, <Feature no="02 문제은행" title={<>난이도를 골라<br />190문제 자동 채점</>} sub="기본·적용·도전 중 골라 풀고, 분수·루트·π도 그대로 입력하면 바로 채점돼요." points={['기본 · 적용 · 도전', '힌트 2단계 · 해설']} src="now-bank-level.jpg" y1={40} cap="내 수준에 맞는 문제부터, 바로 확인." />],
+    [24, 7, <Feature no="03 오답노트" title={<>틀린 문제는<br />숫자를 바꿔 다시</>} sub="틀린 문제는 오답노트에 자동으로 모이고, 같은 유형을 숫자만 바꾼 변형 문제로 다시 풀어요." points={['틀린 이유 기록', '변형 문제 3연속 정답']} src="now-custom.jpg" y1={40} cap="같은 실수를 두 번 하지 않도록." />],
+    [31, 7, <Feature no="04 시험 범위" title={<>전 범위에서<br />내 시험 범위만</>} sub="교과서 소단원을 체크해 이번 시험 범위를 정하면, 그 안에서 준비도와 추천 문제를 보여 줘요." points={['매 학기 범위 설정', '단원별 준비도']} src="now-scope.jpg" y1={20} cap="2차시 기말 대비에서, 매 학기 쓰는 사이트로." />],
+    [38, 7, <Feature no="05 실전 연습" title={<>제한 시간 안에 풀고<br />점수까지 예측</>} sub="난이도별 제한 시간 안에 답과 풀이를 쓰면, 답 60% + 풀이 40%로 이번 연습의 예상 점수를 보여 줘요." points={['난이도별 제한 시간', '답 + 풀이 예상 점수']} src="now-timed-result.jpg" cap="시험 시간의 압박, 미리 연습해요." />],
+    [45, 7, <Feature no="06 선생님께" title={<>내 오답 분석을<br />선생님께 보내기</>} sub="이름 없는 요약 코드로 오답 유형·틀린 이유를 보내고, 선생님은 반 전체를 한눈에. 학급 기록은 익명 코드로 Supabase에 저장돼요." points={['결과 요약 코드', '익명 학습 코드 · RLS']} src="now-classsum.jpg" y1={30} cap="학생은 코드만, 선생님은 담당 학급만 봅니다." />],
+    [52, 5, <Outro />],
   ];
   return (
     <AbsoluteFill style={{background: C.paper}}>
       <Audio src={staticFile('music.mp3')} volume={vol} />
-      {seq.map(([s, d, el], i) => <Sequence key={i} from={s * S} durationInFrames={d * S}>{el}</Sequence>)}
+      {seq.map(([s, d, el], i) => <Sequence key={i} from={s * S} durationInFrames={d * S}><Sequence from={i ? 12 : 18}><Audio src={staticFile(`voice/t0${i + 1}.mp3`)} /></Sequence>{el}</Sequence>)}
     </AbsoluteFill>
   );
 };
