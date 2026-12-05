@@ -1,7 +1,8 @@
 'use strict';
 // 문제 풀 때 듣는 잔잔한 배경 음악: 음원 파일 없이 Web Audio로 연주하는 클래식.
 // 곡: 바흐 「평균율 클라비어곡집 1권」 프렐류드 C장조 BWV 846(1722년) 앞부분 19마디(기본, 집중용),
-//     미뉴에트 G장조(C. 페촐트, 1725년경 · 바흐의 「안나 막달레나 노트」, 휴식용).
+//     미뉴에트 G장조(C. 페촐트, 1725년경 · 바흐의 「안나 막달레나 노트」, 휴식용),
+//     짐노페디 1번(E. 사티, 1888년) 앞부분, 그리고 이 사이트를 위해 새로 만든 왈츠 「공간 왈츠」(F장조, 창작곡).
 // 모두 저작권 보호 기간이 끝난 곡을 이 사이트에서 직접 편곡·연주한 것이다.
 // 처음에는 꺼져 있고, 사용자가 누를 때만 소리가 난다. 네트워크 요청과 저장은 하지 않는다.
 (function(){
@@ -22,10 +23,21 @@
  const minuetChords=['G','G','C','G','C','G','D','D','G','G','C','G','C','G','D','G'];
  // 프렐류드 C장조: 마디마다 다섯 음(낮은 음부터). 한 마디는 16분음표 16개로 [1 2 3 4 5 3 4 5]를 두 번 연주한다.
  const preludeBars=`C4 E4 G4 C5 E5|C4 D4 A4 D5 F5|B3 D4 G4 D5 F5|C4 E4 G4 C5 E5|C4 E4 A4 E5 A5|C4 D4 F#4 A4 D5|B3 D4 G4 D5 G5|B3 C4 E4 G4 C5|A3 C4 E4 G4 C5|D3 A3 D4 F#4 C5|G3 B3 D4 G4 B4|G3 Bb3 E4 G4 C#5|F3 A3 D4 A4 D5|F3 Ab3 D4 F4 B4|E3 G3 C4 G4 C5|E3 F3 A3 C4 F4|D3 F3 A3 C4 F4|G2 D3 G3 B3 F4|C3 E3 G3 C4 E4`.split('|').map(b=>b.trim().split(/\s+/).map(N));
- const CH={C:['C3','G3','E4'],F:['F3','C4','A4'],G:['G3','D4','B4'],D:['D3','A3','F#4']};
+ const CH={C:['C3','G3','E4'],F:['F3','C4','A4'],G:['G3','D4','B4'],D:['D3','A3','F#4'],Dm:['D3','A3','F4'],Bb:['Bb2','F3','D4']};
+ // 짐노페디 1번(사티) 앞부분: 3/4박자, 마디마다 G장7 · D장7 화음이 번갈아 나온다(낮은 음 + 2박째 화음)
+ const gymnoMel=seq(`r:3 r:3 r:3 r:3 r:1 F#5:1 A5:1 G5:1 F#5:1 C#5:1 B4:1 C#5:1 D5:1 A4:3 F#4:3 F#4:3 F#4:3
+  r:1 F#5:1 A5:1 G5:1 F#5:1 C#5:1 B4:1 C#5:1 D5:1 A4:3 C#5:3 F#5:3 E5:3 E5:3`);
+ const GY={G:['G2','B3','D4','F#4'],D:['D2','A3','C#4','F#4']};
+ const gymnoChords=Array.from({length:19},(_,i)=>i%2?'D':'G');
+ // 「공간 왈츠」: 이 사이트를 위해 새로 만든 16마디 왈츠(F장조, 3/4). 기존 곡을 옮긴 것이 아니다.
+ const spaceMel=seq(`A4:1 C5:1 F5:1 E5:1.5 D5:.5 C5:1 D5:1 F5:1 A5:1 G5:2 F5:1 Bb4:1 D5:1 F5:1 E5:1.5 D5:.5 C5:1 A4:1 C5:1 F5:1 E5:3
+  A4:1 C5:1 F5:1 A5:1.5 G5:.5 F5:1 D5:1 E5:1 F5:1 A5:2 G5:1 F5:1 D5:1 Bb4:1 C5:1 E5:1 G5:1 G5:1.5 E5:.5 C5:1 F5:3`);
+ const spaceChords=['F','F','Dm','Dm','Bb','C','F','C','F','F','Dm','Dm','Bb','C','C','F'];
  const tracks={
   prelude:{title:'프렐류드 C장조 (바흐)',gain:1.9,beat:.92,bars:preludeBars,style:'prelude'},
-  minuet:{title:'미뉴에트 G장조 (페촐트)',beat:.58,mel:minuetMel,chords:minuetChords,style:'waltz'}
+  minuet:{title:'미뉴에트 G장조 (페촐트)',beat:.58,mel:minuetMel,chords:minuetChords,style:'waltz'},
+  gymnopedie:{title:'짐노페디 1번 (사티)',beat:.82,mel:gymnoMel,chords:gymnoChords,style:'gymno',gain:1.2},
+  'space-waltz':{title:'공간 왈츠 (이 사이트 창작곡)',beat:.5,mel:spaceMel,chords:spaceChords,style:'waltz'}
  };
  let ctx=null,master=null,bus=null,playing=false,timer=0,queue=[],loopStart=0,loopN=0,current=trackSelect?.value||'prelude';
  const hz=m=>440*Math.pow(2,(m-69)/12);
@@ -49,6 +61,7 @@
    return {ev:ev.sort((a,b)=>a[0]-b[0]),length:tr.bars.length*16*S}}
   for(const [m,d] of tr.mel){if(m!==null)ev.push([start+t*B,'bell',m+up,.7,Math.max(.9,d*B*1.6)]);t+=d}
   const total=t;
+  if(tr.style==='gymno')tr.chords.forEach((c,i)=>{const [b,...rest]=GY[c].map(N),s=start+i*3*B;ev.push([s,'soft',b,.9,B*3]);for(const m of rest)ev.push([s+B,'soft',m,.38,B*2.2])});
   if(tr.style==='waltz')tr.chords.forEach((c,i)=>{const [b,x,y]=CH[c].map(N),s=start+i*3*B;ev.push([s,'soft',b,1,B*2.6]);for(const k of [1,2]){ev.push([s+k*B,'soft',x+12,.45,B*.9]);ev.push([s+k*B,'soft',y,.4,B*.9])}});
   return {ev:ev.sort((a,b)=>a[0]-b[0]),length:total*B};
  }

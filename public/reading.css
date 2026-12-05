@@ -69,3 +69,8 @@ input[type=checkbox],input[type=radio]{accent-color:var(--rose)}
 .unit-card .concept-open{background:var(--unit)}
 .unit-card .status{background:var(--tint);color:var(--unit)}
 .music-bar{background:linear-gradient(90deg,#1f3a33,#3b5247 55%,#7a3d52)}
+/* 연결 상태 안내 */
+.net-status{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;max-width:min(560px,calc(100vw - 24px));box-sizing:border-box;padding:12px 18px;border-radius:12px;font-size:15px;line-height:1.5;box-shadow:0 10px 30px rgba(38,56,47,.2)}
+.net-status[data-state=offline]{background:#fbf0f3;color:#6e2f43;border:1px solid #e6c6cf}.net-status[data-state=online]{background:#e7f0ea;color:#1f3a33;border:1px solid #bfd3c6}.net-status[hidden]{display:none}
+/* 404 */
+.nf-page{padding-top:48px;padding-bottom:64px}.nf-page h1{font-size:clamp(34px,6vw,60px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 16px}.nf-rose{color:#a14d66}.nf-path{color:#526258;word-break:break-all}.nf-links{margin-top:24px}.nf-links .feature-card{text-decoration:none;color:inherit}

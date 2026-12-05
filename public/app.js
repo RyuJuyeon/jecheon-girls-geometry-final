@@ -1,3 +1,8 @@
+// 예전 링크(차시 블록 시절의 #q-1-01, #lesson-1, #review-path)는 옮긴 곳으로 안내한다.
+(()=>{const h=decodeURIComponent(location.hash||'');let m;
+ if((m=h.match(/^#q-(\d-\d\d)$/)))location.replace(`review-${m[1]}.html`);
+ else if((m=h.match(/^#lesson-([123])$/)))location.replace(`bank.html#archive-${({1:'space',2:'vectors',3:'conics'})[m[1]]}`);
+ else if(h==='#review-path')location.replace('bank.html#review-archive');})();
 'use strict';
 const key='jecheon-geometry-v1';let saved={};
 try{saved=JSON.parse(localStorage.getItem(key)||'{}');if(!saved||typeof saved!=='object')saved={};}catch{saved={};}

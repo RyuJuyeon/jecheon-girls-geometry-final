@@ -163,3 +163,14 @@ export async function verifyWorksheetUI(b){
  for(const width of [390,320]){await tab.setViewportSize({width,height:800});assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'worksheet '+width)}
  assert.deepEqual(errors,[]);await ctx.close();
 }
+// 오류·빈 상태: 404 화면, 예전 차시 링크 안내, 인터넷 연결 끊김 안내
+export async function verifyStatesUI(b){
+ const ctx=await b.newContext({viewport:{width:1280,height:900}});const tab=await ctx.newPage();const errors=[];tab.on('pageerror',e=>errors.push(e.message));
+ await tab.goto(base+'404.html');assert.match(await tab.locator('h1').textContent(),/이 공간에 없어요/);assert.equal(await tab.locator('.nf-links a').count(),4);
+ assert.equal(await tab.evaluate(()=>document.baseURI.endsWith('/dist/')),true,'첫 폴더를 기준으로 링크');await tab.locator('.nf-links a[href="bank.html"]').click();await tab.waitForURL(/\/dist\/bank\.html$/);
+ await tab.goto(base+'index.html#q-1-01');await tab.waitForURL(/review-1-01\.html$/);await tab.goto(base+'index.html#lesson-3');await tab.waitForURL(/bank\.html#archive-conics$/);await tab.goto(base+'index.html#review-path');await tab.waitForURL(/bank\.html#review-archive$/);
+ await tab.goto(base+'mistakes.html');await ctx.setOffline(true);await tab.evaluate(()=>dispatchEvent(new Event('offline')));await tab.waitForSelector('.net-status[data-state=offline]');assert.match(await tab.locator('.net-status').textContent(),/채점·오답노트/);
+ await ctx.setOffline(false);await tab.evaluate(()=>dispatchEvent(new Event('online')));await tab.waitForSelector('.net-status[data-state=online]');
+ for(const width of [390,320]){await tab.setViewportSize({width,height:800});await tab.goto(base+'404.html');assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'404 '+width);await tab.evaluate(()=>dispatchEvent(new Event('offline')));assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'offline '+width)}
+ assert.deepEqual(errors,[]);await ctx.close();
+}
