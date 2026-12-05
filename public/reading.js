@@ -15,3 +15,13 @@
  function attach(){if(active&&!active.isConnected)leave();document.querySelectorAll('.question:not([data-reading-ready])').forEach(q=>{q.dataset.readingReady='true';const button=document.createElement('button');button.type='button';button.className='focus-question';button.textContent='이 문제에 집중';button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{if(active===q){leave();return}if(active)leave();active=q;trigger=button;button.setAttribute('aria-pressed','true');q.classList.add('focused-question');for(let el=q.parentElement;el&&el!==document.body;el=el.parentElement)el.classList.add('focus-path');document.body.classList.add('reading-focus');exit.hidden=false;status.textContent='집중 모드 · 힌트와 해설, 손풀이는 계속 사용할 수 있습니다.';exit.focus();window.scrollTo({top:0,behavior:'instant'})});q.prepend(button)})}
  attach();new MutationObserver(attach).observe(document.querySelector('main')||document.body,{subtree:true,childList:true});
 })();
+
+// 인터넷 연결 상태 안내: 끊기면 무엇이 계속 되는지 알려 주고, 다시 연결되면 잠깐 알려 준다.
+(()=>{let box=null,timer=0;
+ const show=(off)=>{if(!document.body)return;if(!box){box=document.createElement('div');box.className='net-status';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
+  clearTimeout(timer);box.dataset.state=off?'offline':'online';box.hidden=false;
+  box.textContent=off?'인터넷 연결이 끊겼어요. 채점·오답노트·변형 문제는 계속 쓸 수 있고, 학습 기록은 다시 연결되면 자동으로 보내요.':'다시 연결됐어요. 모아 둔 학습 기록을 보내는 중이에요.';
+  if(!off)timer=setTimeout(()=>{box.hidden=true},4000)};
+ addEventListener('offline',()=>show(true));addEventListener('online',()=>show(false));
+ if(navigator.onLine===false)addEventListener('DOMContentLoaded',()=>show(true));
+})();
