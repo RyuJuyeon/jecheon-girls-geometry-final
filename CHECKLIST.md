@@ -31,6 +31,6 @@
 ## 제출물
 
 - 과정 영상: video/out/making-of.mp4 (2분 55초, 내레이션) · 코드 video/src/MakingOf.jsx
-- 트레일러: video/out/trailer.mp4 (51초, 내레이션) · 코드 video/src/Trailer.jsx
+- 트레일러: video/out/trailer.mp4 (59초, 내레이션 · 실제 조작 화면 녹화 포함) · 코드 video/src/Trailer.jsx
 - 영상은 Claude가 Remotion 코드로 만들었고, 고치기 전 화면은 예전 커밋을 그대로 빌드해 찍었습니다(video/README.md).
 - 개발하며 남긴 자세한 기능별 체크리스트: docs/DEV-CHECKLIST.md

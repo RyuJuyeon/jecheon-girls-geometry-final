@@ -5,13 +5,14 @@
 | 영상 | 길이 | 코드 | 완성본 |
 |---|---|---|---|
 | 만든 과정 소개 | 2분 55초 | `src/MakingOf.jsx` | `out/making-of.mp4` |
-| 트레일러 | 51초 | `src/Trailer.jsx` | `out/trailer.mp4` |
+| 트레일러 | 59초 | `src/Trailer.jsx` | `out/trailer.mp4` |
 
 - `src/ui.jsx`: 두 영상이 같이 쓰는 화면 조각(사이트와 같은 초록·분홍 팔레트, 고치기 전/후 비교 장면)
 - `public/shots/`: 사이트 화면 캡처. **고치기 전 화면은 예전 커밋을 그대로 빌드해서 찍었습니다.**
   - `v1-first-home.jpg`: 첫 커밋 `599f87f`(AI가 처음 만든 화면)
   - `pregreen-home.jpg`: 초록 테마 전 `46d08eb^1` · `prearchive-lesson.jpg`: `6895725^1` · `preprint-downloads.jpg`: `d289aef^1` · `predb-mistakes.jpg`: `86ad9a3^1`
   - `now-*.jpg`, `feat-*.jpg`: 현재 화면
+- `public/clips/`: 실제 사이트를 Playwright로 조작하며 녹화한 화면(종이접기 실험, 자동 채점)
 - `public/music.mp3`: 사이트의 창작곡 「공간 왈츠」를 `scripts/music.mjs`로 합성한 배경 음악(저작권 문제 없음)
 - `public/fonts/`: Pretendard Variable(OFL)
 - `narration/script.json` → `public/voice/*.mp3`: 내레이션. 오픈 모델 Supertonic 3(Supertone, OpenRAIL-M, 한국어 여성 목소리)을 sherpa-onnx로 이 컴퓨터에서 직접 합성(`scripts/narrate.py`). 문장별 길이(`src/voice.json`)에 맞춰 장면 길이가 정해집니다.

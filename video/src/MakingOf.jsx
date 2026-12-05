@@ -21,7 +21,7 @@ const Intro = () => {
 };
 
 const Stats = () => {
-  const items = [['커밋한 날', '6일', '11/10 · 11/22 · 11/27 · 12/3 · 12/4 · 12/5'], ['병합한 PR', '35+', '기능마다 브랜치 → 검증 → 병합'], ['자동 테스트', '24개', '화면 폭 320~1440px · 오류 상태까지'], ['창작 문제', '190+30', '교과서 문제를 옮기지 않고 새로 만듦']];
+  const items = [['커밋한 날', '7일', '11/10 · 11/22 · 11/27 · 12/3 · 12/4 · 12/5 · 12/6'], ['병합한 PR', '39개', '기능마다 브랜치 → 검증 → 병합'], ['자동 테스트', '27개', '화면 폭 320~1440px · 오류 상태까지'], ['창작 문제', '190+30', '교과서 문제를 옮기지 않고 새로 만듦']];
   return (
     <Page label="만든 과정" step="한눈에">
       <div style={{position: 'absolute', top: 130, left: 80, fontSize: 60, fontWeight: 800, ...useIn(0)}}>요청하고, 확인하고, 다시 고치기</div>
@@ -79,15 +79,21 @@ const States = () => {
   const a = useIn(0), b = useIn(12), c = useIn(24);
   return (
     <Page label="만든 과정" step="고친 곳 07">
-      <div style={{position: 'absolute', top: 104, left: 80, fontSize: 56, fontWeight: 800, ...a}}><span style={{color: C.rose}}>07</span> 휴대폰 · 빈 화면 · 오류 상태까지</div>
-      <div style={{position: 'absolute', top: 210, left: 80, display: 'flex', gap: 36, alignItems: 'flex-start'}}>
-        <div style={b}><Shot src="now-mobile.jpg" w={360} h={640} tag="휴대폰" y1={300} /></div>
-        <div style={b}><Shot src="now-teacher.jpg" w={640} h={640} tag="DB 연결 없음" tagColor={C.rose} y1={120} /></div>
+      <div style={{position: 'absolute', top: 104, left: 80, fontSize: 56, fontWeight: 800, ...a}}><span style={{color: C.rose}}>07</span> 휴대폰 · 처음 방문 · 오류 상태까지</div>
+      <div style={{position: 'absolute', top: 210, left: 80, display: 'flex', gap: 26, alignItems: 'flex-start'}}>
+        <div style={b}><Shot src="now-mobile.jpg" w={300} h={600} tag="휴대폰" y1={0} from={1} to={1} /></div>
+        <div style={{display: 'flex', flexDirection: 'column', gap: 22, ...b}}>
+          <Shot src="now-guide.jpg" w={620} h={289} tag="처음이라면 세 걸음" from={1} to={1} />
+          <div style={{display: 'flex', gap: 22}}>
+            <Shot src="now-404.jpg" w={299} h={289} tag="없는 주소" tagColor={C.rose} from={1} to={1} />
+            <Shot src="now-offline.jpg" w={299} h={289} tag="인터넷 끊김" tagColor={C.rose} from={1} to={1} y1={0} />
+          </div>
+        </div>
         <div style={{width: 640, ...c}}>
-          {[['휴대폰', '320px 폭까지 가로 넘침 없음. 메뉴 열기·닫기, 키보드로도 이동'], ['빈 화면', '오답노트가 비었을 때, 시험 범위에 문제가 없을 때 할 일을 안내'], ['오류', '데이터베이스가 끊겨도 채점·오답노트는 그대로. 기록은 기기에 모았다가 다시 보냄'], ['읽기 쉬움', '글자 크기 3단계, 글자·배경 대비 4.5:1 이상을 테스트로 확인']].map(([k, v], i) => (
-            <div key={k} style={{background: i % 2 ? C.roseSoft : C.greenSoft, borderRadius: 14, padding: '16px 22px', marginBottom: 16}}>
+          {[['처음 방문', '시험 범위 → 문제 5개 → 오답노트, 세 걸음 안내와 완료 표시'], ['오류', '없는 주소는 404 안내, 인터넷이 끊기면 무엇이 계속 되는지 안내, 데이터베이스가 끊겨도 채점·오답노트 유지'], ['휴대폰', '320px까지 가로 넘침 없음, 터치로 음악 켜기(무음 스위치 대비), 분할 글꼴로 첫 화면 가볍게'], ['읽기 쉬움', '글자 크기 3단계, 글자·배경 대비 4.5:1 이상을 자동 테스트로 확인']].map(([k, v], i) => (
+            <div key={k} style={{background: i % 2 ? C.roseSoft : C.greenSoft, borderRadius: 14, padding: '14px 22px', marginBottom: 14}}>
               <div style={{fontSize: 24, fontWeight: 800, color: i % 2 ? C.roseInk : C.green}}>{k}</div>
-              <div style={{fontSize: 27, marginTop: 4, lineHeight: 1.35}}>{v}</div>
+              <div style={{fontSize: 26, marginTop: 4, lineHeight: 1.35}}>{v}</div>
             </div>
           ))}
         </div>
