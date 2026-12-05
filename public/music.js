@@ -73,19 +73,30 @@
  }
  function render(){buttons.forEach(b=>{b.setAttribute('aria-pressed',String(playing));const label=b.querySelector('.music-label')||b;label.textContent=playing?'잔잔한 음악 끄기':'잔잔한 음악 켜기'});if(nowEl)nowEl.textContent=playing?`지금 연주 중: ${tracks[current].title}`:''}
  function restart(){queue=[];loopN=0;loopStart=ctx.currentTime+.15}
+ // 휴대폰(특히 iPhone) 대책: ① 무음 스위치가 켜져 있어도 들리도록 오디오 종류를 '재생'으로 바꾸고,
+ // ② 무음 <audio>를 함께 재생해 소리 세션을 열고, ③ 누른 순간(동기)에 아주 짧은 무음을 한 번 울려 Web Audio를 깨운다.
+ let keepAlive=null;
+ function unlock(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  try{if(!keepAlive){keepAlive=new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');keepAlive.loop=true;keepAlive.setAttribute('playsinline','');keepAlive.preload='auto'}keepAlive.volume=0.01;const p=keepAlive.play();if(p&&p.catch)p.catch(()=>{})}catch{}
+  try{const b=ctx.createBuffer(1,1,22050),src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start(0)}catch{}
+ }
  async function start(){
   if(!ctx)build();
+  unlock();
   try{await ctx.resume()}catch{}
+  if(ctx.state!=='running'){try{await new Promise(r=>setTimeout(r,120));await ctx.resume()}catch{}}
   const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(level(),t+1);
   restart();playing=true;clearTimeout(timer);schedule();render();
  }
  function stop(){
-  if(!ctx)return;const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.8);
+  if(!ctx)return;try{keepAlive?.pause()}catch{}const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.8);
   playing=false;clearTimeout(timer);queue=[];setTimeout(()=>{if(!playing)ctx.suspend().catch(()=>{})},1000);render();
  }
  buttons.forEach(b=>b.addEventListener('click',()=>playing?stop():start()));
  trackSelect?.addEventListener('change',()=>{current=trackSelect.value in tracks?trackSelect.value:'prelude';if(playing){restart();const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(level(),t,.2);render()}});
  volumeInput?.addEventListener('input',()=>{if(ctx&&playing){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(level(),t,.1)}});
- window.geometryMusic={get playing(){return playing},get track(){return current},start,stop,tracks:Object.keys(tracks)};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&playing&&ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})});
+ window.geometryMusic={get playing(){return playing},get track(){return current},get state(){return ctx?ctx.state:'none'},start,stop,tracks:Object.keys(tracks)};
  render();
 })();
