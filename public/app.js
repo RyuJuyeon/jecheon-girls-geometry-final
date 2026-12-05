@@ -19,3 +19,16 @@ const platformNav=document.querySelector('#platform-nav');
 menuToggle?.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';menuToggle.setAttribute('aria-expanded',String(open));platformNav.classList.toggle('is-open',open)});
 platformNav?.addEventListener('click',event=>{if(event.target.closest('a')){menuToggle.setAttribute('aria-expanded','false');platformNav.classList.remove('is-open')}});
 platformNav?.addEventListener('keydown',event=>{if(event.key==='Escape'){menuToggle.setAttribute('aria-expanded','false');platformNav.classList.remove('is-open');menuToggle.focus()}});
+
+// 처음 온 학생을 위한 세 걸음 안내: 기록을 보고 완료 표시, 닫으면 다시 나오지 않는다.
+(()=>{const box=document.getElementById('start-guide');if(!box)return;
+ const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
+ const state=read('geometry-onboard-v1')||{};if(state.closed)return;
+ const grades=read('geometry-bank-grade-v1')||{},solved=Object.keys(grades).length;
+ const done={scope:!!localStorage.getItem('geometry-exam-scope-v2'),solve:solved>=5,mistakes:!!state.mistakes};
+ for(const [k,v] of Object.entries(done)){const li=box.querySelector(`[data-sg="${k}"]`);li.classList.toggle('is-done',v);if(v)li.querySelector('a').setAttribute('aria-label',li.querySelector('b').textContent+' (완료)')}
+ const c=box.querySelector('.sg-count');if(c)c.textContent=solved?`(지금 ${Math.min(solved,5)}/5)`:'';
+ const all=Object.values(done).every(Boolean);box.querySelector('.sg-finish').hidden=!all;
+ box.hidden=false;window.startGuide={...done,all};
+ box.querySelector('[data-sg-close]').addEventListener('click',()=>{try{localStorage.setItem('geometry-onboard-v1',JSON.stringify({...state,closed:true}))}catch{}box.hidden=true});
+})();

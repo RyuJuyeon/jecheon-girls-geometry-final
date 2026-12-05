@@ -1,5 +1,5 @@
 /* Web-only reading typography. KaTeX and PDF layout keep their original fonts. */
-@font-face{font-family:'Pretendard Variable';src:url('assets/pretendard/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+
 :root{--reading-scale:1;--reading-body:17px;--reading-question:18px}
 body{font-family:'Pretendard Variable','Noto Sans KR','Malgun Gothic',sans-serif;font-size:calc(var(--reading-body)*var(--reading-scale));line-height:1.75}
 button,input,select,textarea{font-family:inherit}
@@ -74,3 +74,14 @@ input[type=checkbox],input[type=radio]{accent-color:var(--rose)}
 .net-status[data-state=offline]{background:#fbf0f3;color:#6e2f43;border:1px solid #e6c6cf}.net-status[data-state=online]{background:#e7f0ea;color:#1f3a33;border:1px solid #bfd3c6}.net-status[hidden]{display:none}
 /* 404 */
 .nf-page{padding-top:48px;padding-bottom:64px}.nf-page h1{font-size:clamp(34px,6vw,60px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 16px}.nf-rose{color:#a14d66}.nf-path{color:#526258;word-break:break-all}.nf-links{margin-top:24px}.nf-links .feature-card{text-decoration:none;color:inherit}
+/* 처음 안내 */
+.start-guide{margin-top:8px;margin-bottom:28px;background:#fbf0f3;border:1px solid #e6c6cf;border-radius:18px;padding:22px 26px}.start-guide[hidden]{display:none}
+.sg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.sg-head h2{margin:2px 0 14px;font-size:24px}
+.sg-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sg-steps a{display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box;background:#fff;border:1px solid #e6c6cf;border-radius:14px;padding:16px 18px;color:#26382f;text-decoration:none;position:relative}
+.sg-steps a:hover,.sg-steps a:focus-visible{border-color:#a14d66}.sg-steps span:not(.sg-num){color:#526258;font-size:15px;line-height:1.5}
+.sg-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#a14d66;color:#fff;font-weight:800}
+.sg-done{display:none;position:absolute;top:14px;right:14px;font-style:normal;font-size:13px;font-weight:700;color:#2c5446;background:#e7f0ea;border-radius:999px;padding:3px 10px}
+.is-done .sg-done{display:inline-block}.is-done .sg-num{background:#3f745d}.sg-count{font-style:normal;color:#8c3f57;font-weight:700}
+.sg-finish{margin:14px 0 0;font-weight:700;color:#2c5446}
+@media(max-width:760px){.sg-steps{grid-template-columns:1fr}.sg-head{flex-direction:column}.start-guide{padding:18px}}

@@ -1,7 +1,7 @@
 import {verifyBankMath,verifyBankUI} from './verify-bank.mjs';
 import {verifyLabsMath,verifyLabsUI} from './verify-labs.mjs';
 import {verifyMistakeRules,verifyMistakesUI} from './verify-mistakes.mjs';
-import {verifyExam,verifyExamUI,verifyWorksheetUI,verifyStatesUI} from './verify-exam.mjs';
+import {verifyExam,verifyExamUI,verifyWorksheetUI,verifyStatesUI,verifyStartGuideUI} from './verify-exam.mjs';
 import {verifyFeedback,verifyFeedbackUI} from './verify-feedback.mjs';
 import {verifyDatabase} from './verify-db.mjs';
 import {verifyDbClient} from './verify-dbclient.mjs';
@@ -88,6 +88,7 @@ await verifyFeedbackUI(b);ok('교과서 단원 순서 카드 · 시험 범위 �
 await verifyExamUI(b);ok('나의 시험 준비 · 시간 제한 실전 연습(제한 시간·자동 제출·답+풀이 점수): 잠금/예상 점수 범위 표시 · 오답 유형 맞춤 복습 · 변형 문제 채점·연속 정답·완료 · 같은 번호 같은 문제 · 좁은 화면');
 await verifyWorksheetUI(b);ok('출력: 내 오답 인쇄 연결 · 동형 문제 학습지(단원·문항 수·답지·같은 번호 재현·내 오답 유형·인쇄 화면·좁은 화면)');
 {const mctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const m=await mctx.newPage();await m.goto('http://127.0.0.1:4175/dist/index.html');const btn=m.locator('.music-bar [data-music]');assert.ok(await btn.isVisible(),'휴대폰에서도 음악 단추가 보임');await btn.tap();await m.waitForFunction(()=>window.geometryMusic.playing&&window.geometryMusic.state==='running');await btn.tap();await m.waitForFunction(()=>!window.geometryMusic.playing);await mctx.close();ok('휴대폰 화면: 음악 단추 터치로 켜기·끄기(무음 스위치 대비 재생 세션)');}
+await verifyStartGuideUI(b);ok('처음 온 학생 세 걸음 안내(완료 표시·닫기 기억·좁은 화면) · 분할 글꼴로 첫 화면 가볍게');
 await verifyStatesUI(b);ok('오류·빈 상태: 404 화면(어느 깊이든 링크 유지) · 예전 차시 링크 안내 · 인터넷 끊김/재연결 안내 · 좁은 화면');
 await verifyDbClient(b);ok('학습 기록 데이터베이스 화면(가짜 Supabase·가상 학생): 설정 없으면 요청 없음 · 학습 코드 연결 · 채점/틀린 이유/실전 연습 저장 · 연결 실패 시 기기에 보관 후 다시 보냄 · 중복 저장 방지 · 교사 승인·학급·코드 발급·보고서 · 학급 이름 고치기·코드 삭제·학급 삭제 · 명렬표(엑셀) 학번·이름 짝짓기(서버 미전송)');
 await verifyMistakesUI(b);ok('오답노트 화면: 채점 후 자동 수집·이유 저장 · 다른 날 졸업 · 실험/복습 문항 · 필터·URL · 두 번 눌러 빼기 · A4 인쇄 머리글(이름 미저장) · 좁은 화면');
