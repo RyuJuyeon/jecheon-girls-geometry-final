@@ -174,3 +174,14 @@ export async function verifyStatesUI(b){
  for(const width of [390,320]){await tab.setViewportSize({width,height:800});await tab.goto(base+'404.html');assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'404 '+width);await tab.evaluate(()=>dispatchEvent(new Event('offline')));assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'offline '+width)}
  assert.deepEqual(errors,[]);await ctx.close();
 }
+// 처음 온 학생 세 걸음 안내 · 분할 글꼴
+export async function verifyStartGuideUI(b){
+ const ctx=await b.newContext({viewport:{width:1280,height:900}});const tab=await ctx.newPage();const errors=[];tab.on('pageerror',e=>errors.push(e.message));const fonts=[];tab.on('request',r=>{if(/pretendard/i.test(r.url()))fonts.push(r.url())});
+ await tab.goto(base+'index.html');await tab.waitForFunction(()=>window.startGuide);assert.equal(await tab.locator('#start-guide').isVisible(),true);assert.equal(await tab.locator('#start-guide .is-done').count(),0);
+ assert.ok(await tab.evaluate(()=>document.fonts.check('16px "Pretendard Variable"','가')),'Pretendard 글꼴');assert.ok(fonts.every(u=>!u.endsWith('PretendardVariable.woff2')),'2MB 한 파일 대신 분할 글꼴');assert.ok(fonts.some(u=>/subset/.test(u)));
+ await tab.evaluate(()=>{const g={};['b-c01','b-c02','b-c03','b-c04','b-c05'].forEach(id=>g[id]={tries:1,solved:true,inputs:['1'],at:Date.now()});localStorage.setItem('geometry-bank-grade-v1',JSON.stringify(g));localStorage.setItem('geometry-exam-scope-v2',JSON.stringify({name:'2학기 기말',units:'all'}))});
+ await tab.goto(base+'mistakes.html');await tab.goto(base+'index.html');await tab.waitForFunction(()=>window.startGuide);assert.equal(await tab.locator('#start-guide .is-done').count(),3);assert.equal(await tab.locator('.sg-finish').isVisible(),true);
+ for(const width of [390,320]){await tab.setViewportSize({width,height:800});assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'start guide '+width)}
+ await tab.locator('[data-sg-close]').click();assert.equal(await tab.locator('#start-guide').isVisible(),false);await tab.reload();await tab.waitForTimeout(300);assert.equal(await tab.locator('#start-guide').isVisible(),false,'닫으면 다시 안 나옴');
+ assert.deepEqual(errors,[]);await ctx.close();
+}

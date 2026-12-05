@@ -1,3 +1,5 @@
+// 처음 안내의 3단계(오답노트 확인) 완료 표시
+try{const k='geometry-onboard-v1',v=JSON.parse(localStorage.getItem(k)||'{}')||{};if(!v.mistakes)localStorage.setItem(k,JSON.stringify({...v,mistakes:true}))}catch{}
 'use strict';
 (() => {
  const M=window.GeometryMistakes;if(!M)return;
