@@ -8,7 +8,7 @@ const Hook = () => {
   const a = useIn(0), b = useIn(14), c = useIn(34);
   return (
     <Page>
-      <div style={{position: 'absolute', left: 140, top: 230, ...a}}><Pill color={C.roseInk} soft={C.roseSoft}>제천여고 2학년 기하</Pill></div>
+      <div style={{position: 'absolute', left: 140, top: 230, ...a}}><Pill color={C.roseInk} soft={C.roseSoft}>고등학교 2학년 기하</Pill></div>
       <div style={{position: 'absolute', left: 140, top: 320, fontSize: 104, fontWeight: 800, letterSpacing: -3, lineHeight: 1.12, ...b}}>
         공간도형, 아직도<br /><span style={{color: C.rose}}>머릿속으로만</span> 그리나요?
       </div>
@@ -22,7 +22,7 @@ const TitleCard = () => {
   return (
     <Page bg={C.green}>
       <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingLeft: 140, color: '#fff'}}>
-        <div style={{fontSize: 34, color: '#f2c4d0', fontWeight: 700, ...a}}>학생을 위한 기하 학습 사이트</div>
+        <div style={{fontSize: 34, color: '#f2c4d0', fontWeight: 700, ...a}}>고등학교 2학년 학생을 위한 기하 학습 사이트</div>
         <div style={{fontSize: 130, fontWeight: 800, letterSpacing: -4, marginTop: 10, ...b}}>공간을 읽는 기하 <span style={{color: '#f2c4d0'}}>2.0</span></div>
         <div style={{display: 'flex', gap: 18, marginTop: 34, ...c}}>
           {['보고', '움직이고', '풀고', '다시 풀기'].map((t, i) => <span key={t} style={{fontSize: 40, fontWeight: 700, padding: '10px 26px', borderRadius: 999, background: i % 2 ? '#7a3d52' : 'rgba(255,255,255,.14)'}}>{t}</span>)}
@@ -56,7 +56,7 @@ const Outro = () => {
       <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', paddingLeft: 140}}>
         <div style={{fontSize: 92, fontWeight: 800, letterSpacing: -3, ...a}}>오늘 배운 공간,<br /><span style={{color: C.rose}}>오늘 바로</span> 확인하기.</div>
         <div style={{marginTop: 40, fontSize: 40, fontWeight: 700, color: C.green, ...b}}>ryujuyeon.github.io/jecheon-girls-geometry-final</div>
-        <div style={{marginTop: 14, fontSize: 30, color: C.muted, ...b}}>로그인 없이 바로 · 휴대폰에서도 · 만든 사람 제천여고 류주연</div>
+        <div style={{marginTop: 14, fontSize: 30, color: C.muted, ...b}}>로그인 없이 바로 · 휴대폰에서도 · 만든 사람 2026336001 류주연</div>
       </div>
     </Page>
   );

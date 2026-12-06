@@ -13,15 +13,15 @@ const Intro = () => {
       <div style={{position: 'absolute', left: 140, top: 200, ...a}}><Pill color={C.roseInk} soft={C.roseSoft}>기말과제 · 만든 과정</Pill></div>
       <div style={{position: 'absolute', left: 140, top: 290, fontSize: 110, fontWeight: 800, letterSpacing: -3, lineHeight: 1.1, ...b}}>공간을 읽는 기하 <span style={{color: C.rose}}>2.0</span><br />이렇게 고쳐 왔어요</div>
       <div style={{position: 'absolute', left: 144, top: 600, fontSize: 36, color: C.muted, lineHeight: 1.6, ...c}}>
-        제천여고 2학년 기하 수업용 학습 사이트 · 제천여고 류주연<br />
-        Codex로 시작해 Claude와 이어서 다듬음 · 2026년 11월 10일 ~ 12월 5일
+        고등학교 2학년 기하를 배우는 학생을 위한 학습 사이트 · 2026336001 류주연<br />
+        Codex로 시작해 Claude와 이어서 다듬음 · 2026년 11월 16일 ~ 12월 6일
       </div>
     </Page>
   );
 };
 
 const Stats = () => {
-  const items = [['커밋한 날', '7일', '11/10 · 11/22 · 11/27 · 12/3 · 12/4 · 12/5 · 12/6'], ['병합한 PR', '40개', '기능마다 브랜치 → 검증 → 병합'], ['자동 테스트', '27개', '화면 폭 320~1440px · 오류 상태까지'], ['창작 문제', '190+30', '교과서 문제를 옮기지 않고 새로 만듦']];
+  const items = [['12주차 수업일(11/18)부터 커밋한 날', '6일', '11/22 · 11/27 · 12/3 · 12/4 · 12/5 · 12/6'], ['병합한 PR', '41개', '기능마다 브랜치 → 검증 → 병합'], ['자동 테스트', '27개', '화면 폭 320~1440px · 오류 상태까지'], ['창작 문제', '190+30', '교과서 문제를 옮기지 않고 새로 만듦']];
   return (
     <Page label="만든 과정" step="한눈에">
       <div style={{position: 'absolute', top: 130, left: 80, fontSize: 60, fontWeight: 800, ...useIn(0)}}>요청하고, 확인하고, 다시 고치기</div>
@@ -109,7 +109,7 @@ const Rubric = () => {
   const rows = [['결과물', 'AI 기본 디자인(가운데 제목·시작 버튼·카드)에서 벗어나 7곳을 고침 · 모든 기능이 배포 사이트에서 작동 · 휴대폰·빈 화면·오류 상태'],
     ['과정 영상', '고치기 전/후 6번 비교 · 바꾼 이유 · 실제로 AI에게 한 말'],
     ['체크리스트', 'CHECKLIST.md 디자인 14줄 + DB 2줄, 배포 화면에서 확인하는 방법까지'],
-    ['트레일러', '첫 5초에 대상(제천여고 2학년)과 쓸모(보고·움직이고·풀고·다시 풀기)'],
+    ['트레일러', '첫 5초에 대상(고등학교 2학년 기하 학습자)과 쓸모(보고·움직이고·풀고·다시 풀기)'],
     ['DB 연결', 'Supabase에 익명 코드로 저장 · RLS · 배포 사이트에서 실제 작동']];
   return (
     <Page label="만든 과정" step="정리">
