@@ -6,6 +6,8 @@ export async function buildReading(){
  await fs.copyFile('node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css','dist/assets/pretendard/pretendard-subset.css');
  for(const name of await fs.readdir('dist'))if(name.endsWith('.html')){
   const file='dist/'+name;let html=await fs.readFile(file,'utf8');
+  html=html.replace(/<head([^>]*)>/,'<head$1><script>document.documentElement.classList.add("js")</script>');
+  html=html.replace(/<body([^>]*)>/,'<body$1><aside class="reading-tools" data-ph aria-hidden="true"></aside>');
   html=html.replace('</head>','<link rel="stylesheet" href="assets/pretendard/pretendard-subset.css"><link rel="stylesheet" href="reading.css"><script src="reading.js" defer></script></head>');
   html=html.replace('글꼴 Noto Sans KR (OFL)','웹 글꼴 Pretendard Variable (OFL), PDF 글꼴 Noto Sans KR (OFL)');
   await fs.writeFile(file,html);

@@ -1,6 +1,6 @@
 'use strict';
 (() => {
- const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('#platform-nav');document.documentElement.classList.add('js');
+ const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('#platform-nav');document.documentElement.classList.add('js');if(toggle)toggle.dataset.bound='1';
  toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open)});
  nav?.addEventListener('keydown',event=>{if(event.key==='Escape'){toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open');toggle.focus()}});
  const load=key=>{try{const value=JSON.parse(localStorage.getItem(key)||'{}');if(value&&typeof value==='object'&&!Array.isArray(value))return value}catch{}return {}};
