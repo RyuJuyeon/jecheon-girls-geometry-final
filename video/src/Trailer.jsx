@@ -56,7 +56,7 @@ const Outro = () => {
       <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', paddingLeft: 140}}>
         <div style={{fontSize: 92, fontWeight: 800, letterSpacing: -3, ...a}}>오늘 배운 공간,<br /><span style={{color: C.rose}}>오늘 바로</span> 확인하기.</div>
         <div style={{marginTop: 40, fontSize: 40, fontWeight: 700, color: C.green, ...b}}>ryujuyeon.github.io/jecheon-girls-geometry-final</div>
-        <div style={{marginTop: 14, fontSize: 30, color: C.muted, ...b}}>로그인 없이 바로 · 휴대폰에서도 · 만든 사람 제천여고 류주연</div>
+        <div style={{marginTop: 14, fontSize: 30, color: C.muted, ...b}}>로그인 없이 바로 · 휴대폰에서도 · 만든 사람 2026336001 류주연</div>
       </div>
     </Page>
   );

@@ -13,7 +13,7 @@ const Intro = () => {
       <div style={{position: 'absolute', left: 140, top: 200, ...a}}><Pill color={C.roseInk} soft={C.roseSoft}>기말과제 · 만든 과정</Pill></div>
       <div style={{position: 'absolute', left: 140, top: 290, fontSize: 110, fontWeight: 800, letterSpacing: -3, lineHeight: 1.1, ...b}}>공간을 읽는 기하 <span style={{color: C.rose}}>2.0</span><br />이렇게 고쳐 왔어요</div>
       <div style={{position: 'absolute', left: 144, top: 600, fontSize: 36, color: C.muted, lineHeight: 1.6, ...c}}>
-        고등학교 2학년 기하를 배우는 학생을 위한 학습 사이트 · 제천여고 류주연<br />
+        고등학교 2학년 기하를 배우는 학생을 위한 학습 사이트 · 2026336001 류주연<br />
         Codex로 시작해 Claude와 이어서 다듬음 · 2026년 11월 16일 ~ 12월 6일
       </div>
     </Page>
