@@ -13,7 +13,7 @@ const Intro = () => {
       <div style={{position: 'absolute', left: 140, top: 200, ...a}}><Pill color={C.roseInk} soft={C.roseSoft}>기말과제 · 만든 과정</Pill></div>
       <div style={{position: 'absolute', left: 140, top: 290, fontSize: 110, fontWeight: 800, letterSpacing: -3, lineHeight: 1.1, ...b}}>공간을 읽는 기하 <span style={{color: C.rose}}>2.0</span><br />이렇게 고쳐 왔어요</div>
       <div style={{position: 'absolute', left: 144, top: 600, fontSize: 36, color: C.muted, lineHeight: 1.6, ...c}}>
-        제천여고 2학년 기하 수업용 학습 사이트 · 제천여고 류주연<br />
+        고등학교 2학년 기하를 배우는 학생을 위한 학습 사이트 · 제천여고 류주연<br />
         Codex로 시작해 Claude와 이어서 다듬음 · 2026년 11월 16일 ~ 12월 6일
       </div>
     </Page>
@@ -109,7 +109,7 @@ const Rubric = () => {
   const rows = [['결과물', 'AI 기본 디자인(가운데 제목·시작 버튼·카드)에서 벗어나 7곳을 고침 · 모든 기능이 배포 사이트에서 작동 · 휴대폰·빈 화면·오류 상태'],
     ['과정 영상', '고치기 전/후 6번 비교 · 바꾼 이유 · 실제로 AI에게 한 말'],
     ['체크리스트', 'CHECKLIST.md 디자인 14줄 + DB 2줄, 배포 화면에서 확인하는 방법까지'],
-    ['트레일러', '첫 5초에 대상(제천여고 2학년)과 쓸모(보고·움직이고·풀고·다시 풀기)'],
+    ['트레일러', '첫 5초에 대상(고등학교 2학년 기하 학습자)과 쓸모(보고·움직이고·풀고·다시 풀기)'],
     ['DB 연결', 'Supabase에 익명 코드로 저장 · RLS · 배포 사이트에서 실제 작동']];
   return (
     <Page label="만든 과정" step="정리">
