@@ -14,14 +14,14 @@ const Intro = () => {
       <div style={{position: 'absolute', left: 140, top: 290, fontSize: 110, fontWeight: 800, letterSpacing: -3, lineHeight: 1.1, ...b}}>공간을 읽는 기하 <span style={{color: C.rose}}>2.0</span><br />이렇게 고쳐 왔어요</div>
       <div style={{position: 'absolute', left: 144, top: 600, fontSize: 36, color: C.muted, lineHeight: 1.6, ...c}}>
         제천여고 2학년 기하 수업용 학습 사이트 · 제천여고 류주연<br />
-        Codex로 시작해 Claude와 이어서 다듬음 · 2026년 11월 10일 ~ 12월 5일
+        Codex로 시작해 Claude와 이어서 다듬음 · 2026년 11월 16일 ~ 12월 6일
       </div>
     </Page>
   );
 };
 
 const Stats = () => {
-  const items = [['커밋한 날', '7일', '11/10 · 11/22 · 11/27 · 12/3 · 12/4 · 12/5 · 12/6'], ['병합한 PR', '40개', '기능마다 브랜치 → 검증 → 병합'], ['자동 테스트', '27개', '화면 폭 320~1440px · 오류 상태까지'], ['창작 문제', '190+30', '교과서 문제를 옮기지 않고 새로 만듦']];
+  const items = [['11/16부터 커밋한 날', '6일', '11/22 · 11/27 · 12/3 · 12/4 · 12/5 · 12/6'], ['병합한 PR', '41개', '기능마다 브랜치 → 검증 → 병합'], ['자동 테스트', '27개', '화면 폭 320~1440px · 오류 상태까지'], ['창작 문제', '190+30', '교과서 문제를 옮기지 않고 새로 만듦']];
   return (
     <Page label="만든 과정" step="한눈에">
       <div style={{position: 'absolute', top: 130, left: 80, fontSize: 60, fontWeight: 800, ...useIn(0)}}>요청하고, 확인하고, 다시 고치기</div>
