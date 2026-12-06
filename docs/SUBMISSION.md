@@ -11,7 +11,7 @@
 | 조건 | 상태 | 근거 |
 |---|---|---|
 | 저장소 Public · 배포 주소가 열림 | 충족 | 위 두 주소(로그인하지 않은 창에서 확인) |
-| 11/16부터 커밋한 날 5일 이상 | 충족(6일) | 11/22, 11/27, 12/3, 12/4, 12/5, 12/6 · `git log --since=2026-11-16 --date=short --format=%ad \| sort -u` |
+| 12주차 수업일(11/18)부터 커밋한 날 5일 이상 | 충족(6일) | 11/22, 11/27, 12/3, 12/4, 12/5, 12/6 · `git log --since=2026-11-18 --date=short --format=%ad \| sort -u` |
 | 커밋 기록을 지우지 않음 | 충족 | 강제 푸시·커밋 합치기 없음, 모든 변경은 PR 병합(merge commit) |
 | 제출물 4가지 | 충족 | 주소 · 과정 영상 · 트레일러 · CHECKLIST.md |
 | 영상 2개를 Claude/Codex가 코드로 만들고 video 폴더에 커밋 | 충족 | `video/src/MakingOf.jsx`, `video/src/Trailer.jsx`, 완성본 `video/out/*.mp4` |
@@ -56,4 +56,4 @@ CHECKLIST.md: https://github.com/RyuJuyeon/jecheon-girls-geometry-final/blob/mai
 
 ## 제출 전 확인
 - [ ] 로그인하지 않은 창에서 저장소·배포·CHECKLIST.md가 열리는지
-- [x] 11/16부터 커밋한 날 6일(기준 5일)
+- [x] 12주차 수업일(11/18)부터 커밋한 날 6일(기준 5일)

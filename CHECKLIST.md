@@ -2,8 +2,6 @@
 
 - 앱 이름: 공간을 읽는 기하 2.0
 - 배포 주소: https://ryujuyeon.github.io/jecheon-girls-geometry-final/
-- 누구를 위한 앱: 고등학교 2학년 기하를 배우는 학생과 담당 교사
-- 만든 사람: 2026336001 류주연 (Codex로 시작, Claude로 이어서 개발)
 
 | 축 | 항목 | AI가 처음 준 것 | 내가 바꾼 것 | 바꾼 이유 |
 |---|---|---|---|---|
@@ -35,8 +33,3 @@
 - 인터넷 끊김: 사이트를 연 뒤 비행기 모드
 - 측정: Chrome Lighthouse(휴대폰) 첫 화면·문제은행·오답노트·교사 화면 접근성 100, 성능 90 이상 (12/6 측정)
 - DB: '시험 대비' → '학습 기록 연결'에 학습 코드 입력 → 문제 채점 → '데이터베이스의 내 기록'
-
-## 제출물
-
-- 과정 영상: video/out/making-of.mp4 · 트레일러: video/out/trailer.mp4 (코드 video/src, Remotion)
-- 개발 중 기능별 자세한 기록: docs/DEV-CHECKLIST.md
