@@ -95,7 +95,7 @@ html{scroll-padding-top:150px}
 .concept-item summary::after{content:'+';margin-left:auto;font-size:22px;line-height:1;color:#a14d66;font-weight:400}
 .concept-item[open] summary::after{content:'−'}
 .concept-item summary:hover .concept-item-title{color:#a14d66}
-.concept-item .concept-num{font-size:12px;font-weight:800;color:#7f8e85;min-width:20px}
+.concept-item .concept-num{font-size:12px;font-weight:800;color:#5c6b62;min-width:20px}
 .concept-item-body{padding:0 4px 14px}
 .concept-item-body .concept-points{padding-left:20px;margin:0 0 10px}
 .concept-item-body .concept-points li{margin:5px 0}
@@ -126,3 +126,5 @@ main a:not([class]){text-decoration-color:#d9a3b2}main a:not([class]):hover{colo
 .platform-header nav a:hover{background:#f8eef0;color:#7a3449}
 .hero-stats span strong,.hero-stats b{color:#1f3a33}
 .curio-badge.mine{background:#f8eef0;color:#7a3449}
+
+.js .music-bar[hidden]{display:flex}

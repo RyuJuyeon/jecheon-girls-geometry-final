@@ -1,6 +1,6 @@
 // 두 영상이 함께 쓰는 화면 조각. 색과 글꼴은 사이트(공간을 읽는 기하 2.0)와 같은 초록·분홍 팔레트를 쓴다.
 import React from 'react';
-import {AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 
 export const C = {
   paper: '#f5f7f3', card: '#ffffff', ink: '#26382f', muted: '#526258', line: '#cdd8cf',
@@ -45,7 +45,7 @@ export const Caption = ({text, delay = 6}) => {
 };
 
 // 브라우저 창 모양 화면(천천히 확대·이동)
-export const Shot = ({src, w = 1100, h = 640, from = 1, to = 1.06, y0 = 0, y1 = 0, tag, tagColor = C.green, style}) => {
+export const Shot = ({src, video, rate = 1, skip = 0, w = 1100, h = 640, from = 1, to = 1.06, y0 = 0, y1 = 0, tag, tagColor = C.green, style}) => {
   const f = useCurrentFrame(); const {durationInFrames} = useVideoConfig();
   const k = interpolate(f, [0, durationInFrames], [0, 1], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.quad)});
   const scale = from + (to - from) * k, ty = y0 + (y1 - y0) * k;
@@ -56,7 +56,9 @@ export const Shot = ({src, w = 1100, h = 640, from = 1, to = 1.06, y0 = 0, y1 = 
         {tag && <span style={{marginLeft: 'auto', fontSize: 20, fontWeight: 700, color: '#fff', background: tagColor, padding: '3px 12px', borderRadius: 8}}>{tag}</span>}
       </div>
       <div style={{height: h - 38, overflow: 'hidden'}}>
-        <Img src={staticFile('shots/' + src)} style={{width: '100%', transformOrigin: 'top center', transform: `translateY(${-ty}px) scale(${scale})`}} />
+        {video
+          ? <OffthreadVideo src={staticFile('clips/' + video)} muted playbackRate={rate} startFrom={skip} style={{width: '100%', display: 'block'}} />
+          : <Img src={staticFile('shots/' + src)} style={{width: '100%', transformOrigin: 'top center', transform: `translateY(${-ty}px) scale(${scale})`}} />}
       </div>
     </div>
   );

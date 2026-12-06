@@ -16,6 +16,7 @@ document.querySelector('#print')?.addEventListener('click',()=>window.print());p
 document.documentElement.classList.add('js');
 const menuToggle=document.querySelector('.menu-toggle');
 const platformNav=document.querySelector('#platform-nav');
+if(menuToggle)menuToggle.dataset.bound='1';
 menuToggle?.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';menuToggle.setAttribute('aria-expanded',String(open));platformNav.classList.toggle('is-open',open)});
 platformNav?.addEventListener('click',event=>{if(event.target.closest('a')){menuToggle.setAttribute('aria-expanded','false');platformNav.classList.remove('is-open')}});
 platformNav?.addEventListener('keydown',event=>{if(event.key==='Escape'){menuToggle.setAttribute('aria-expanded','false');platformNav.classList.remove('is-open');menuToggle.focus()}});

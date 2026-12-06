@@ -7,7 +7,7 @@
  for(const [value,text] of [['standard','기본'],['large','크게'],['largest','더 크게']]){const option=document.createElement('option');option.value=value;option.textContent=text;select.append(option)}
  select.value=saved;label.append(select);bar.append(label);
  const status=document.createElement('span');status.setAttribute('role','status');bar.append(status);
- const exit=document.createElement('button');exit.type='button';exit.textContent='집중 모드 종료 (Esc)';exit.hidden=true;bar.append(exit);document.body.prepend(bar);
+ const exit=document.createElement('button');exit.type='button';exit.textContent='집중 모드 종료 (Esc)';exit.hidden=true;bar.append(exit);{const ph=document.querySelector('.reading-tools[data-ph]');if(ph)ph.replaceWith(bar);else document.body.prepend(bar)}
  const resize=()=>{document.documentElement.style.setProperty('--reading-scale',scales[select.value]);try{localStorage.setItem(key,select.value)}catch{status.textContent='이 화면에만 적용됩니다.'}};resize();select.addEventListener('change',resize);
  let active=null,trigger=null;
  function leave(){document.querySelectorAll('.focus-path,.focused-question').forEach(el=>el.classList.remove('focus-path','focused-question'));document.body.classList.remove('reading-focus');exit.hidden=true;status.textContent='집중 모드를 종료했습니다.';if(trigger?.isConnected){trigger.setAttribute('aria-pressed','false');trigger.focus()}active=null}
@@ -25,3 +25,10 @@
  addEventListener('offline',()=>show(true));addEventListener('online',()=>show(false));
  if(navigator.onLine===false)addEventListener('DOMContentLoaded',()=>show(true));
 })();
+
+// 휴대폰 메뉴: 메뉴 접기 처리가 없는 페이지에서도 '메뉴' 버튼이 작동하게 한다(첫 화면이 접힌 상태로 그려져 화면이 밀리지 않음).
+document.addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('.menu-toggle'),n=document.querySelector('#platform-nav');if(!t||!n||t.dataset.bound)return;t.dataset.bound='1';
+ const close=()=>{t.setAttribute('aria-expanded','false');n.classList.remove('is-open')};
+ t.addEventListener('click',()=>{const o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',String(o));n.classList.toggle('is-open',o)});
+ n.addEventListener('click',e=>{if(e.target.closest('a'))close()});
+ n.addEventListener('keydown',e=>{if(e.key==='Escape'){close();t.focus()}});});
