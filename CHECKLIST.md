@@ -3,7 +3,7 @@
 - 앱 이름: 공간을 읽는 기하 2.0
 - 배포 주소: https://ryujuyeon.github.io/jecheon-girls-geometry-final/
 
-AI가 처음 준 화면은 [`599f87f`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/tree/599f87f)이다. 아래 표는 그 뒤 다섯 차례 수정한 결과를 모은 것이고, 설계 의도는 바로 아래 '내가 이 프로그램을 설계한 과정'에, 차수별 실제 요청과 커밋은 '수정 기록'에 적었다. 배포 화면에서 하나씩 확인하는 방법은 맨 아래 [확인 방법](#확인-방법-배포-화면에서)에 있다.
+AI가 처음 준 화면은 [`599f87f`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/tree/599f87f)이다. 아래 표는 그 뒤 다섯 차례 수정한 결과를 모은 것이고, 설계 의도는 바로 아래 '내가 이 프로그램을 설계한 과정'에, 차수별 실제 요청과 커밋은 '수정 기록'에 적었다. 배포 화면에서 하나씩 확인하는 방법은 맨 아래 [확인 방법](#확인-방법-배포-화면에서)에 있다. AI에게 한 말 전체는 [prompts.md](prompts.md), 차수별 고치기 전/후 화면은 [screenshots/process](screenshots/process/)에 모았다.
 
 | 축 | 항목 | AI가 처음 준 것 | 내가 바꾼 것 | 바꾼 이유 |
 |---|---|---|---|---|
@@ -69,7 +69,7 @@ AI가 처음 준 화면은 [`599f87f`](https://github.com/RyuJuyeon/jecheon-girl
 
 > “거기서 직접 학생이 패드의 펜으로 풀 수 있도록 만들고 싶어.”
 >
-> “만약 자동채점이 힘들다면 일단 학생이 풀 수 있는 손풀이 공간을 주고 힌트와 정답과 해설을 확인할 수 있는 탭을 추가로 넣으면 좋을 것 같아.”
+> “만약 자동 채점이 힘들다면 일단 학생이 풀 수 있는 손풀이 공간을 주고 힌트와 정답과 해설을 확인할 수 있는 탭을 추가로 넣으면 좋을 것 같아.”
 
 손글씨 자체를 인식해 채점하는 기능과 학생이 입력한 답을 채점하는 기능은 구분했다. 필기 인식 채점은 구현된 기능처럼 기록하지 않는다. 교과서·문제은행 자료를 참고하도록 요청했지만, 제공 자료를 영구적으로 학습한 AI를 만들었다는 의미는 아니다. 공개 문항의 구성과 출처는 [문제은행 문서](docs/QUESTION-BANK.md)를 기준으로 확인한다.
 
@@ -79,7 +79,7 @@ AI가 처음 준 화면은 [`599f87f`](https://github.com/RyuJuyeon/jecheon-girl
 
 실제 요청:
 
-> “카테고리와 같이 순서대로 나열해주면 좋을 것 같아 좀 왔다갔다하는 감이 없지 않아 있거든”
+> “카테고리와 같이 순서대로 나열해 주면 좋을 것 같아 좀 왔다 갔다 하는 감이 없지 않아 있거든”
 
 | 항목 | 내가 정한 방향 | 교육적 설계 이유 |
 |---|---|---|
@@ -110,9 +110,9 @@ AI가 처음 준 화면은 [`599f87f`](https://github.com/RyuJuyeon/jecheon-girl
 
 실제 요청:
 
-> “학생들마다 누적적으로 저장이되어야 의미가 있을 것 같은데?”
+> “학생들마다 누적적으로 저장이 되어야 의미가 있을 것 같은데?”
 >
-> “학생 본인만 확인 가능하고 교사도 학생들을 관리차원에서 볼수있었으면 좋겠어. 그리고 애들은 개인 패드를 사용해.”
+> “학생 본인만 확인 가능하고 교사도 학생들을 관리 차원에서 볼 수 있었으면 좋겠어. 그리고 아이들은 개인 패드를 사용해.”
 
 처음에는 Firebase 연결과 교사 권한을 준비했다. 이후 Supabase PostgreSQL을 활용하는 방향으로 요청했다. Firebase 준비 과정과 최종 Supabase 구현을 하나의 완료된 구현처럼 합쳐 쓰지 않는다. 후속 Supabase 결과는 [설정·설계 문서](docs/SUPABASE.md)와 4차 수정 기록을 기준으로 정리한다.
 
@@ -145,7 +145,7 @@ AI가 처음 준 화면은 [`599f87f`](https://github.com/RyuJuyeon/jecheon-girl
 
 ## 수정 기록
 
-따옴표 안은 Codex·Claude 대화에서 내가 실제로 한 말이다. 원문을 찾지 못한 줄은 '요지:'로 표시했다. 커밋은 각 변경을 추적하기 위한 기록이다.
+따옴표 안은 Codex·Claude 대화에서 내가 실제로 한 말이며, 공식 문서로 내기 위해 띄어쓰기와 맞춤법만 바로잡았다(뜻은 바꾸지 않았다). 원문을 찾지 못한 줄은 '요지:'로 표시했다. 커밋은 각 변경을 추적하기 위한 기록이다.
 
 ### 1차 수정 · 2026-11-22
 
@@ -174,10 +174,10 @@ AI가 처음 준 화면은 [`599f87f`](https://github.com/RyuJuyeon/jecheon-girl
 
 | 축 | 항목 | 수정 전 | 내가 바꾼 것 | 바꾼 이유와 요청 | 커밋 |
 |---|---|---|---|---|---|
-| 디자인 | 첫 화면 | 가운데 제목 + 1차시 시작하기 | 왼쪽 제목 + 6개 카테고리 | 요지: 가독성 좋은 홈페이지, 학생의 기하 흥미를 높이는 구성 | [`2ce71ca`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/2ce71ca) |
-| 디자인 | 카테고리 순서 | 1차시·2차시·시험 전 점검·PDF | 개념·실험 → 놀이터 → 문제 연습 → 오답노트 → 시험 대비 | 화면을 오가지 않고 학습 순서대로 따라가도록. “카테고리와 같이 순서대로 나열해주면 좋을 것 같아 좀 왔다갔다하는 감이 없지 않아 있거든” | [`d577ca0`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/d577ca0) |
-| 디자인 | 시험 범위 | 기말고사 범위 고정 | 소단원 체크로 직접 설정 | 요지: 2차시 기말 범위만이 아니라 전 범위에서 교사나 학생이 시험 범위를 정하고 그 안에서 문제은행을 풀도록 | [`3ea73ce`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/3ea73ce) |
-| 디자인 | 색 | 남색 한 가지 | 세이지 초록 | 오래 봐도 눈이 편해야 함 | [`46d08eb`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/46d08eb) |
+| 디자인 | 첫 화면 | 가운데 제목 + 1차시 시작하기 | 왼쪽 제목 + 6개 카테고리 | 기말 대비 자료에서 전 범위 학습 사이트로. “기말고사 범위뿐만 아니라 기하 전 범위에 대해서 만들어 줘” | [`2ce71ca`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/2ce71ca) |
+| 디자인 | 카테고리 순서 | 1차시·2차시·시험 전 점검·PDF | 개념·실험 → 놀이터 → 문제 연습 → 오답노트 → 시험 대비 | 화면을 오가지 않고 학습 순서대로 따라가도록. “카테고리와 같이 순서대로 나열해 주면 좋을 것 같아 좀 왔다 갔다 하는 감이 없지 않아 있거든” | [`d577ca0`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/d577ca0) |
+| 디자인 | 시험 범위 | 기말고사 범위 고정 | 소단원 체크로 직접 설정 | 학기마다 범위가 다르므로. “매 학기 시험 범위가 달라지니까 나의 시험 준비라고 해 놓고 시험 범위를 그때마다 맞춰서 설정 가능하도록 만들고 싶어” | [`3ea73ce`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/3ea73ce) |
+| 디자인 | 색 | 남색 한 가지 | 세이지 초록 | 오래 봐도 눈이 편해야 함. “색감을 초록으로 만들고 싶은데 눈의 피로도를 낮추고 싶어” | [`46d08eb`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/46d08eb) |
 | 디자인 | 글자 크기 | 글자 크기 고정 | 기본·크게·더 크게 3단계 선택 | 오래 읽어도 편하고 집중되도록. “화려한 디자인보다는 학생들이 장시간 사용해도 읽기 편하고 학습에 집중할 수 있는 전문적인 교육 플랫폼을 목표로 개선해 줘.” | [`48ebef4`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/48ebef4) |
 
 ### 4차 수정 · 2026-12-05
@@ -186,16 +186,16 @@ AI가 처음 준 화면은 [`599f87f`](https://github.com/RyuJuyeon/jecheon-girl
 
 | 축 | 항목 | 수정 전 | 내가 바꾼 것 | 바꾼 이유와 실제 요청 | 커밋 |
 |---|---|---|---|---|---|
-| DB(선택) | 풀이 기록 | 학생 기기에만 저장 | Supabase에 익명 학습 코드로 저장 | 교사가 학생별 학습 정도를 파악해 완전학습을 돕기 위해. “학생들마다 누적적으로 저장이되어야 의미가 있을 것 같은데?” "학생의 실명이나 개인정보 대신 익명 학습 코드를 사용해 줘." | [`86ad9a3`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/86ad9a3) |
-| DB(선택) | 교사 보고서 | 반 기록을 볼 방법 없음 | 담당 학급만 보는 학급 보고서 | 반에서 덜 익힌 개념을 찾아 다시 가르치기 위해. “학생 본인만 확인 가능하고 교사도 학생들을 관리차원에서 볼수있었으면 좋겠어.” "학생은 자신의 기록만, 인증된 교사는 담당 학급의 기록만 조회할 수 있도록 설계해 줘." | [`86ad9a3`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/86ad9a3) |
-| DB(선택) | 학급 관리 | 학급 이름·코드를 고칠 수 없음 | 학급 이름 수정, 코드·학급 삭제 | "학급을 잘못 작성할 수 있으니까 수정가능하도록 만들어주고 학습 코드도 잘못 발급 받았을 때 삭제하기 버튼이 있음 해" | [`15c2e35`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/15c2e35) |
-| 디자인 | 메인 구성 | 가운데 차시 블록 3개 | 문제은행 아래 복습 아카이브 | "이부분은 문제 은행에서 접할 수 있는거니까 굳이 안 넣어도 될 것 같아" | [`6895725`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/6895725) |
-| 디자인 | 버튼 | 흰 바탕에 흰 글씨 | 초록 바탕에 흰 글씨 | "여기 글씨가 잘 안보여" | [`6a3c4a6`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/6a3c4a6) |
-| 디자인 | 출력 | 차시별 PDF 카드 10개 | 내 오답·동형 학습지 출력 | "틀린 문제를 출력하게 하거나 아니면 무작위로 동형 문제 출력 가능하게 하는게 더 나을거 같은데?" | [`d289aef`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/d289aef) |
+| DB(선택) | 풀이 기록 | 학생 기기에만 저장 | Supabase에 익명 학습 코드로 저장 | 교사가 학생별 학습 정도를 파악해 완전학습을 돕기 위해. “학생들마다 누적적으로 저장이 되어야 의미가 있을 것 같은데?” "학생의 실명이나 개인정보 대신 익명 학습 코드를 사용해 줘." | [`86ad9a3`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/86ad9a3) |
+| DB(선택) | 교사 보고서 | 반 기록을 볼 방법 없음 | 담당 학급만 보는 학급 보고서 | 반에서 덜 익힌 개념을 찾아 다시 가르치기 위해. “학생 본인만 확인 가능하고 교사도 학생들을 관리 차원에서 볼 수 있었으면 좋겠어.” "학생은 자신의 기록만, 인증된 교사는 담당 학급의 기록만 조회할 수 있도록 설계해 줘." | [`86ad9a3`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/86ad9a3) |
+| DB(선택) | 학급 관리 | 학급 이름·코드를 고칠 수 없음 | 학급 이름 수정, 코드·학급 삭제 | "학급을 잘못 작성할 수 있으니까 수정 가능하도록 만들어 주고 학습 코드도 잘못 발급받았을 때 삭제하기 버튼이 있으면 해" | [`15c2e35`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/15c2e35) |
+| 디자인 | 메인 구성 | 가운데 차시 블록 3개 | 문제은행 아래 복습 아카이브 | "이 부분은 문제은행에서 접할 수 있는 거니까 굳이 안 넣어도 될 것 같아" | [`6895725`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/6895725) |
+| 디자인 | 버튼 | 흰 바탕에 흰 글씨 | 초록 바탕에 흰 글씨 | "여기 글씨가 잘 안 보여" | [`6a3c4a6`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/6a3c4a6) |
+| 디자인 | 출력 | 차시별 PDF 카드 10개 | 내 오답·동형 학습지 출력 | "틀린 문제를 출력하게 하거나 아니면 무작위로 동형 문제 출력 가능하게 하는 게 더 나을 것 같은데?" | [`d289aef`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/d289aef) |
 | 디자인 | 명렬표 연결 | 학생이 S01 번호로만 보임 | 명렬표 파일로 학번·이름 표시(교사 기기에만 저장) | "리로스쿨이나 학급 명렬표를 넣으면 학생의 학번과 이름이 들어갔으면 좋겠어" | [`d289aef`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/d289aef) |
-| 디자인 | 색 균형 | 초록 한 가지 | 초록 + 분홍 강조 | "색깔 조합이 초록과 분홍이 조화로웠음 해. 너무 초록색만 있어." | [`1d493a6`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/1d493a6) |
-| 디자인 | 오류·인터넷 끊김 | GitHub 기본 404, 끊겨도 표시 없음 | 사이트 안내 404, 끊김 안내 + 기록 다시 보내기 | 영상이 아니라 사이트 자체를 보완하자는 요청. "이거말고 사이트에서!" | [`91691ec`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/91691ec) |
-| 디자인 | 휴대폰 음악 | 휴대폰에서 배경 음악이 안 켜짐 | 첫 터치로 소리 켜기 | "그리고 폰모드에서는 노래가 안켜지던데?" | [`29c919d`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/29c919d) |
+| 디자인 | 색 균형 | 초록 한 가지 | 초록 + 분홍 강조 | "색깔 조합이 초록과 분홍이 조화로웠으면 해. 너무 초록색만 있어." | [`1d493a6`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/1d493a6) |
+| 디자인 | 오류·인터넷 끊김 | GitHub 기본 404, 끊겨도 표시 없음 | 사이트 안내 404, 끊김 안내 + 기록 다시 보내기 | 영상이 아니라 사이트 자체를 보완하자는 요청. "이거 말고 사이트에서!" | [`91691ec`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/91691ec) |
+| 디자인 | 휴대폰 음악 | 휴대폰에서 배경 음악이 안 켜짐 | 첫 터치로 소리 켜기 | "그리고 폰 모드에서는 노래가 안 켜지던데?" | [`29c919d`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/29c919d) |
 
 ### 5차 수정 · 2026-12-06
 
@@ -203,9 +203,9 @@ AI가 처음 준 화면은 [`599f87f`](https://github.com/RyuJuyeon/jecheon-girl
 
 | 축 | 항목 | 수정 전 | 내가 바꾼 것 | 바꾼 이유와 실제 요청 | 커밋 |
 |---|---|---|---|---|---|
-| 디자인 | 처음 방문 | 시작 안내 없음 | '처음이라면' 3단계 안내 | 기능이 많아 길을 잃기 쉬움. "그러면 이점 보완해서 너가 사이트에 반영해줄 수 있어?" | [`27d5847`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/27d5847) |
+| 디자인 | 처음 방문 | 시작 안내 없음 | '처음이라면' 3단계 안내 | 기능이 많아 길을 잃기 쉬움. "그러면 이 점을 보완해서 네가 사이트에 반영해 줄 수 있어?" | [`27d5847`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/27d5847) |
 | 디자인 | 글꼴 | 2MB 글꼴 한 번에 받기 | 쓰인 글자만 나눠 받기 | 휴대폰 첫 화면이 늦게 뜸 | [`27d5847`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/27d5847) |
-| 디자인 | 화면 밀림 | 뜬 뒤 메뉴가 끼어들어 밀림 | 자리를 미리 잡아 고정 | 누르려던 곳이 움직임. "너가 보기에는 좀 더 보완할 점이 있을까?" → "이를 지금 반영해서 진행해줘." | [`bf32bb0`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/bf32bb0) |
+| 디자인 | 화면 밀림 | 뜬 뒤 메뉴가 끼어들어 밀림 | 자리를 미리 잡아 고정 | 누르려던 곳이 움직임. "네가 보기에는 좀 더 보완할 점이 있을까?" → "이를 지금 반영해서 진행해 줘." | [`bf32bb0`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/bf32bb0) |
 | 디자인 | 휴대폰 메뉴 | 교사·실전 연습 화면에서 메뉴 버튼이 안 눌림 | 모든 페이지에서 메뉴 버튼 작동 | 측정하며 찾은 오류 | [`bf32bb0`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/commit/bf32bb0) |
 
 ## 확인 방법 (배포 화면에서)
