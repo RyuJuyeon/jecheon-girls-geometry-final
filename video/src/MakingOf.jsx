@@ -145,23 +145,23 @@ const scenes = [
   [Math.max(15, VOICE.m03 + 1.4), <BeforeAfter no={1} title="첫 화면: 차시 안내지 → 학습 플랫폼" before="v1-first-home.jpg" after="now-home.jpg"
     beforeNote="AI가 처음 준 화면: 가운데 큰 제목, '1차시 시작하기' 버튼, 메뉴는 1차시·2차시뿐" afterNote="왼쪽 제목 + 6개 카테고리 구성 안내, 메뉴 순서 = 페이지 순서"
     why="두 차시 수업만이 아니라 기하 전 범위를 학생이 스스로 찾아 공부하게 하고 싶었어요."
-    said="기말고사 범위 뿐만 아니라 기하 전 범위에 대해서 만들어줘" />, 'm03'],
+    said="기말고사 범위뿐만 아니라 기하 전 범위에 대해서 만들어 줘" />, 'm03'],
   [Math.max(16, VOICE.m04 + 1.4), <BeforeAfter no={2} title="2차시 기말 범위 → 전 범위 + 시험 범위 직접 설정" before="prescope-exam.jpg" after="now-scope.jpg"
     beforeNote="처음 계획: 2차시 수업으로 기말고사 범위만. 시험 준비도 '기말 범위'로 고정" afterNote="이차곡선·공간·벡터 전 범위. 교사·학생이 교과서 소단원을 체크해 매 학기 범위 설정 → 그 범위 안에서 문제은행·준비도"
     why="학기마다 시험 범위가 달라서, 한 번 만들고 끝나는 기말 대비가 아니라 계속 쓰는 사이트가 되게 하고 싶었어요."
-    said="매 학기 시험 범위가 달라지니까 나의 시험 준비라고 해놓고 시험 범위를 그때마다 맞춰서 설정 가능하도록 만들고 싶어" />, 'm04'],
+    said="매 학기 시험 범위가 달라지니까 나의 시험 준비라고 해 놓고 시험 범위를 그때마다 맞춰서 설정 가능하도록 만들고 싶어" />, 'm04'],
   [Math.max(13, VOICE.m05 + 1.4), <BeforeAfter no={3} title="색: 남색 → 초록 → 초록과 분홍" before="pregreen-home.jpg" after="now-home.jpg"
     beforeNote="남색(네이비) 한 가지 색으로 된 화면" afterNote="눈이 편한 초록으로 구조를, 분홍으로 강조를. 단원색도 이차곡선=분홍"
     why="학생이 오래 보는 화면이라 눈의 피로를 줄이고, 여고 분위기에 맞게 초록과 분홍이 어울리도록."
-    said="색감을 초록으로 만들고 싶은데 눈에 피로도를 낮추고 싶어 … 너무 초록색만 있어" />, 'm05'],
+    said="색감을 초록으로 만들고 싶은데 눈의 피로도를 낮추고 싶어 … 너무 초록색만 있어" />, 'm05'],
   [Math.max(13, VOICE.m06 + 1.4), <BeforeAfter no={4} title="메인의 차시 블록 → 문제은행 아카이브" before="prearchive-lesson.jpg" after="now-archive.jpg"
     beforeNote="메인 한가운데 'LESSON 01~03'과 '이 차시 필수 0/8' 진행 표시" afterNote="문제은행 아래 '집중 복습 아카이브'로 단원별 정리(기록은 그대로)"
     why="어느 카테고리에도 속하지 않고 문제은행과 겹쳐서, 메인 흐름을 끊었어요."
-    said="이부분은 문제 은행에서 접할 수 있는거니까 굳이 안 넣어도 될 것 같아" />, 'm06'],
+    said="이 부분은 문제은행에서 접할 수 있는 거니까 굳이 안 넣어도 될 것 같아" />, 'm06'],
   [Math.max(13, VOICE.m07 + 1.4), <BeforeAfter no={5} title="PDF 목록 → 출력 탭(오답 출력 · 동형 학습지)" before="preprint-downloads.jpg" after="now-worksheet.jpg"
     beforeNote="차시별 PDF 10종을 내려받는 카드 목록" afterNote="내 오답 A4 출력 + 숫자를 바꾼 동형 문제 학습지(답지는 마지막 쪽)"
     why="한 번 뽑으면 끝나는 PDF보다, 내가 틀린 유형을 매번 새 숫자로 종이에 풀어 보는 게 시험에 도움이 돼요."
-    said="틀린 문제를 출력하게 하거나 아니면 무작위로 동형 문제 출력 가능하게 하는게 더 나을거 같은데?" />, 'm07'],
+    said="틀린 문제를 출력하게 하거나 아니면 무작위로 동형 문제 출력 가능하게 하는 게 더 나을 것 같은데?" />, 'm07'],
   [Math.max(13, VOICE.m08 + 1.4), <BeforeAfter no={6} title="기기에만 남던 기록 → 학급 데이터베이스(Supabase)" before="predb-mistakes.jpg" after="now-teacher.jpg"
     beforeNote="풀이 기록이 학생 기기(localStorage)에만 남음. 기기를 바꾸면 사라짐" afterNote="익명 학습 코드로 저장, 학생=자기 기록만 · 교사=담당 학급만(RLS)"
     why="수업에서 반 전체가 어디서 틀리는지 보고 싶었지만, 학생 이름 같은 개인정보는 저장하지 않기로 했어요."
