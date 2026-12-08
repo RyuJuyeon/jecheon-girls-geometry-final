@@ -3,7 +3,7 @@
 - 앱 이름: 공간을 읽는 기하 2.0
 - 배포 주소: https://ryujuyeon.github.io/jecheon-girls-geometry-final/
 
-AI가 처음 준 화면은 [`599f87f`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/tree/599f87f)이다. 아래 표는 그 뒤 다섯 차례 수정한 결과를 모은 것이고, 설계 의도는 바로 아래 '내가 이 프로그램을 설계한 과정'에, 차수별 실제 요청과 커밋은 '수정 기록'에 적었다.
+AI가 처음 준 화면은 [`599f87f`](https://github.com/RyuJuyeon/jecheon-girls-geometry-final/tree/599f87f)이다. 아래 표는 그 뒤 다섯 차례 수정한 결과를 모은 것이고, 설계 의도는 바로 아래 '내가 이 프로그램을 설계한 과정'에, 차수별 실제 요청과 커밋은 '수정 기록'에 적었다. 배포 화면에서 하나씩 확인하는 방법은 맨 아래 [확인 방법](#확인-방법-배포-화면에서)에 있다.
 
 | 축 | 항목 | AI가 처음 준 것 | 내가 바꾼 것 | 바꾼 이유 |
 |---|---|---|---|---|
